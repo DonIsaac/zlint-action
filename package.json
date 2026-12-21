@@ -5,7 +5,7 @@
   "module": "src/index.ts",
   "type": "module",
   "scripts": {
-    "lint": "oxlint --deny-warnings src",
+    "lint": "oxlint --deny-warnings src test",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "typecheck": "bun check",
