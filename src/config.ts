@@ -1,7 +1,6 @@
 import path from 'path'
 import { promises as fs, constants } from 'fs'
 import * as core from '@actions/core'
-import * as gh from '@actions/github'
 import * as tc from '@actions/tool-cache'
 
 import { issueUrl } from './util'
