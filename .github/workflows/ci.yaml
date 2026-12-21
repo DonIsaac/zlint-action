@@ -82,6 +82,12 @@ jobs:
           version: latest
           diff-only: false
 
+      - name: Lint repository with a pinned version
+        uses: ./
+        with:
+          version: 0.10.0
+          diff-only: false
+
       - name: Add a file with a lint error
         run: |
           cat > e2e-lint-error.zig <<'ZIG'

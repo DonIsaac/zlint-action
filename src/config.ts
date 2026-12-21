@@ -1,9 +1,12 @@
 import path from 'path'
+import os from 'os'
+import { randomUUID } from 'crypto'
 import { promises as fs, constants } from 'fs'
 import * as core from '@actions/core'
 import * as tc from '@actions/tool-cache'
 
-import { issueUrl } from './util'
+import { githubApi, issueUrl } from './util'
+import { sha256File, verifyAttestation, verifyDigest } from './verify'
 
 type SemVer = `v${number}.${number}.${number}`
 export type Version = 'latest' | SemVer
@@ -19,7 +22,13 @@ export interface Config {
 export async function getConfig(): Promise<Config> {
     core.startGroup('Configuring ZLint')
     try {
-        let { binary, version: versionArg, diffOnly } = getInput()
+        let {
+            binary,
+            version: versionArg,
+            diffOnly,
+            token,
+            verify,
+        } = getInput()
         if (binary) {
             core.info(`Using existing binary at '${binary}'`)
             binary = path.resolve(binary)
@@ -30,7 +39,7 @@ export async function getConfig(): Promise<Config> {
 
         const version = verifyVersion(versionArg)
         return {
-            binary: await downloadBinary(version),
+            binary: await downloadBinary(version, token, verify),
             diffOnly,
         }
     } finally {
@@ -41,24 +50,67 @@ const getInput = () => ({
     binary: core.getInput('binary'),
     version: core.getInput('version') || 'latest',
     diffOnly: isYes(core.getInput('diff-only')),
+    token: core.getInput('github-token'),
+    verify: core.getInput('verify').toLowerCase() !== 'false',
 })
 
 const yes = new Set(['yes', 'y', 'true', '1'])
 /** @internal exported for testing */
 export const isYes = (opt: string) => Boolean(opt) && yes.has(opt.toLowerCase())
 
-async function downloadBinary(version: Version): Promise<string> {
-    const { os, arch } = getOsAndArch()
-    const downloadPart =
-        version === 'latest' ? 'latest/download' : `download/${version}`
-    const url = `https://github.com/DonIsaac/zlint/releases/${downloadPart}/zlint-${os}-${arch}?source=github-actions`
+interface Release {
+    tag_name: string
+    assets: { name: string; digest: string | null }[]
+}
+
+async function downloadBinary(
+    version: Version,
+    token: string,
+    verify: boolean
+): Promise<string> {
+    const assetName = getAssetName()
+    // Resolve `latest` so the download, digest and attestation all match.
+    const release = await githubApi<Release>(
+        version === 'latest' ? 'releases/latest' : `releases/tags/${version}`,
+        token
+    )
+    if (!release) throw new ConfigError(`ZLint ${version} does not exist.`)
+    const tag = release.tag_name
+    const asset = release.assets.find(a => a.name === assetName)
+    if (!asset) {
+        throw new ConfigError(`ZLint ${tag} has no '${assetName}' binary.`)
+    }
+
+    const url = `https://github.com/DonIsaac/zlint/releases/download/${tag}/${assetName}?source=github-actions`
     core.info(`Downloading ZLint binary from ${url}`)
-    const bin = await tc.downloadTool(url)
+    const tmp = process.env.RUNNER_TEMP || os.tmpdir()
+    // Keep the asset name: Windows won't run a file without `.exe`.
+    const bin = await tc.downloadTool(
+        url,
+        path.join(tmp, randomUUID(), assetName)
+    )
+
+    if (verify) {
+        const digest = await sha256File(bin)
+        if (asset.digest) verifyDigest(digest, asset.digest)
+        else core.warning(`${tag} has no published digest for ${assetName}.`)
+        const signer = await verifyAttestation(digest, tag, token, tmp)
+        core.info(`Verified sha256:${digest}, attested by ${signer}`)
+    } else {
+        core.warning('Skipping ZLint binary verification.')
+    }
+
     await fs.chmod(bin, 0o755)
-
-    // TODO: verify the downloaded binary via github attestation
-
     return bin
+}
+
+/** @internal exported for testing */
+export function getAssetName(
+    platform: NodeJS.Platform = process.platform,
+    cpuArch: NodeJS.Architecture = process.arch
+): string {
+    const { os, arch } = getOsAndArch(platform, cpuArch)
+    return `zlint-${os}-${arch}${os === 'windows' ? '.exe' : ''}`
 }
 
 /** @internal exported for testing */

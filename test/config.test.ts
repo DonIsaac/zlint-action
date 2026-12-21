@@ -1,4 +1,12 @@
-import { core, inputs, resetMocks, tc } from './mocks'
+import {
+    api,
+    core,
+    fetchMock,
+    getTrustedRoot,
+    inputs,
+    resetMocks,
+    tc,
+} from './mocks'
 
 import fs from 'node:fs/promises'
 import os from 'node:os'
@@ -15,12 +23,14 @@ import {
 
 import {
     ConfigError,
+    getAssetName,
     getConfig,
     getOsAndArch,
     isYes,
     verifyExistingBinary,
     verifyVersion,
 } from '../src/config'
+import { VerificationError } from '../src/verify'
 
 let tmp: string
 let executable: string
@@ -166,18 +176,52 @@ describe('verifyExistingBinary', () => {
     })
 })
 
-describe('getConfig', () => {
-    const { os, arch } = getOsAndArch()
-    const releases = 'https://github.com/DonIsaac/zlint/releases'
+describe('getAssetName', () => {
+    test.each([
+        ['linux', 'x64', 'zlint-linux-x86_64'],
+        ['darwin', 'arm64', 'zlint-macos-aarch64'],
+        ['win32', 'x64', 'zlint-windows-x86_64.exe'],
+        ['win32', 'arm64', 'zlint-windows-aarch64.exe'],
+    ] as const)('%s-%s is %s', (platform, cpuArch, name) => {
+        expect(getAssetName(platform, cpuArch)).toBe(name)
+    })
+})
 
-    /** Stub the download with a fresh, non-executable file. */
-    async function stubDownload(): Promise<string> {
-        const file = path.join(tmp, `download-${crypto.randomUUID()}`)
-        await fs.writeFile(file, '')
-        await fs.chmod(file, 0o644)
-        tc.downloadTool.mockImplementation(async () => file)
-        return file
+describe('getConfig', () => {
+    const assetName = getAssetName()
+    const releases = 'https://github.com/DonIsaac/zlint/releases'
+    const signer = (tag: string) =>
+        `https://github.com/DonIsaac/zlint/.github/workflows/release.yaml@refs/tags/${tag}`
+    const contents = 'fake zlint binary'
+    const sha256 = new Bun.CryptoHasher('sha256').update(contents).digest('hex')
+
+    /** Publish a fake release whose asset is `contents`, with an attestation. */
+    function release(tag: string, endpoint = `releases/tags/${tag}`) {
+        api[endpoint] = {
+            tag_name: tag,
+            assets: [{ name: assetName, digest: `sha256:${sha256}` }],
+        }
+        api[`attestations/sha256:${sha256}`] = {
+            attestations: [
+                {
+                    bundle: {
+                        san: signer(tag),
+                        subject: [{ digest: { sha256 } }],
+                    },
+                },
+            ],
+        }
     }
+
+    beforeEach(() => {
+        process.env.RUNNER_TEMP = tmp
+        tc.downloadTool.mockImplementation(async (_url, dest) => {
+            await fs.mkdir(path.dirname(dest!), { recursive: true })
+            await fs.writeFile(dest!, contents)
+            await fs.chmod(dest!, 0o644)
+            return dest!
+        })
+    })
 
     test('uses an existing binary without downloading', async () => {
         inputs.binary = path.relative(process.cwd(), executable)
@@ -192,42 +236,124 @@ describe('getConfig', () => {
         expect(core.endGroup).toHaveBeenCalledTimes(1)
     })
 
+    test('never verifies or calls the network for an existing binary', async () => {
+        inputs.binary = executable
+        inputs['github-token'] = ''
+        inputs.verify = 'true'
+
+        expect((await getConfig()).binary).toBe(executable)
+        expect(fetchMock).not.toHaveBeenCalled()
+        expect(getTrustedRoot).not.toHaveBeenCalled()
+        expect(tc.downloadTool).not.toHaveBeenCalled()
+    })
+
     test('rejects an existing binary that is not executable', async () => {
         inputs.binary = notExecutable
         await expect(getConfig()).rejects.toBeInstanceOf(ConfigError)
         expect(core.endGroup).toHaveBeenCalledTimes(1)
     })
 
-    test('downloads the latest release by default', async () => {
-        const file = await stubDownload()
+    test('resolves latest to a tag, downloads and verifies it', async () => {
+        release('v0.10.0', 'releases/latest')
 
-        expect(await getConfig()).toEqual({ binary: file, diffOnly: false })
+        const { binary } = await getConfig()
+        expect(path.basename(binary)).toBe(assetName)
         expect(tc.downloadTool).toHaveBeenCalledWith(
-            `${releases}/latest/download/zlint-${os}-${arch}?source=github-actions`
+            `${releases}/download/v0.10.0/${assetName}?source=github-actions`,
+            binary
         )
+        expect(core.warning).not.toHaveBeenCalled()
         // downloaded binary is made executable
-        const { mode } = await fs.stat(file)
+        const { mode } = await fs.stat(binary)
         expect(mode & 0o777).toBe(0o755)
-    })
-
-    test("downloads the latest release for version 'latest'", async () => {
-        await stubDownload()
-        inputs.version = 'latest'
-        await getConfig()
-        expect(tc.downloadTool).toHaveBeenCalledWith(
-            `${releases}/latest/download/zlint-${os}-${arch}?source=github-actions`
-        )
     })
 
     test.each([
         ['0.10.0', 'v0.10.0'],
         ['v0.10.0', 'v0.10.0'],
     ])('downloads pinned release %p from tag %p', async (version, tag) => {
-        await stubDownload()
+        release(tag)
         inputs.version = version
         await getConfig()
-        expect(tc.downloadTool).toHaveBeenCalledWith(
-            `${releases}/download/${tag}/zlint-${os}-${arch}?source=github-actions`
+        expect(tc.downloadTool.mock.calls[0]![0]).toBe(
+            `${releases}/download/${tag}/${assetName}?source=github-actions`
+        )
+    })
+
+    test('rejects a missing release', async () => {
+        await expect(getConfig()).rejects.toThrow('ZLint latest does not exist')
+        expect(tc.downloadTool).not.toHaveBeenCalled()
+    })
+
+    test('rejects a release without a binary for this platform', async () => {
+        api['releases/latest'] = { tag_name: 'v0.10.0', assets: [] }
+        await expect(getConfig()).rejects.toThrow(`has no '${assetName}'`)
+    })
+
+    test('rejects a digest mismatch', async () => {
+        release('v0.10.0', 'releases/latest')
+        const bad = `sha256:${'0'.repeat(64)}`
+        ;(api['releases/latest'] as any).assets[0].digest = bad
+        await expect(getConfig()).rejects.toThrow(VerificationError)
+        expect(fetchMock).not.toHaveBeenCalledWith(
+            expect.stringContaining('/attestations/')
+        )
+    })
+
+    test('falls back to the attestation when there is no digest', async () => {
+        release('v0.10.0', 'releases/latest')
+        ;(api['releases/latest'] as any).assets[0].digest = null
+        await getConfig()
+        expect(core.warning).toHaveBeenCalledTimes(1)
+        expect(core.warning.mock.calls[0]![0]).toContain('no published digest')
+    })
+
+    test('rejects a binary without an attestation', async () => {
+        release('v0.10.0', 'releases/latest')
+        delete api[`attestations/sha256:${sha256}`]
+        await expect(getConfig()).rejects.toThrow('No GitHub attestation found')
+    })
+
+    test("rejects an attestation from another tag's workflow", async () => {
+        release('v0.10.0', 'releases/latest')
+        api[`attestations/sha256:${sha256}`] = {
+            attestations: [
+                {
+                    bundle: {
+                        san: signer('v0.9.1'),
+                        subject: [{ digest: { sha256 } }],
+                    },
+                },
+            ],
+        }
+        await expect(getConfig()).rejects.toThrow('certificate identity error')
+    })
+
+    test('rejects an attestation for a different binary', async () => {
+        release('v0.10.0', 'releases/latest')
+        api[`attestations/sha256:${sha256}`] = {
+            attestations: [
+                {
+                    bundle: {
+                        san: signer('v0.10.0'),
+                        subject: [{ digest: { sha256: '0'.repeat(64) } }],
+                    },
+                },
+            ],
+        }
+        await expect(getConfig()).rejects.toThrow(
+            `attestation is not for sha256:${sha256}`
+        )
+    })
+
+    test("skips verification when verify is 'false'", async () => {
+        release('v0.10.0', 'releases/latest')
+        ;(api['releases/latest'] as any).assets[0].digest = 'sha256:bad'
+        inputs.verify = 'false'
+        await getConfig()
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+        expect(core.warning).toHaveBeenCalledWith(
+            'Skipping ZLint binary verification.'
         )
     })
 

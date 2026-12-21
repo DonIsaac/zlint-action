@@ -1,5 +1,6 @@
 /**
- * Shared module mocks for `@actions/*` and `node:child_process`.
+ * Shared module mocks for `@actions/*`, `@sigstore/*`, `node:child_process`
+ * and `fetch`.
  *
  * `mock.module` is process-wide in `bun test`, so every test file imports this
  * module (before importing anything from `src/`) instead of registering its
@@ -7,7 +8,7 @@
  */
 import { EventEmitter } from 'node:events'
 import { PassThrough } from 'node:stream'
-import { mock } from 'bun:test'
+import { mock, spyOn } from 'bun:test'
 
 /** Action inputs returned by the mocked `core.getInput`. */
 export const inputs: Record<string, string> = {}
@@ -15,6 +16,7 @@ export const inputs: Record<string, string> = {}
 export const core = {
     getInput: mock((name: string) => inputs[name] ?? ''),
     info: mock((_message: string) => {}),
+    warning: mock((_message: string) => {}),
     debug: mock((_message: string) => {}),
     error: mock((_message: string | Error) => {}),
     setFailed: mock((_message: string | Error) => {}),
@@ -35,11 +37,65 @@ export const exec = mock(
 mock.module('@actions/exec', () => ({ exec }))
 
 export const tc = {
-    downloadTool: mock(async (_url: string): Promise<string> => {
-        throw new Error('downloadTool not stubbed')
-    }),
+    downloadTool: mock(
+        async (_url: string, _dest?: string): Promise<string> => {
+            throw new Error('downloadTool not stubbed')
+        }
+    ),
 }
 mock.module('@actions/tool-cache', () => tc)
+
+/**
+ * Fake attestation bundle. The mocked `@sigstore/*` modules treat `san` as the
+ * signing certificate's identity and `subject` as the signed statement's
+ * subject.
+ */
+export interface FakeBundle {
+    san: string
+    subject: { digest: { sha256: string } }[]
+}
+mock.module('@sigstore/bundle', () => ({
+    bundleFromJSON: ({ san, subject }: FakeBundle) => ({
+        san,
+        content: {
+            $case: 'dsseEnvelope',
+            dsseEnvelope: {
+                payload: Buffer.from(JSON.stringify({ subject })),
+            },
+        },
+    }),
+}))
+export const getTrustedRoot = mock(async () => ({}))
+mock.module('@sigstore/tuf', () => ({ getTrustedRoot }))
+mock.module('@sigstore/verify', () => ({
+    toTrustMaterial: () => ({}),
+    toSignedEntity: (bundle: unknown) => bundle,
+    Verifier: class {
+        verify(
+            entity: { san: string },
+            policy: { subjectAlternativeName: RegExp }
+        ) {
+            if (!policy.subjectAlternativeName.test(entity.san)) {
+                throw new Error(`certificate identity error, got ${entity.san}`)
+            }
+            return { identity: { subjectAlternativeName: entity.san } }
+        }
+    },
+}))
+
+/** Fake DonIsaac/zlint REST API, keyed by endpoint (e.g. `releases/latest`). */
+export const api: Record<string, unknown> = {}
+export const fetchMock = spyOn(globalThis, 'fetch')
+function stubFetch() {
+    fetchMock.mockImplementation((async (url: string | URL | Request) => {
+        const prefix = 'https://api.github.com/repos/DonIsaac/zlint/'
+        const endpoint = decodeURIComponent(String(url).slice(prefix.length))
+        return endpoint in api
+            ? Response.json(api[endpoint])
+            : new Response('Not Found', { status: 404 })
+    }) as typeof fetch)
+}
+stubFetch()
 
 export class FakeChild extends EventEmitter {
     stdout = new PassThrough()
@@ -84,6 +140,10 @@ export function resetMocks() {
     tc.downloadTool.mockImplementation(async () => {
         throw new Error('downloadTool not stubbed')
     })
+    for (const key of Object.keys(api)) delete api[key]
+    fetchMock.mockClear()
+    getTrustedRoot.mockClear()
+    stubFetch()
     spawn.mockClear()
     spawned.length = 0
     spawnBehavior.exitCode = 0

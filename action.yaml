@@ -18,7 +18,15 @@ inputs:
     description: When triggered by a `pull_request`, only lint files that have changed.
     required: false
     default: 'true'
+  github-token:
+    description: Token used to look up ZLint releases and attestations.
+    required: false
+    default: ${{ github.token }}
+  verify:
+    description: Check the downloaded binary's digest and GitHub attestation before running it.
+    required: false
+    default: 'true'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'

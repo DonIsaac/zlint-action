@@ -9244,19 +9244,19 @@ var require_request2 = __commonJS(function(exports, module) {
         request = makeRequest({ urlList: [parsedURL] }), fallbackMode = "cors";
       } else
         this[kDispatcher] = init.dispatcher || input[kDispatcher], assert(input instanceof Request), request = input[kState], signal = input[kSignal];
-      let origin = environmentSettingsObject.settingsObject.origin, window = "client";
+      let origin = environmentSettingsObject.settingsObject.origin, window2 = "client";
       if (request.window?.constructor?.name === "EnvironmentSettingsObject" && sameOrigin(request.window, origin))
-        window = request.window;
+        window2 = request.window;
       if (init.window != null)
-        throw TypeError(`'window' option '${window}' must be null`);
+        throw TypeError(`'window' option '${window2}' must be null`);
       if ("window" in init)
-        window = "no-window";
+        window2 = "no-window";
       request = makeRequest({
         method: request.method,
         headersList: request.headersList,
         unsafeRequest: request.unsafeRequest,
         client: environmentSettingsObject.settingsObject,
-        window,
+        window: window2,
         priority: request.priority,
         origin: request.origin,
         referrer: request.referrer,
@@ -9728,7 +9728,7 @@ var require_fetch = __commonJS(function(exports, module) {
   function handleFetchDone(response) {
     finalizeAndReportTiming(response, "fetch");
   }
-  function fetch(input, init = void 0) {
+  function fetch2(input, init = void 0) {
     webidl.argumentLengthCheck(arguments, 1, "globalThis.fetch");
     let p = createDeferredPromise(), requestObject;
     try {
@@ -10380,7 +10380,7 @@ var require_fetch = __commonJS(function(exports, module) {
     }
   }
   module.exports = {
-    fetch,
+    fetch: fetch2,
     Fetch,
     fetching,
     finalizeAndReportTiming
@@ -15742,6 +15742,8939 @@ var require_semver2 = __commonJS(function(exports, module) {
   };
 });
 
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/envelope.js
+var require_envelope = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Signature = exports.Envelope = void 0;
+  exports.Envelope = {
+    fromJSON(object) {
+      return {
+        payload: isSet(object.payload) ? Buffer.from(bytesFromBase64(object.payload)) : Buffer.alloc(0),
+        payloadType: isSet(object.payloadType) ? globalThis.String(object.payloadType) : "",
+        signatures: globalThis.Array.isArray(object?.signatures) ? object.signatures.map((e) => exports.Signature.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.payload.length !== 0)
+        obj.payload = base64FromBytes(message.payload);
+      if (message.payloadType !== "")
+        obj.payloadType = message.payloadType;
+      if (message.signatures?.length)
+        obj.signatures = message.signatures.map((e) => exports.Signature.toJSON(e));
+      return obj;
+    }
+  };
+  exports.Signature = {
+    fromJSON(object) {
+      return {
+        sig: isSet(object.sig) ? Buffer.from(bytesFromBase64(object.sig)) : Buffer.alloc(0),
+        keyid: isSet(object.keyid) ? globalThis.String(object.keyid) : ""
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.sig.length !== 0)
+        obj.sig = base64FromBytes(message.sig);
+      if (message.keyid !== "")
+        obj.keyid = message.keyid;
+      return obj;
+    }
+  };
+  function bytesFromBase64(b64) {
+    return Uint8Array.from(globalThis.Buffer.from(b64, "base64"));
+  }
+  function base64FromBytes(arr) {
+    return globalThis.Buffer.from(arr).toString("base64");
+  }
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/google/protobuf/timestamp.js
+var require_timestamp = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Timestamp = void 0;
+  exports.Timestamp = {
+    fromJSON(object) {
+      return {
+        seconds: isSet(object.seconds) ? globalThis.String(object.seconds) : "0",
+        nanos: isSet(object.nanos) ? globalThis.Number(object.nanos) : 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.seconds !== "0")
+        obj.seconds = message.seconds;
+      if (message.nanos !== 0)
+        obj.nanos = Math.round(message.nanos);
+      return obj;
+    }
+  };
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_common.js
+var require_sigstore_common = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TimeRange = exports.X509CertificateChain = exports.SubjectAlternativeName = exports.X509Certificate = exports.DistinguishedName = exports.ObjectIdentifierValuePair = exports.ObjectIdentifier = exports.PublicKeyIdentifier = exports.PublicKey = exports.RFC3161SignedTimestamp = exports.LogId = exports.MessageSignature = exports.HashOutput = exports.SubjectAlternativeNameType = exports.PublicKeyDetails = exports.HashAlgorithm = void 0;
+  exports.hashAlgorithmFromJSON = hashAlgorithmFromJSON;
+  exports.hashAlgorithmToJSON = hashAlgorithmToJSON;
+  exports.publicKeyDetailsFromJSON = publicKeyDetailsFromJSON;
+  exports.publicKeyDetailsToJSON = publicKeyDetailsToJSON;
+  exports.subjectAlternativeNameTypeFromJSON = subjectAlternativeNameTypeFromJSON;
+  exports.subjectAlternativeNameTypeToJSON = subjectAlternativeNameTypeToJSON;
+  var timestamp_1 = require_timestamp(), HashAlgorithm;
+  (function(HashAlgorithm) {
+    HashAlgorithm[HashAlgorithm.HASH_ALGORITHM_UNSPECIFIED = 0] = "HASH_ALGORITHM_UNSPECIFIED", HashAlgorithm[HashAlgorithm.SHA2_256 = 1] = "SHA2_256", HashAlgorithm[HashAlgorithm.SHA2_384 = 2] = "SHA2_384", HashAlgorithm[HashAlgorithm.SHA2_512 = 3] = "SHA2_512", HashAlgorithm[HashAlgorithm.SHA3_256 = 4] = "SHA3_256", HashAlgorithm[HashAlgorithm.SHA3_384 = 5] = "SHA3_384";
+  })(HashAlgorithm || (exports.HashAlgorithm = HashAlgorithm = {}));
+  function hashAlgorithmFromJSON(object) {
+    switch (object) {
+      case 0:
+      case "HASH_ALGORITHM_UNSPECIFIED":
+        return HashAlgorithm.HASH_ALGORITHM_UNSPECIFIED;
+      case 1:
+      case "SHA2_256":
+        return HashAlgorithm.SHA2_256;
+      case 2:
+      case "SHA2_384":
+        return HashAlgorithm.SHA2_384;
+      case 3:
+      case "SHA2_512":
+        return HashAlgorithm.SHA2_512;
+      case 4:
+      case "SHA3_256":
+        return HashAlgorithm.SHA3_256;
+      case 5:
+      case "SHA3_384":
+        return HashAlgorithm.SHA3_384;
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum HashAlgorithm");
+    }
+  }
+  function hashAlgorithmToJSON(object) {
+    switch (object) {
+      case HashAlgorithm.HASH_ALGORITHM_UNSPECIFIED:
+        return "HASH_ALGORITHM_UNSPECIFIED";
+      case HashAlgorithm.SHA2_256:
+        return "SHA2_256";
+      case HashAlgorithm.SHA2_384:
+        return "SHA2_384";
+      case HashAlgorithm.SHA2_512:
+        return "SHA2_512";
+      case HashAlgorithm.SHA3_256:
+        return "SHA3_256";
+      case HashAlgorithm.SHA3_384:
+        return "SHA3_384";
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum HashAlgorithm");
+    }
+  }
+  var PublicKeyDetails;
+  (function(PublicKeyDetails) {
+    PublicKeyDetails[PublicKeyDetails.PUBLIC_KEY_DETAILS_UNSPECIFIED = 0] = "PUBLIC_KEY_DETAILS_UNSPECIFIED", PublicKeyDetails[PublicKeyDetails.PKCS1_RSA_PKCS1V5 = 1] = "PKCS1_RSA_PKCS1V5", PublicKeyDetails[PublicKeyDetails.PKCS1_RSA_PSS = 2] = "PKCS1_RSA_PSS", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PKCS1V5 = 3] = "PKIX_RSA_PKCS1V5", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PSS = 4] = "PKIX_RSA_PSS", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PKCS1V15_2048_SHA256 = 9] = "PKIX_RSA_PKCS1V15_2048_SHA256", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PKCS1V15_3072_SHA256 = 10] = "PKIX_RSA_PKCS1V15_3072_SHA256", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PKCS1V15_4096_SHA256 = 11] = "PKIX_RSA_PKCS1V15_4096_SHA256", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PSS_2048_SHA256 = 16] = "PKIX_RSA_PSS_2048_SHA256", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PSS_3072_SHA256 = 17] = "PKIX_RSA_PSS_3072_SHA256", PublicKeyDetails[PublicKeyDetails.PKIX_RSA_PSS_4096_SHA256 = 18] = "PKIX_RSA_PSS_4096_SHA256", PublicKeyDetails[PublicKeyDetails.PKIX_ECDSA_P256_HMAC_SHA_256 = 6] = "PKIX_ECDSA_P256_HMAC_SHA_256", PublicKeyDetails[PublicKeyDetails.PKIX_ECDSA_P256_SHA_256 = 5] = "PKIX_ECDSA_P256_SHA_256", PublicKeyDetails[PublicKeyDetails.PKIX_ECDSA_P384_SHA_384 = 12] = "PKIX_ECDSA_P384_SHA_384", PublicKeyDetails[PublicKeyDetails.PKIX_ECDSA_P521_SHA_512 = 13] = "PKIX_ECDSA_P521_SHA_512", PublicKeyDetails[PublicKeyDetails.PKIX_ED25519 = 7] = "PKIX_ED25519", PublicKeyDetails[PublicKeyDetails.PKIX_ED25519_PH = 8] = "PKIX_ED25519_PH", PublicKeyDetails[PublicKeyDetails.PKIX_ECDSA_P384_SHA_256 = 19] = "PKIX_ECDSA_P384_SHA_256", PublicKeyDetails[PublicKeyDetails.PKIX_ECDSA_P521_SHA_256 = 20] = "PKIX_ECDSA_P521_SHA_256", PublicKeyDetails[PublicKeyDetails.LMS_SHA256 = 14] = "LMS_SHA256", PublicKeyDetails[PublicKeyDetails.LMOTS_SHA256 = 15] = "LMOTS_SHA256", PublicKeyDetails[PublicKeyDetails.ML_DSA_44 = 23] = "ML_DSA_44", PublicKeyDetails[PublicKeyDetails.ML_DSA_65 = 21] = "ML_DSA_65", PublicKeyDetails[PublicKeyDetails.ML_DSA_87 = 22] = "ML_DSA_87";
+  })(PublicKeyDetails || (exports.PublicKeyDetails = PublicKeyDetails = {}));
+  function publicKeyDetailsFromJSON(object) {
+    switch (object) {
+      case 0:
+      case "PUBLIC_KEY_DETAILS_UNSPECIFIED":
+        return PublicKeyDetails.PUBLIC_KEY_DETAILS_UNSPECIFIED;
+      case 1:
+      case "PKCS1_RSA_PKCS1V5":
+        return PublicKeyDetails.PKCS1_RSA_PKCS1V5;
+      case 2:
+      case "PKCS1_RSA_PSS":
+        return PublicKeyDetails.PKCS1_RSA_PSS;
+      case 3:
+      case "PKIX_RSA_PKCS1V5":
+        return PublicKeyDetails.PKIX_RSA_PKCS1V5;
+      case 4:
+      case "PKIX_RSA_PSS":
+        return PublicKeyDetails.PKIX_RSA_PSS;
+      case 9:
+      case "PKIX_RSA_PKCS1V15_2048_SHA256":
+        return PublicKeyDetails.PKIX_RSA_PKCS1V15_2048_SHA256;
+      case 10:
+      case "PKIX_RSA_PKCS1V15_3072_SHA256":
+        return PublicKeyDetails.PKIX_RSA_PKCS1V15_3072_SHA256;
+      case 11:
+      case "PKIX_RSA_PKCS1V15_4096_SHA256":
+        return PublicKeyDetails.PKIX_RSA_PKCS1V15_4096_SHA256;
+      case 16:
+      case "PKIX_RSA_PSS_2048_SHA256":
+        return PublicKeyDetails.PKIX_RSA_PSS_2048_SHA256;
+      case 17:
+      case "PKIX_RSA_PSS_3072_SHA256":
+        return PublicKeyDetails.PKIX_RSA_PSS_3072_SHA256;
+      case 18:
+      case "PKIX_RSA_PSS_4096_SHA256":
+        return PublicKeyDetails.PKIX_RSA_PSS_4096_SHA256;
+      case 6:
+      case "PKIX_ECDSA_P256_HMAC_SHA_256":
+        return PublicKeyDetails.PKIX_ECDSA_P256_HMAC_SHA_256;
+      case 5:
+      case "PKIX_ECDSA_P256_SHA_256":
+        return PublicKeyDetails.PKIX_ECDSA_P256_SHA_256;
+      case 12:
+      case "PKIX_ECDSA_P384_SHA_384":
+        return PublicKeyDetails.PKIX_ECDSA_P384_SHA_384;
+      case 13:
+      case "PKIX_ECDSA_P521_SHA_512":
+        return PublicKeyDetails.PKIX_ECDSA_P521_SHA_512;
+      case 7:
+      case "PKIX_ED25519":
+        return PublicKeyDetails.PKIX_ED25519;
+      case 8:
+      case "PKIX_ED25519_PH":
+        return PublicKeyDetails.PKIX_ED25519_PH;
+      case 19:
+      case "PKIX_ECDSA_P384_SHA_256":
+        return PublicKeyDetails.PKIX_ECDSA_P384_SHA_256;
+      case 20:
+      case "PKIX_ECDSA_P521_SHA_256":
+        return PublicKeyDetails.PKIX_ECDSA_P521_SHA_256;
+      case 14:
+      case "LMS_SHA256":
+        return PublicKeyDetails.LMS_SHA256;
+      case 15:
+      case "LMOTS_SHA256":
+        return PublicKeyDetails.LMOTS_SHA256;
+      case 23:
+      case "ML_DSA_44":
+        return PublicKeyDetails.ML_DSA_44;
+      case 21:
+      case "ML_DSA_65":
+        return PublicKeyDetails.ML_DSA_65;
+      case 22:
+      case "ML_DSA_87":
+        return PublicKeyDetails.ML_DSA_87;
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum PublicKeyDetails");
+    }
+  }
+  function publicKeyDetailsToJSON(object) {
+    switch (object) {
+      case PublicKeyDetails.PUBLIC_KEY_DETAILS_UNSPECIFIED:
+        return "PUBLIC_KEY_DETAILS_UNSPECIFIED";
+      case PublicKeyDetails.PKCS1_RSA_PKCS1V5:
+        return "PKCS1_RSA_PKCS1V5";
+      case PublicKeyDetails.PKCS1_RSA_PSS:
+        return "PKCS1_RSA_PSS";
+      case PublicKeyDetails.PKIX_RSA_PKCS1V5:
+        return "PKIX_RSA_PKCS1V5";
+      case PublicKeyDetails.PKIX_RSA_PSS:
+        return "PKIX_RSA_PSS";
+      case PublicKeyDetails.PKIX_RSA_PKCS1V15_2048_SHA256:
+        return "PKIX_RSA_PKCS1V15_2048_SHA256";
+      case PublicKeyDetails.PKIX_RSA_PKCS1V15_3072_SHA256:
+        return "PKIX_RSA_PKCS1V15_3072_SHA256";
+      case PublicKeyDetails.PKIX_RSA_PKCS1V15_4096_SHA256:
+        return "PKIX_RSA_PKCS1V15_4096_SHA256";
+      case PublicKeyDetails.PKIX_RSA_PSS_2048_SHA256:
+        return "PKIX_RSA_PSS_2048_SHA256";
+      case PublicKeyDetails.PKIX_RSA_PSS_3072_SHA256:
+        return "PKIX_RSA_PSS_3072_SHA256";
+      case PublicKeyDetails.PKIX_RSA_PSS_4096_SHA256:
+        return "PKIX_RSA_PSS_4096_SHA256";
+      case PublicKeyDetails.PKIX_ECDSA_P256_HMAC_SHA_256:
+        return "PKIX_ECDSA_P256_HMAC_SHA_256";
+      case PublicKeyDetails.PKIX_ECDSA_P256_SHA_256:
+        return "PKIX_ECDSA_P256_SHA_256";
+      case PublicKeyDetails.PKIX_ECDSA_P384_SHA_384:
+        return "PKIX_ECDSA_P384_SHA_384";
+      case PublicKeyDetails.PKIX_ECDSA_P521_SHA_512:
+        return "PKIX_ECDSA_P521_SHA_512";
+      case PublicKeyDetails.PKIX_ED25519:
+        return "PKIX_ED25519";
+      case PublicKeyDetails.PKIX_ED25519_PH:
+        return "PKIX_ED25519_PH";
+      case PublicKeyDetails.PKIX_ECDSA_P384_SHA_256:
+        return "PKIX_ECDSA_P384_SHA_256";
+      case PublicKeyDetails.PKIX_ECDSA_P521_SHA_256:
+        return "PKIX_ECDSA_P521_SHA_256";
+      case PublicKeyDetails.LMS_SHA256:
+        return "LMS_SHA256";
+      case PublicKeyDetails.LMOTS_SHA256:
+        return "LMOTS_SHA256";
+      case PublicKeyDetails.ML_DSA_44:
+        return "ML_DSA_44";
+      case PublicKeyDetails.ML_DSA_65:
+        return "ML_DSA_65";
+      case PublicKeyDetails.ML_DSA_87:
+        return "ML_DSA_87";
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum PublicKeyDetails");
+    }
+  }
+  var SubjectAlternativeNameType;
+  (function(SubjectAlternativeNameType) {
+    SubjectAlternativeNameType[SubjectAlternativeNameType.SUBJECT_ALTERNATIVE_NAME_TYPE_UNSPECIFIED = 0] = "SUBJECT_ALTERNATIVE_NAME_TYPE_UNSPECIFIED", SubjectAlternativeNameType[SubjectAlternativeNameType.EMAIL = 1] = "EMAIL", SubjectAlternativeNameType[SubjectAlternativeNameType.URI = 2] = "URI", SubjectAlternativeNameType[SubjectAlternativeNameType.OTHER_NAME = 3] = "OTHER_NAME";
+  })(SubjectAlternativeNameType || (exports.SubjectAlternativeNameType = SubjectAlternativeNameType = {}));
+  function subjectAlternativeNameTypeFromJSON(object) {
+    switch (object) {
+      case 0:
+      case "SUBJECT_ALTERNATIVE_NAME_TYPE_UNSPECIFIED":
+        return SubjectAlternativeNameType.SUBJECT_ALTERNATIVE_NAME_TYPE_UNSPECIFIED;
+      case 1:
+      case "EMAIL":
+        return SubjectAlternativeNameType.EMAIL;
+      case 2:
+      case "URI":
+        return SubjectAlternativeNameType.URI;
+      case 3:
+      case "OTHER_NAME":
+        return SubjectAlternativeNameType.OTHER_NAME;
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum SubjectAlternativeNameType");
+    }
+  }
+  function subjectAlternativeNameTypeToJSON(object) {
+    switch (object) {
+      case SubjectAlternativeNameType.SUBJECT_ALTERNATIVE_NAME_TYPE_UNSPECIFIED:
+        return "SUBJECT_ALTERNATIVE_NAME_TYPE_UNSPECIFIED";
+      case SubjectAlternativeNameType.EMAIL:
+        return "EMAIL";
+      case SubjectAlternativeNameType.URI:
+        return "URI";
+      case SubjectAlternativeNameType.OTHER_NAME:
+        return "OTHER_NAME";
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum SubjectAlternativeNameType");
+    }
+  }
+  exports.HashOutput = {
+    fromJSON(object) {
+      return {
+        algorithm: isSet(object.algorithm) ? hashAlgorithmFromJSON(object.algorithm) : 0,
+        digest: isSet(object.digest) ? Buffer.from(bytesFromBase64(object.digest)) : Buffer.alloc(0)
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.algorithm !== 0)
+        obj.algorithm = hashAlgorithmToJSON(message.algorithm);
+      if (message.digest.length !== 0)
+        obj.digest = base64FromBytes(message.digest);
+      return obj;
+    }
+  };
+  exports.MessageSignature = {
+    fromJSON(object) {
+      return {
+        messageDigest: isSet(object.messageDigest) ? exports.HashOutput.fromJSON(object.messageDigest) : void 0,
+        signature: isSet(object.signature) ? Buffer.from(bytesFromBase64(object.signature)) : Buffer.alloc(0)
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.messageDigest !== void 0)
+        obj.messageDigest = exports.HashOutput.toJSON(message.messageDigest);
+      if (message.signature.length !== 0)
+        obj.signature = base64FromBytes(message.signature);
+      return obj;
+    }
+  };
+  exports.LogId = {
+    fromJSON(object) {
+      return { keyId: isSet(object.keyId) ? Buffer.from(bytesFromBase64(object.keyId)) : Buffer.alloc(0) };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.keyId.length !== 0)
+        obj.keyId = base64FromBytes(message.keyId);
+      return obj;
+    }
+  };
+  exports.RFC3161SignedTimestamp = {
+    fromJSON(object) {
+      return {
+        signedTimestamp: isSet(object.signedTimestamp) ? Buffer.from(bytesFromBase64(object.signedTimestamp)) : Buffer.alloc(0)
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.signedTimestamp.length !== 0)
+        obj.signedTimestamp = base64FromBytes(message.signedTimestamp);
+      return obj;
+    }
+  };
+  exports.PublicKey = {
+    fromJSON(object) {
+      return {
+        rawBytes: isSet(object.rawBytes) ? Buffer.from(bytesFromBase64(object.rawBytes)) : void 0,
+        keyDetails: isSet(object.keyDetails) ? publicKeyDetailsFromJSON(object.keyDetails) : 0,
+        validFor: isSet(object.validFor) ? exports.TimeRange.fromJSON(object.validFor) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.rawBytes !== void 0)
+        obj.rawBytes = base64FromBytes(message.rawBytes);
+      if (message.keyDetails !== 0)
+        obj.keyDetails = publicKeyDetailsToJSON(message.keyDetails);
+      if (message.validFor !== void 0)
+        obj.validFor = exports.TimeRange.toJSON(message.validFor);
+      return obj;
+    }
+  };
+  exports.PublicKeyIdentifier = {
+    fromJSON(object) {
+      return { hint: isSet(object.hint) ? globalThis.String(object.hint) : "" };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.hint !== "")
+        obj.hint = message.hint;
+      return obj;
+    }
+  };
+  exports.ObjectIdentifier = {
+    fromJSON(object) {
+      return { id: globalThis.Array.isArray(object?.id) ? object.id.map((e) => globalThis.Number(e)) : [] };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.id?.length)
+        obj.id = message.id.map((e) => Math.round(e));
+      return obj;
+    }
+  };
+  exports.ObjectIdentifierValuePair = {
+    fromJSON(object) {
+      return {
+        oid: isSet(object.oid) ? exports.ObjectIdentifier.fromJSON(object.oid) : void 0,
+        value: isSet(object.value) ? Buffer.from(bytesFromBase64(object.value)) : Buffer.alloc(0)
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.oid !== void 0)
+        obj.oid = exports.ObjectIdentifier.toJSON(message.oid);
+      if (message.value.length !== 0)
+        obj.value = base64FromBytes(message.value);
+      return obj;
+    }
+  };
+  exports.DistinguishedName = {
+    fromJSON(object) {
+      return {
+        organization: isSet(object.organization) ? globalThis.String(object.organization) : "",
+        commonName: isSet(object.commonName) ? globalThis.String(object.commonName) : ""
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.organization !== "")
+        obj.organization = message.organization;
+      if (message.commonName !== "")
+        obj.commonName = message.commonName;
+      return obj;
+    }
+  };
+  exports.X509Certificate = {
+    fromJSON(object) {
+      return { rawBytes: isSet(object.rawBytes) ? Buffer.from(bytesFromBase64(object.rawBytes)) : Buffer.alloc(0) };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.rawBytes.length !== 0)
+        obj.rawBytes = base64FromBytes(message.rawBytes);
+      return obj;
+    }
+  };
+  exports.SubjectAlternativeName = {
+    fromJSON(object) {
+      return {
+        type: isSet(object.type) ? subjectAlternativeNameTypeFromJSON(object.type) : 0,
+        identity: isSet(object.regexp) ? { $case: "regexp", regexp: globalThis.String(object.regexp) } : isSet(object.value) ? { $case: "value", value: globalThis.String(object.value) } : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.type !== 0)
+        obj.type = subjectAlternativeNameTypeToJSON(message.type);
+      if (message.identity?.$case === "regexp")
+        obj.regexp = message.identity.regexp;
+      else if (message.identity?.$case === "value")
+        obj.value = message.identity.value;
+      return obj;
+    }
+  };
+  exports.X509CertificateChain = {
+    fromJSON(object) {
+      return {
+        certificates: globalThis.Array.isArray(object?.certificates) ? object.certificates.map((e) => exports.X509Certificate.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.certificates?.length)
+        obj.certificates = message.certificates.map((e) => exports.X509Certificate.toJSON(e));
+      return obj;
+    }
+  };
+  exports.TimeRange = {
+    fromJSON(object) {
+      return {
+        start: isSet(object.start) ? fromJsonTimestamp(object.start) : void 0,
+        end: isSet(object.end) ? fromJsonTimestamp(object.end) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.start !== void 0)
+        obj.start = message.start.toISOString();
+      if (message.end !== void 0)
+        obj.end = message.end.toISOString();
+      return obj;
+    }
+  };
+  function bytesFromBase64(b64) {
+    return Uint8Array.from(globalThis.Buffer.from(b64, "base64"));
+  }
+  function base64FromBytes(arr) {
+    return globalThis.Buffer.from(arr).toString("base64");
+  }
+  function fromTimestamp(t) {
+    let millis = (globalThis.Number(t.seconds) || 0) * 1000;
+    return millis += (t.nanos || 0) / 1e6, new globalThis.Date(millis);
+  }
+  function fromJsonTimestamp(o) {
+    if (o instanceof globalThis.Date)
+      return o;
+    else if (typeof o === "string")
+      return new globalThis.Date(o);
+    else
+      return fromTimestamp(timestamp_1.Timestamp.fromJSON(o));
+  }
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_rekor.js
+var require_sigstore_rekor = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TransparencyLogEntry = exports.InclusionPromise = exports.InclusionProof = exports.Checkpoint = exports.KindVersion = void 0;
+  var sigstore_common_1 = require_sigstore_common();
+  exports.KindVersion = {
+    fromJSON(object) {
+      return {
+        kind: isSet(object.kind) ? globalThis.String(object.kind) : "",
+        version: isSet(object.version) ? globalThis.String(object.version) : ""
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.kind !== "")
+        obj.kind = message.kind;
+      if (message.version !== "")
+        obj.version = message.version;
+      return obj;
+    }
+  };
+  exports.Checkpoint = {
+    fromJSON(object) {
+      return { envelope: isSet(object.envelope) ? globalThis.String(object.envelope) : "" };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.envelope !== "")
+        obj.envelope = message.envelope;
+      return obj;
+    }
+  };
+  exports.InclusionProof = {
+    fromJSON(object) {
+      return {
+        logIndex: isSet(object.logIndex) ? globalThis.String(object.logIndex) : "0",
+        rootHash: isSet(object.rootHash) ? Buffer.from(bytesFromBase64(object.rootHash)) : Buffer.alloc(0),
+        treeSize: isSet(object.treeSize) ? globalThis.String(object.treeSize) : "0",
+        hashes: globalThis.Array.isArray(object?.hashes) ? object.hashes.map((e) => Buffer.from(bytesFromBase64(e))) : [],
+        checkpoint: isSet(object.checkpoint) ? exports.Checkpoint.fromJSON(object.checkpoint) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.logIndex !== "0")
+        obj.logIndex = message.logIndex;
+      if (message.rootHash.length !== 0)
+        obj.rootHash = base64FromBytes(message.rootHash);
+      if (message.treeSize !== "0")
+        obj.treeSize = message.treeSize;
+      if (message.hashes?.length)
+        obj.hashes = message.hashes.map((e) => base64FromBytes(e));
+      if (message.checkpoint !== void 0)
+        obj.checkpoint = exports.Checkpoint.toJSON(message.checkpoint);
+      return obj;
+    }
+  };
+  exports.InclusionPromise = {
+    fromJSON(object) {
+      return {
+        signedEntryTimestamp: isSet(object.signedEntryTimestamp) ? Buffer.from(bytesFromBase64(object.signedEntryTimestamp)) : Buffer.alloc(0)
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.signedEntryTimestamp.length !== 0)
+        obj.signedEntryTimestamp = base64FromBytes(message.signedEntryTimestamp);
+      return obj;
+    }
+  };
+  exports.TransparencyLogEntry = {
+    fromJSON(object) {
+      return {
+        logIndex: isSet(object.logIndex) ? globalThis.String(object.logIndex) : "0",
+        logId: isSet(object.logId) ? sigstore_common_1.LogId.fromJSON(object.logId) : void 0,
+        kindVersion: isSet(object.kindVersion) ? exports.KindVersion.fromJSON(object.kindVersion) : void 0,
+        integratedTime: isSet(object.integratedTime) ? globalThis.String(object.integratedTime) : "0",
+        inclusionPromise: isSet(object.inclusionPromise) ? exports.InclusionPromise.fromJSON(object.inclusionPromise) : void 0,
+        inclusionProof: isSet(object.inclusionProof) ? exports.InclusionProof.fromJSON(object.inclusionProof) : void 0,
+        canonicalizedBody: isSet(object.canonicalizedBody) ? Buffer.from(bytesFromBase64(object.canonicalizedBody)) : Buffer.alloc(0)
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.logIndex !== "0")
+        obj.logIndex = message.logIndex;
+      if (message.logId !== void 0)
+        obj.logId = sigstore_common_1.LogId.toJSON(message.logId);
+      if (message.kindVersion !== void 0)
+        obj.kindVersion = exports.KindVersion.toJSON(message.kindVersion);
+      if (message.integratedTime !== "0")
+        obj.integratedTime = message.integratedTime;
+      if (message.inclusionPromise !== void 0)
+        obj.inclusionPromise = exports.InclusionPromise.toJSON(message.inclusionPromise);
+      if (message.inclusionProof !== void 0)
+        obj.inclusionProof = exports.InclusionProof.toJSON(message.inclusionProof);
+      if (message.canonicalizedBody.length !== 0)
+        obj.canonicalizedBody = base64FromBytes(message.canonicalizedBody);
+      return obj;
+    }
+  };
+  function bytesFromBase64(b64) {
+    return Uint8Array.from(globalThis.Buffer.from(b64, "base64"));
+  }
+  function base64FromBytes(arr) {
+    return globalThis.Buffer.from(arr).toString("base64");
+  }
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_bundle.js
+var require_sigstore_bundle = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Bundle = exports.VerificationMaterial = exports.TimestampVerificationData = void 0;
+  var envelope_1 = require_envelope(), sigstore_common_1 = require_sigstore_common(), sigstore_rekor_1 = require_sigstore_rekor();
+  exports.TimestampVerificationData = {
+    fromJSON(object) {
+      return {
+        rfc3161Timestamps: globalThis.Array.isArray(object?.rfc3161Timestamps) ? object.rfc3161Timestamps.map((e) => sigstore_common_1.RFC3161SignedTimestamp.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.rfc3161Timestamps?.length)
+        obj.rfc3161Timestamps = message.rfc3161Timestamps.map((e) => sigstore_common_1.RFC3161SignedTimestamp.toJSON(e));
+      return obj;
+    }
+  };
+  exports.VerificationMaterial = {
+    fromJSON(object) {
+      return {
+        content: isSet(object.publicKey) ? { $case: "publicKey", publicKey: sigstore_common_1.PublicKeyIdentifier.fromJSON(object.publicKey) } : isSet(object.x509CertificateChain) ? {
+          $case: "x509CertificateChain",
+          x509CertificateChain: sigstore_common_1.X509CertificateChain.fromJSON(object.x509CertificateChain)
+        } : isSet(object.certificate) ? { $case: "certificate", certificate: sigstore_common_1.X509Certificate.fromJSON(object.certificate) } : void 0,
+        tlogEntries: globalThis.Array.isArray(object?.tlogEntries) ? object.tlogEntries.map((e) => sigstore_rekor_1.TransparencyLogEntry.fromJSON(e)) : [],
+        timestampVerificationData: isSet(object.timestampVerificationData) ? exports.TimestampVerificationData.fromJSON(object.timestampVerificationData) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.content?.$case === "publicKey")
+        obj.publicKey = sigstore_common_1.PublicKeyIdentifier.toJSON(message.content.publicKey);
+      else if (message.content?.$case === "x509CertificateChain")
+        obj.x509CertificateChain = sigstore_common_1.X509CertificateChain.toJSON(message.content.x509CertificateChain);
+      else if (message.content?.$case === "certificate")
+        obj.certificate = sigstore_common_1.X509Certificate.toJSON(message.content.certificate);
+      if (message.tlogEntries?.length)
+        obj.tlogEntries = message.tlogEntries.map((e) => sigstore_rekor_1.TransparencyLogEntry.toJSON(e));
+      if (message.timestampVerificationData !== void 0)
+        obj.timestampVerificationData = exports.TimestampVerificationData.toJSON(message.timestampVerificationData);
+      return obj;
+    }
+  };
+  exports.Bundle = {
+    fromJSON(object) {
+      return {
+        mediaType: isSet(object.mediaType) ? globalThis.String(object.mediaType) : "",
+        verificationMaterial: isSet(object.verificationMaterial) ? exports.VerificationMaterial.fromJSON(object.verificationMaterial) : void 0,
+        content: isSet(object.messageSignature) ? { $case: "messageSignature", messageSignature: sigstore_common_1.MessageSignature.fromJSON(object.messageSignature) } : isSet(object.dsseEnvelope) ? { $case: "dsseEnvelope", dsseEnvelope: envelope_1.Envelope.fromJSON(object.dsseEnvelope) } : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.mediaType !== "")
+        obj.mediaType = message.mediaType;
+      if (message.verificationMaterial !== void 0)
+        obj.verificationMaterial = exports.VerificationMaterial.toJSON(message.verificationMaterial);
+      if (message.content?.$case === "messageSignature")
+        obj.messageSignature = sigstore_common_1.MessageSignature.toJSON(message.content.messageSignature);
+      else if (message.content?.$case === "dsseEnvelope")
+        obj.dsseEnvelope = envelope_1.Envelope.toJSON(message.content.dsseEnvelope);
+      return obj;
+    }
+  };
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_trustroot.js
+var require_sigstore_trustroot = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ClientTrustConfig = exports.ServiceConfiguration = exports.Service = exports.SigningConfig = exports.TrustedRoot = exports.CertificateAuthority = exports.TransparencyLogInstance = exports.ServiceSelector = void 0;
+  exports.serviceSelectorFromJSON = serviceSelectorFromJSON;
+  exports.serviceSelectorToJSON = serviceSelectorToJSON;
+  var sigstore_common_1 = require_sigstore_common(), ServiceSelector;
+  (function(ServiceSelector) {
+    ServiceSelector[ServiceSelector.SERVICE_SELECTOR_UNDEFINED = 0] = "SERVICE_SELECTOR_UNDEFINED", ServiceSelector[ServiceSelector.ALL = 1] = "ALL", ServiceSelector[ServiceSelector.ANY = 2] = "ANY", ServiceSelector[ServiceSelector.EXACT = 3] = "EXACT";
+  })(ServiceSelector || (exports.ServiceSelector = ServiceSelector = {}));
+  function serviceSelectorFromJSON(object) {
+    switch (object) {
+      case 0:
+      case "SERVICE_SELECTOR_UNDEFINED":
+        return ServiceSelector.SERVICE_SELECTOR_UNDEFINED;
+      case 1:
+      case "ALL":
+        return ServiceSelector.ALL;
+      case 2:
+      case "ANY":
+        return ServiceSelector.ANY;
+      case 3:
+      case "EXACT":
+        return ServiceSelector.EXACT;
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum ServiceSelector");
+    }
+  }
+  function serviceSelectorToJSON(object) {
+    switch (object) {
+      case ServiceSelector.SERVICE_SELECTOR_UNDEFINED:
+        return "SERVICE_SELECTOR_UNDEFINED";
+      case ServiceSelector.ALL:
+        return "ALL";
+      case ServiceSelector.ANY:
+        return "ANY";
+      case ServiceSelector.EXACT:
+        return "EXACT";
+      default:
+        throw new globalThis.Error("Unrecognized enum value " + object + " for enum ServiceSelector");
+    }
+  }
+  exports.TransparencyLogInstance = {
+    fromJSON(object) {
+      return {
+        baseUrl: isSet(object.baseUrl) ? globalThis.String(object.baseUrl) : "",
+        hashAlgorithm: isSet(object.hashAlgorithm) ? (0, sigstore_common_1.hashAlgorithmFromJSON)(object.hashAlgorithm) : 0,
+        publicKey: isSet(object.publicKey) ? sigstore_common_1.PublicKey.fromJSON(object.publicKey) : void 0,
+        logId: isSet(object.logId) ? sigstore_common_1.LogId.fromJSON(object.logId) : void 0,
+        checkpointKeyId: isSet(object.checkpointKeyId) ? sigstore_common_1.LogId.fromJSON(object.checkpointKeyId) : void 0,
+        operator: isSet(object.operator) ? globalThis.String(object.operator) : ""
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.baseUrl !== "")
+        obj.baseUrl = message.baseUrl;
+      if (message.hashAlgorithm !== 0)
+        obj.hashAlgorithm = (0, sigstore_common_1.hashAlgorithmToJSON)(message.hashAlgorithm);
+      if (message.publicKey !== void 0)
+        obj.publicKey = sigstore_common_1.PublicKey.toJSON(message.publicKey);
+      if (message.logId !== void 0)
+        obj.logId = sigstore_common_1.LogId.toJSON(message.logId);
+      if (message.checkpointKeyId !== void 0)
+        obj.checkpointKeyId = sigstore_common_1.LogId.toJSON(message.checkpointKeyId);
+      if (message.operator !== "")
+        obj.operator = message.operator;
+      return obj;
+    }
+  };
+  exports.CertificateAuthority = {
+    fromJSON(object) {
+      return {
+        subject: isSet(object.subject) ? sigstore_common_1.DistinguishedName.fromJSON(object.subject) : void 0,
+        uri: isSet(object.uri) ? globalThis.String(object.uri) : "",
+        certChain: isSet(object.certChain) ? sigstore_common_1.X509CertificateChain.fromJSON(object.certChain) : void 0,
+        validFor: isSet(object.validFor) ? sigstore_common_1.TimeRange.fromJSON(object.validFor) : void 0,
+        operator: isSet(object.operator) ? globalThis.String(object.operator) : ""
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.subject !== void 0)
+        obj.subject = sigstore_common_1.DistinguishedName.toJSON(message.subject);
+      if (message.uri !== "")
+        obj.uri = message.uri;
+      if (message.certChain !== void 0)
+        obj.certChain = sigstore_common_1.X509CertificateChain.toJSON(message.certChain);
+      if (message.validFor !== void 0)
+        obj.validFor = sigstore_common_1.TimeRange.toJSON(message.validFor);
+      if (message.operator !== "")
+        obj.operator = message.operator;
+      return obj;
+    }
+  };
+  exports.TrustedRoot = {
+    fromJSON(object) {
+      return {
+        mediaType: isSet(object.mediaType) ? globalThis.String(object.mediaType) : "",
+        tlogs: globalThis.Array.isArray(object?.tlogs) ? object.tlogs.map((e) => exports.TransparencyLogInstance.fromJSON(e)) : [],
+        certificateAuthorities: globalThis.Array.isArray(object?.certificateAuthorities) ? object.certificateAuthorities.map((e) => exports.CertificateAuthority.fromJSON(e)) : [],
+        ctlogs: globalThis.Array.isArray(object?.ctlogs) ? object.ctlogs.map((e) => exports.TransparencyLogInstance.fromJSON(e)) : [],
+        timestampAuthorities: globalThis.Array.isArray(object?.timestampAuthorities) ? object.timestampAuthorities.map((e) => exports.CertificateAuthority.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.mediaType !== "")
+        obj.mediaType = message.mediaType;
+      if (message.tlogs?.length)
+        obj.tlogs = message.tlogs.map((e) => exports.TransparencyLogInstance.toJSON(e));
+      if (message.certificateAuthorities?.length)
+        obj.certificateAuthorities = message.certificateAuthorities.map((e) => exports.CertificateAuthority.toJSON(e));
+      if (message.ctlogs?.length)
+        obj.ctlogs = message.ctlogs.map((e) => exports.TransparencyLogInstance.toJSON(e));
+      if (message.timestampAuthorities?.length)
+        obj.timestampAuthorities = message.timestampAuthorities.map((e) => exports.CertificateAuthority.toJSON(e));
+      return obj;
+    }
+  };
+  exports.SigningConfig = {
+    fromJSON(object) {
+      return {
+        mediaType: isSet(object.mediaType) ? globalThis.String(object.mediaType) : "",
+        caUrls: globalThis.Array.isArray(object?.caUrls) ? object.caUrls.map((e) => exports.Service.fromJSON(e)) : [],
+        oidcUrls: globalThis.Array.isArray(object?.oidcUrls) ? object.oidcUrls.map((e) => exports.Service.fromJSON(e)) : [],
+        rekorTlogUrls: globalThis.Array.isArray(object?.rekorTlogUrls) ? object.rekorTlogUrls.map((e) => exports.Service.fromJSON(e)) : [],
+        rekorTlogConfig: isSet(object.rekorTlogConfig) ? exports.ServiceConfiguration.fromJSON(object.rekorTlogConfig) : void 0,
+        tsaUrls: globalThis.Array.isArray(object?.tsaUrls) ? object.tsaUrls.map((e) => exports.Service.fromJSON(e)) : [],
+        tsaConfig: isSet(object.tsaConfig) ? exports.ServiceConfiguration.fromJSON(object.tsaConfig) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.mediaType !== "")
+        obj.mediaType = message.mediaType;
+      if (message.caUrls?.length)
+        obj.caUrls = message.caUrls.map((e) => exports.Service.toJSON(e));
+      if (message.oidcUrls?.length)
+        obj.oidcUrls = message.oidcUrls.map((e) => exports.Service.toJSON(e));
+      if (message.rekorTlogUrls?.length)
+        obj.rekorTlogUrls = message.rekorTlogUrls.map((e) => exports.Service.toJSON(e));
+      if (message.rekorTlogConfig !== void 0)
+        obj.rekorTlogConfig = exports.ServiceConfiguration.toJSON(message.rekorTlogConfig);
+      if (message.tsaUrls?.length)
+        obj.tsaUrls = message.tsaUrls.map((e) => exports.Service.toJSON(e));
+      if (message.tsaConfig !== void 0)
+        obj.tsaConfig = exports.ServiceConfiguration.toJSON(message.tsaConfig);
+      return obj;
+    }
+  };
+  exports.Service = {
+    fromJSON(object) {
+      return {
+        url: isSet(object.url) ? globalThis.String(object.url) : "",
+        majorApiVersion: isSet(object.majorApiVersion) ? globalThis.Number(object.majorApiVersion) : 0,
+        validFor: isSet(object.validFor) ? sigstore_common_1.TimeRange.fromJSON(object.validFor) : void 0,
+        operator: isSet(object.operator) ? globalThis.String(object.operator) : ""
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.url !== "")
+        obj.url = message.url;
+      if (message.majorApiVersion !== 0)
+        obj.majorApiVersion = Math.round(message.majorApiVersion);
+      if (message.validFor !== void 0)
+        obj.validFor = sigstore_common_1.TimeRange.toJSON(message.validFor);
+      if (message.operator !== "")
+        obj.operator = message.operator;
+      return obj;
+    }
+  };
+  exports.ServiceConfiguration = {
+    fromJSON(object) {
+      return {
+        selector: isSet(object.selector) ? serviceSelectorFromJSON(object.selector) : 0,
+        count: isSet(object.count) ? globalThis.Number(object.count) : 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.selector !== 0)
+        obj.selector = serviceSelectorToJSON(message.selector);
+      if (message.count !== 0)
+        obj.count = Math.round(message.count);
+      return obj;
+    }
+  };
+  exports.ClientTrustConfig = {
+    fromJSON(object) {
+      return {
+        mediaType: isSet(object.mediaType) ? globalThis.String(object.mediaType) : "",
+        trustedRoot: isSet(object.trustedRoot) ? exports.TrustedRoot.fromJSON(object.trustedRoot) : void 0,
+        signingConfig: isSet(object.signingConfig) ? exports.SigningConfig.fromJSON(object.signingConfig) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.mediaType !== "")
+        obj.mediaType = message.mediaType;
+      if (message.trustedRoot !== void 0)
+        obj.trustedRoot = exports.TrustedRoot.toJSON(message.trustedRoot);
+      if (message.signingConfig !== void 0)
+        obj.signingConfig = exports.SigningConfig.toJSON(message.signingConfig);
+      return obj;
+    }
+  };
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_verification.js
+var require_sigstore_verification = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Input = exports.Artifact = exports.ArtifactVerificationOptions_ObserverTimestampOptions = exports.ArtifactVerificationOptions_TlogIntegratedTimestampOptions = exports.ArtifactVerificationOptions_TimestampAuthorityOptions = exports.ArtifactVerificationOptions_CtlogOptions = exports.ArtifactVerificationOptions_TlogOptions = exports.ArtifactVerificationOptions = exports.PublicKeyIdentities = exports.CertificateIdentities = exports.CertificateIdentity = void 0;
+  var sigstore_bundle_1 = require_sigstore_bundle(), sigstore_common_1 = require_sigstore_common(), sigstore_trustroot_1 = require_sigstore_trustroot();
+  exports.CertificateIdentity = {
+    fromJSON(object) {
+      return {
+        issuer: isSet(object.issuer) ? globalThis.String(object.issuer) : "",
+        san: isSet(object.san) ? sigstore_common_1.SubjectAlternativeName.fromJSON(object.san) : void 0,
+        oids: globalThis.Array.isArray(object?.oids) ? object.oids.map((e) => sigstore_common_1.ObjectIdentifierValuePair.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.issuer !== "")
+        obj.issuer = message.issuer;
+      if (message.san !== void 0)
+        obj.san = sigstore_common_1.SubjectAlternativeName.toJSON(message.san);
+      if (message.oids?.length)
+        obj.oids = message.oids.map((e) => sigstore_common_1.ObjectIdentifierValuePair.toJSON(e));
+      return obj;
+    }
+  };
+  exports.CertificateIdentities = {
+    fromJSON(object) {
+      return {
+        identities: globalThis.Array.isArray(object?.identities) ? object.identities.map((e) => exports.CertificateIdentity.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.identities?.length)
+        obj.identities = message.identities.map((e) => exports.CertificateIdentity.toJSON(e));
+      return obj;
+    }
+  };
+  exports.PublicKeyIdentities = {
+    fromJSON(object) {
+      return {
+        publicKeys: globalThis.Array.isArray(object?.publicKeys) ? object.publicKeys.map((e) => sigstore_common_1.PublicKey.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.publicKeys?.length)
+        obj.publicKeys = message.publicKeys.map((e) => sigstore_common_1.PublicKey.toJSON(e));
+      return obj;
+    }
+  };
+  exports.ArtifactVerificationOptions = {
+    fromJSON(object) {
+      return {
+        signers: isSet(object.certificateIdentities) ? {
+          $case: "certificateIdentities",
+          certificateIdentities: exports.CertificateIdentities.fromJSON(object.certificateIdentities)
+        } : isSet(object.publicKeys) ? { $case: "publicKeys", publicKeys: exports.PublicKeyIdentities.fromJSON(object.publicKeys) } : void 0,
+        tlogOptions: isSet(object.tlogOptions) ? exports.ArtifactVerificationOptions_TlogOptions.fromJSON(object.tlogOptions) : void 0,
+        ctlogOptions: isSet(object.ctlogOptions) ? exports.ArtifactVerificationOptions_CtlogOptions.fromJSON(object.ctlogOptions) : void 0,
+        tsaOptions: isSet(object.tsaOptions) ? exports.ArtifactVerificationOptions_TimestampAuthorityOptions.fromJSON(object.tsaOptions) : void 0,
+        integratedTsOptions: isSet(object.integratedTsOptions) ? exports.ArtifactVerificationOptions_TlogIntegratedTimestampOptions.fromJSON(object.integratedTsOptions) : void 0,
+        observerOptions: isSet(object.observerOptions) ? exports.ArtifactVerificationOptions_ObserverTimestampOptions.fromJSON(object.observerOptions) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.signers?.$case === "certificateIdentities")
+        obj.certificateIdentities = exports.CertificateIdentities.toJSON(message.signers.certificateIdentities);
+      else if (message.signers?.$case === "publicKeys")
+        obj.publicKeys = exports.PublicKeyIdentities.toJSON(message.signers.publicKeys);
+      if (message.tlogOptions !== void 0)
+        obj.tlogOptions = exports.ArtifactVerificationOptions_TlogOptions.toJSON(message.tlogOptions);
+      if (message.ctlogOptions !== void 0)
+        obj.ctlogOptions = exports.ArtifactVerificationOptions_CtlogOptions.toJSON(message.ctlogOptions);
+      if (message.tsaOptions !== void 0)
+        obj.tsaOptions = exports.ArtifactVerificationOptions_TimestampAuthorityOptions.toJSON(message.tsaOptions);
+      if (message.integratedTsOptions !== void 0)
+        obj.integratedTsOptions = exports.ArtifactVerificationOptions_TlogIntegratedTimestampOptions.toJSON(message.integratedTsOptions);
+      if (message.observerOptions !== void 0)
+        obj.observerOptions = exports.ArtifactVerificationOptions_ObserverTimestampOptions.toJSON(message.observerOptions);
+      return obj;
+    }
+  };
+  exports.ArtifactVerificationOptions_TlogOptions = {
+    fromJSON(object) {
+      return {
+        threshold: isSet(object.threshold) ? globalThis.Number(object.threshold) : 0,
+        performOnlineVerification: isSet(object.performOnlineVerification) ? globalThis.Boolean(object.performOnlineVerification) : !1,
+        disable: isSet(object.disable) ? globalThis.Boolean(object.disable) : !1
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.threshold !== 0)
+        obj.threshold = Math.round(message.threshold);
+      if (message.performOnlineVerification !== !1)
+        obj.performOnlineVerification = message.performOnlineVerification;
+      if (message.disable !== !1)
+        obj.disable = message.disable;
+      return obj;
+    }
+  };
+  exports.ArtifactVerificationOptions_CtlogOptions = {
+    fromJSON(object) {
+      return {
+        threshold: isSet(object.threshold) ? globalThis.Number(object.threshold) : 0,
+        disable: isSet(object.disable) ? globalThis.Boolean(object.disable) : !1
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.threshold !== 0)
+        obj.threshold = Math.round(message.threshold);
+      if (message.disable !== !1)
+        obj.disable = message.disable;
+      return obj;
+    }
+  };
+  exports.ArtifactVerificationOptions_TimestampAuthorityOptions = {
+    fromJSON(object) {
+      return {
+        threshold: isSet(object.threshold) ? globalThis.Number(object.threshold) : 0,
+        disable: isSet(object.disable) ? globalThis.Boolean(object.disable) : !1
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.threshold !== 0)
+        obj.threshold = Math.round(message.threshold);
+      if (message.disable !== !1)
+        obj.disable = message.disable;
+      return obj;
+    }
+  };
+  exports.ArtifactVerificationOptions_TlogIntegratedTimestampOptions = {
+    fromJSON(object) {
+      return {
+        threshold: isSet(object.threshold) ? globalThis.Number(object.threshold) : 0,
+        disable: isSet(object.disable) ? globalThis.Boolean(object.disable) : !1
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.threshold !== 0)
+        obj.threshold = Math.round(message.threshold);
+      if (message.disable !== !1)
+        obj.disable = message.disable;
+      return obj;
+    }
+  };
+  exports.ArtifactVerificationOptions_ObserverTimestampOptions = {
+    fromJSON(object) {
+      return {
+        threshold: isSet(object.threshold) ? globalThis.Number(object.threshold) : 0,
+        disable: isSet(object.disable) ? globalThis.Boolean(object.disable) : !1
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.threshold !== 0)
+        obj.threshold = Math.round(message.threshold);
+      if (message.disable !== !1)
+        obj.disable = message.disable;
+      return obj;
+    }
+  };
+  exports.Artifact = {
+    fromJSON(object) {
+      return {
+        data: isSet(object.artifactUri) ? { $case: "artifactUri", artifactUri: globalThis.String(object.artifactUri) } : isSet(object.artifact) ? { $case: "artifact", artifact: Buffer.from(bytesFromBase64(object.artifact)) } : isSet(object.artifactDigest) ? { $case: "artifactDigest", artifactDigest: sigstore_common_1.HashOutput.fromJSON(object.artifactDigest) } : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.data?.$case === "artifactUri")
+        obj.artifactUri = message.data.artifactUri;
+      else if (message.data?.$case === "artifact")
+        obj.artifact = base64FromBytes(message.data.artifact);
+      else if (message.data?.$case === "artifactDigest")
+        obj.artifactDigest = sigstore_common_1.HashOutput.toJSON(message.data.artifactDigest);
+      return obj;
+    }
+  };
+  exports.Input = {
+    fromJSON(object) {
+      return {
+        artifactTrustRoot: isSet(object.artifactTrustRoot) ? sigstore_trustroot_1.TrustedRoot.fromJSON(object.artifactTrustRoot) : void 0,
+        artifactVerificationOptions: isSet(object.artifactVerificationOptions) ? exports.ArtifactVerificationOptions.fromJSON(object.artifactVerificationOptions) : void 0,
+        bundle: isSet(object.bundle) ? sigstore_bundle_1.Bundle.fromJSON(object.bundle) : void 0,
+        artifact: isSet(object.artifact) ? exports.Artifact.fromJSON(object.artifact) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.artifactTrustRoot !== void 0)
+        obj.artifactTrustRoot = sigstore_trustroot_1.TrustedRoot.toJSON(message.artifactTrustRoot);
+      if (message.artifactVerificationOptions !== void 0)
+        obj.artifactVerificationOptions = exports.ArtifactVerificationOptions.toJSON(message.artifactVerificationOptions);
+      if (message.bundle !== void 0)
+        obj.bundle = sigstore_bundle_1.Bundle.toJSON(message.bundle);
+      if (message.artifact !== void 0)
+        obj.artifact = exports.Artifact.toJSON(message.artifact);
+      return obj;
+    }
+  };
+  function bytesFromBase64(b64) {
+    return Uint8Array.from(globalThis.Buffer.from(b64, "base64"));
+  }
+  function base64FromBytes(arr) {
+    return globalThis.Buffer.from(arr).toString("base64");
+  }
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/index.js
+var require_dist = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __exportStar = exports && exports.__exportStar || function(m, exports2) {
+    for (var p in m)
+      if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p))
+        __createBinding(exports2, m, p);
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  __exportStar(require_envelope(), exports);
+  __exportStar(require_sigstore_bundle(), exports);
+  __exportStar(require_sigstore_common(), exports);
+  __exportStar(require_sigstore_rekor(), exports);
+  __exportStar(require_sigstore_trustroot(), exports);
+  __exportStar(require_sigstore_verification(), exports);
+});
+
+// node_modules/@sigstore/bundle/dist/bundle.js
+var require_bundle = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.BUNDLE_V03_MEDIA_TYPE = exports.BUNDLE_V03_LEGACY_MEDIA_TYPE = exports.BUNDLE_V02_MEDIA_TYPE = exports.BUNDLE_V01_MEDIA_TYPE = void 0;
+  exports.isBundleWithCertificateChain = isBundleWithCertificateChain;
+  exports.isBundleWithPublicKey = isBundleWithPublicKey;
+  exports.isBundleWithMessageSignature = isBundleWithMessageSignature;
+  exports.isBundleWithDsseEnvelope = isBundleWithDsseEnvelope;
+  exports.BUNDLE_V01_MEDIA_TYPE = "application/vnd.dev.sigstore.bundle+json;version=0.1";
+  exports.BUNDLE_V02_MEDIA_TYPE = "application/vnd.dev.sigstore.bundle+json;version=0.2";
+  exports.BUNDLE_V03_LEGACY_MEDIA_TYPE = "application/vnd.dev.sigstore.bundle+json;version=0.3";
+  exports.BUNDLE_V03_MEDIA_TYPE = "application/vnd.dev.sigstore.bundle.v0.3+json";
+  function isBundleWithCertificateChain(b) {
+    return b.verificationMaterial.content.$case === "x509CertificateChain";
+  }
+  function isBundleWithPublicKey(b) {
+    return b.verificationMaterial.content.$case === "publicKey";
+  }
+  function isBundleWithMessageSignature(b) {
+    return b.content.$case === "messageSignature";
+  }
+  function isBundleWithDsseEnvelope(b) {
+    return b.content.$case === "dsseEnvelope";
+  }
+});
+
+// node_modules/@sigstore/bundle/dist/build.js
+var require_build = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.toMessageSignatureBundle = toMessageSignatureBundle;
+  exports.toDSSEBundle = toDSSEBundle;
+  var protobuf_specs_1 = require_dist(), bundle_1 = require_bundle();
+  function toMessageSignatureBundle(options) {
+    return {
+      mediaType: options.certificateChain ? bundle_1.BUNDLE_V02_MEDIA_TYPE : bundle_1.BUNDLE_V03_MEDIA_TYPE,
+      content: {
+        $case: "messageSignature",
+        messageSignature: {
+          messageDigest: {
+            algorithm: protobuf_specs_1.HashAlgorithm.SHA2_256,
+            digest: options.digest
+          },
+          signature: options.signature
+        }
+      },
+      verificationMaterial: toVerificationMaterial(options)
+    };
+  }
+  function toDSSEBundle(options) {
+    return {
+      mediaType: options.certificateChain ? bundle_1.BUNDLE_V02_MEDIA_TYPE : bundle_1.BUNDLE_V03_MEDIA_TYPE,
+      content: {
+        $case: "dsseEnvelope",
+        dsseEnvelope: toEnvelope(options)
+      },
+      verificationMaterial: toVerificationMaterial(options)
+    };
+  }
+  function toEnvelope(options) {
+    return {
+      payloadType: options.artifactType,
+      payload: options.artifact,
+      signatures: [toSignature(options)]
+    };
+  }
+  function toSignature(options) {
+    return {
+      keyid: options.keyHint || "",
+      sig: options.signature
+    };
+  }
+  function toVerificationMaterial(options) {
+    return {
+      content: toKeyContent(options),
+      tlogEntries: [],
+      timestampVerificationData: { rfc3161Timestamps: [] }
+    };
+  }
+  function toKeyContent(options) {
+    if (options.certificate)
+      if (options.certificateChain)
+        return {
+          $case: "x509CertificateChain",
+          x509CertificateChain: {
+            certificates: [{ rawBytes: options.certificate }]
+          }
+        };
+      else
+        return {
+          $case: "certificate",
+          certificate: { rawBytes: options.certificate }
+        };
+    else
+      return {
+        $case: "publicKey",
+        publicKey: {
+          hint: options.keyHint || ""
+        }
+      };
+  }
+});
+
+// node_modules/@sigstore/bundle/dist/error.js
+var require_error = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ValidationError = void 0;
+
+  class ValidationError extends Error {
+    fields;
+    constructor(message, fields) {
+      super(message), this.fields = fields;
+    }
+  }
+  exports.ValidationError = ValidationError;
+});
+
+// node_modules/@sigstore/bundle/dist/validate.js
+var require_validate = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.assertBundle = assertBundle;
+  exports.assertBundleV01 = assertBundleV01;
+  exports.isBundleV01 = isBundleV01;
+  exports.assertBundleV02 = assertBundleV02;
+  exports.assertBundleLatest = assertBundleLatest;
+  var error_1 = require_error();
+  function assertBundle(b) {
+    let invalidValues = validateBundleBase(b);
+    if (invalidValues.length > 0)
+      throw new error_1.ValidationError("invalid bundle", invalidValues);
+  }
+  function assertBundleV01(b) {
+    let invalidValues = [];
+    if (invalidValues.push(...validateBundleBase(b)), invalidValues.push(...validateInclusionPromise(b)), invalidValues.length > 0)
+      throw new error_1.ValidationError("invalid v0.1 bundle", invalidValues);
+  }
+  function isBundleV01(b) {
+    try {
+      return assertBundleV01(b), !0;
+    } catch (e) {
+      return !1;
+    }
+  }
+  function assertBundleV02(b) {
+    let invalidValues = [];
+    if (invalidValues.push(...validateBundleBase(b)), invalidValues.push(...validateInclusionProof(b)), invalidValues.length > 0)
+      throw new error_1.ValidationError("invalid v0.2 bundle", invalidValues);
+  }
+  function assertBundleLatest(b) {
+    let invalidValues = [];
+    if (invalidValues.push(...validateBundleBase(b)), invalidValues.push(...validateInclusionProof(b)), invalidValues.push(...validateNoCertificateChain(b)), invalidValues.length > 0)
+      throw new error_1.ValidationError("invalid bundle", invalidValues);
+  }
+  function validateBundleBase(b) {
+    let invalidValues = [];
+    if (b.mediaType === void 0 || !b.mediaType.match(/^application\/vnd\.dev\.sigstore\.bundle\+json;version=\d\.\d/) && !b.mediaType.match(/^application\/vnd\.dev\.sigstore\.bundle\.v\d\.\d\+json/))
+      invalidValues.push("mediaType");
+    if (b.content === void 0)
+      invalidValues.push("content");
+    else
+      switch (b.content.$case) {
+        case "messageSignature":
+          if (b.content.messageSignature.messageDigest === void 0)
+            invalidValues.push("content.messageSignature.messageDigest");
+          else if (b.content.messageSignature.messageDigest.digest.length === 0)
+            invalidValues.push("content.messageSignature.messageDigest.digest");
+          if (b.content.messageSignature.signature.length === 0)
+            invalidValues.push("content.messageSignature.signature");
+          break;
+        case "dsseEnvelope":
+          if (b.content.dsseEnvelope.payload.length === 0)
+            invalidValues.push("content.dsseEnvelope.payload");
+          if (b.content.dsseEnvelope.signatures.length !== 1)
+            invalidValues.push("content.dsseEnvelope.signatures");
+          else if (b.content.dsseEnvelope.signatures[0].sig.length === 0)
+            invalidValues.push("content.dsseEnvelope.signatures[0].sig");
+          break;
+      }
+    if (b.verificationMaterial === void 0)
+      invalidValues.push("verificationMaterial");
+    else {
+      if (b.verificationMaterial.content === void 0)
+        invalidValues.push("verificationMaterial.content");
+      else
+        switch (b.verificationMaterial.content.$case) {
+          case "x509CertificateChain":
+            if (b.verificationMaterial.content.x509CertificateChain.certificates.length === 0)
+              invalidValues.push("verificationMaterial.content.x509CertificateChain.certificates");
+            b.verificationMaterial.content.x509CertificateChain.certificates.forEach((cert, i) => {
+              if (cert.rawBytes.length === 0)
+                invalidValues.push(`verificationMaterial.content.x509CertificateChain.certificates[${i}].rawBytes`);
+            });
+            break;
+          case "certificate":
+            if (b.verificationMaterial.content.certificate.rawBytes.length === 0)
+              invalidValues.push("verificationMaterial.content.certificate.rawBytes");
+            break;
+        }
+      if (b.verificationMaterial.tlogEntries === void 0)
+        invalidValues.push("verificationMaterial.tlogEntries");
+      else if (b.verificationMaterial.tlogEntries.length > 0)
+        b.verificationMaterial.tlogEntries.forEach((entry, i) => {
+          if (entry.logId === void 0)
+            invalidValues.push(`verificationMaterial.tlogEntries[${i}].logId`);
+          if (entry.kindVersion === void 0)
+            invalidValues.push(`verificationMaterial.tlogEntries[${i}].kindVersion`);
+        });
+    }
+    return invalidValues;
+  }
+  function validateInclusionPromise(b) {
+    let invalidValues = [];
+    if (b.verificationMaterial && b.verificationMaterial.tlogEntries?.length > 0)
+      b.verificationMaterial.tlogEntries.forEach((entry, i) => {
+        if (entry.inclusionPromise === void 0)
+          invalidValues.push(`verificationMaterial.tlogEntries[${i}].inclusionPromise`);
+      });
+    return invalidValues;
+  }
+  function validateInclusionProof(b) {
+    let invalidValues = [];
+    if (b.verificationMaterial && b.verificationMaterial.tlogEntries?.length > 0)
+      b.verificationMaterial.tlogEntries.forEach((entry, i) => {
+        if (entry.inclusionProof === void 0)
+          invalidValues.push(`verificationMaterial.tlogEntries[${i}].inclusionProof`);
+        else if (entry.inclusionProof.checkpoint === void 0)
+          invalidValues.push(`verificationMaterial.tlogEntries[${i}].inclusionProof.checkpoint`);
+      });
+    return invalidValues;
+  }
+  function validateNoCertificateChain(b) {
+    let invalidValues = [];
+    if (b.verificationMaterial?.content?.$case === "x509CertificateChain")
+      invalidValues.push("verificationMaterial.content.$case");
+    return invalidValues;
+  }
+});
+
+// node_modules/@sigstore/bundle/dist/serialized.js
+var require_serialized = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.envelopeToJSON = exports.envelopeFromJSON = exports.bundleToJSON = exports.bundleFromJSON = void 0;
+  var protobuf_specs_1 = require_dist(), bundle_1 = require_bundle(), validate_1 = require_validate(), bundleFromJSON = (obj) => {
+    let bundle = protobuf_specs_1.Bundle.fromJSON(obj);
+    switch (bundle.mediaType) {
+      case bundle_1.BUNDLE_V01_MEDIA_TYPE:
+        (0, validate_1.assertBundleV01)(bundle);
+        break;
+      case bundle_1.BUNDLE_V02_MEDIA_TYPE:
+        (0, validate_1.assertBundleV02)(bundle);
+        break;
+      default:
+        (0, validate_1.assertBundleLatest)(bundle);
+        break;
+    }
+    return bundle;
+  };
+  exports.bundleFromJSON = bundleFromJSON;
+  var bundleToJSON = (bundle) => protobuf_specs_1.Bundle.toJSON(bundle);
+  exports.bundleToJSON = bundleToJSON;
+  var envelopeFromJSON = (obj) => protobuf_specs_1.Envelope.fromJSON(obj);
+  exports.envelopeFromJSON = envelopeFromJSON;
+  var envelopeToJSON = (envelope) => protobuf_specs_1.Envelope.toJSON(envelope);
+  exports.envelopeToJSON = envelopeToJSON;
+});
+
+// node_modules/@sigstore/bundle/dist/index.js
+var require_dist2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.isBundleV01 = exports.assertBundleV02 = exports.assertBundleV01 = exports.assertBundleLatest = exports.assertBundle = exports.envelopeToJSON = exports.envelopeFromJSON = exports.bundleToJSON = exports.bundleFromJSON = exports.ValidationError = exports.isBundleWithPublicKey = exports.isBundleWithMessageSignature = exports.isBundleWithDsseEnvelope = exports.isBundleWithCertificateChain = exports.BUNDLE_V03_MEDIA_TYPE = exports.BUNDLE_V03_LEGACY_MEDIA_TYPE = exports.BUNDLE_V02_MEDIA_TYPE = exports.BUNDLE_V01_MEDIA_TYPE = exports.toMessageSignatureBundle = exports.toDSSEBundle = void 0;
+  var build_1 = require_build();
+  Object.defineProperty(exports, "toDSSEBundle", { enumerable: !0, get: function() {
+    return build_1.toDSSEBundle;
+  } });
+  Object.defineProperty(exports, "toMessageSignatureBundle", { enumerable: !0, get: function() {
+    return build_1.toMessageSignatureBundle;
+  } });
+  var bundle_1 = require_bundle();
+  Object.defineProperty(exports, "BUNDLE_V01_MEDIA_TYPE", { enumerable: !0, get: function() {
+    return bundle_1.BUNDLE_V01_MEDIA_TYPE;
+  } });
+  Object.defineProperty(exports, "BUNDLE_V02_MEDIA_TYPE", { enumerable: !0, get: function() {
+    return bundle_1.BUNDLE_V02_MEDIA_TYPE;
+  } });
+  Object.defineProperty(exports, "BUNDLE_V03_LEGACY_MEDIA_TYPE", { enumerable: !0, get: function() {
+    return bundle_1.BUNDLE_V03_LEGACY_MEDIA_TYPE;
+  } });
+  Object.defineProperty(exports, "BUNDLE_V03_MEDIA_TYPE", { enumerable: !0, get: function() {
+    return bundle_1.BUNDLE_V03_MEDIA_TYPE;
+  } });
+  Object.defineProperty(exports, "isBundleWithCertificateChain", { enumerable: !0, get: function() {
+    return bundle_1.isBundleWithCertificateChain;
+  } });
+  Object.defineProperty(exports, "isBundleWithDsseEnvelope", { enumerable: !0, get: function() {
+    return bundle_1.isBundleWithDsseEnvelope;
+  } });
+  Object.defineProperty(exports, "isBundleWithMessageSignature", { enumerable: !0, get: function() {
+    return bundle_1.isBundleWithMessageSignature;
+  } });
+  Object.defineProperty(exports, "isBundleWithPublicKey", { enumerable: !0, get: function() {
+    return bundle_1.isBundleWithPublicKey;
+  } });
+  var error_1 = require_error();
+  Object.defineProperty(exports, "ValidationError", { enumerable: !0, get: function() {
+    return error_1.ValidationError;
+  } });
+  var serialized_1 = require_serialized();
+  Object.defineProperty(exports, "bundleFromJSON", { enumerable: !0, get: function() {
+    return serialized_1.bundleFromJSON;
+  } });
+  Object.defineProperty(exports, "bundleToJSON", { enumerable: !0, get: function() {
+    return serialized_1.bundleToJSON;
+  } });
+  Object.defineProperty(exports, "envelopeFromJSON", { enumerable: !0, get: function() {
+    return serialized_1.envelopeFromJSON;
+  } });
+  Object.defineProperty(exports, "envelopeToJSON", { enumerable: !0, get: function() {
+    return serialized_1.envelopeToJSON;
+  } });
+  var validate_1 = require_validate();
+  Object.defineProperty(exports, "assertBundle", { enumerable: !0, get: function() {
+    return validate_1.assertBundle;
+  } });
+  Object.defineProperty(exports, "assertBundleLatest", { enumerable: !0, get: function() {
+    return validate_1.assertBundleLatest;
+  } });
+  Object.defineProperty(exports, "assertBundleV01", { enumerable: !0, get: function() {
+    return validate_1.assertBundleV01;
+  } });
+  Object.defineProperty(exports, "assertBundleV02", { enumerable: !0, get: function() {
+    return validate_1.assertBundleV02;
+  } });
+  Object.defineProperty(exports, "isBundleV01", { enumerable: !0, get: function() {
+    return validate_1.isBundleV01;
+  } });
+});
+
+// node_modules/@sigstore/tuf/dist/appdata.js
+var require_appdata = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.appDataPath = appDataPath;
+  var os_1 = __importDefault(__require("os")), path_1 = __importDefault(__require("path"));
+  function appDataPath(name) {
+    let homedir = os_1.default.homedir();
+    switch (process.platform) {
+      case "darwin": {
+        let appSupport = path_1.default.join(homedir, "Library", "Application Support");
+        return path_1.default.join(appSupport, name);
+      }
+      case "win32": {
+        let localAppData = process.env.LOCALAPPDATA || path_1.default.join(homedir, "AppData", "Local");
+        return path_1.default.join(localAppData, name, "Data");
+      }
+      default: {
+        let localData = process.env.XDG_DATA_HOME || path_1.default.join(homedir, ".local", "share");
+        return path_1.default.join(localData, name);
+      }
+    }
+  }
+});
+
+// node_modules/@tufjs/models/dist/error.js
+var require_error2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.UnsupportedAlgorithmError = exports.CryptoError = exports.LengthOrHashMismatchError = exports.UnsignedMetadataError = exports.RepositoryError = exports.ValueError = void 0;
+
+  class ValueError extends Error {
+  }
+  exports.ValueError = ValueError;
+
+  class RepositoryError extends Error {
+  }
+  exports.RepositoryError = RepositoryError;
+
+  class UnsignedMetadataError extends RepositoryError {
+  }
+  exports.UnsignedMetadataError = UnsignedMetadataError;
+
+  class LengthOrHashMismatchError extends RepositoryError {
+  }
+  exports.LengthOrHashMismatchError = LengthOrHashMismatchError;
+
+  class CryptoError extends Error {
+  }
+  exports.CryptoError = CryptoError;
+
+  class UnsupportedAlgorithmError extends CryptoError {
+  }
+  exports.UnsupportedAlgorithmError = UnsupportedAlgorithmError;
+});
+
+// node_modules/@tufjs/models/dist/utils/guard.js
+var require_guard = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.isDefined = isDefined;
+  exports.isObject = isObject;
+  exports.isStringArray = isStringArray;
+  exports.isObjectArray = isObjectArray;
+  exports.isStringRecord = isStringRecord;
+  exports.isObjectRecord = isObjectRecord;
+  function isDefined(val) {
+    return val !== void 0;
+  }
+  function isObject(value) {
+    return typeof value === "object" && value !== null;
+  }
+  function isStringArray(value) {
+    return Array.isArray(value) && value.every((v) => typeof v === "string");
+  }
+  function isObjectArray(value) {
+    return Array.isArray(value) && value.every(isObject);
+  }
+  function isStringRecord(value) {
+    return typeof value === "object" && value !== null && Object.keys(value).every((k) => typeof k === "string") && Object.values(value).every((v) => typeof v === "string");
+  }
+  function isObjectRecord(value) {
+    return typeof value === "object" && value !== null && Object.keys(value).every((k) => typeof k === "string") && Object.values(value).every((v) => typeof v === "object" && v !== null);
+  }
+});
+
+// node_modules/@tufjs/canonical-json/lib/index.js
+var require_lib2 = __commonJS(function(exports, module) {
+  function canonicalize(object) {
+    let buffer = [];
+    if (typeof object === "string")
+      buffer.push(canonicalizeString(object));
+    else if (typeof object === "boolean")
+      buffer.push(JSON.stringify(object));
+    else if (Number.isInteger(object))
+      buffer.push(JSON.stringify(object));
+    else if (object === null)
+      buffer.push(JSON.stringify(object));
+    else if (Array.isArray(object)) {
+      buffer.push("[");
+      let first = !0;
+      object.forEach((element) => {
+        if (!first)
+          buffer.push(",");
+        first = !1, buffer.push(canonicalize(element));
+      }), buffer.push("]");
+    } else if (typeof object === "object") {
+      buffer.push("{");
+      let first = !0;
+      Object.keys(object).sort().forEach((property) => {
+        if (!first)
+          buffer.push(",");
+        first = !1, buffer.push(canonicalizeString(property)), buffer.push(":"), buffer.push(canonicalize(object[property]));
+      }), buffer.push("}");
+    } else
+      throw TypeError("cannot encode " + object.toString());
+    return buffer.join("");
+  }
+  function canonicalizeString(string) {
+    return '"' + string.replace(/\\/g, "\\\\").replace(/"/g, "\\\"") + '"';
+  }
+  module.exports = {
+    canonicalize
+  };
+});
+
+// node_modules/@tufjs/models/dist/utils/verify.js
+var require_verify = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifySignature = void 0;
+  var canonical_json_1 = require_lib2(), crypto_1 = __importDefault(__require("crypto")), verifySignature = (metaDataSignedData, key, signature) => {
+    let canonicalData = Buffer.from((0, canonical_json_1.canonicalize)(metaDataSignedData));
+    return crypto_1.default.verify(key.hashAlgorithm, canonicalData, key, Buffer.from(signature, "hex"));
+  };
+  exports.verifySignature = verifySignature;
+});
+
+// node_modules/@tufjs/models/dist/utils/index.js
+var require_utils2 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: !0, value: v });
+  } : function(o, v) {
+    o.default = v;
+  }), __importStar = exports && exports.__importStar || /* @__PURE__ */ function() {
+    var ownKeys = function(o) {
+      return ownKeys = Object.getOwnPropertyNames || function(o) {
+        var ar = [];
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
+            ar[ar.length] = k;
+        return ar;
+      }, ownKeys(o);
+    };
+    return function(mod) {
+      if (mod && mod.__esModule)
+        return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k = ownKeys(mod), i = 0;i < k.length; i++)
+          if (k[i] !== "default")
+            __createBinding(result, mod, k[i]);
+      }
+      return __setModuleDefault(result, mod), result;
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.crypto = exports.guard = void 0;
+  exports.guard = __importStar(require_guard());
+  exports.crypto = __importStar(require_verify());
+});
+
+// node_modules/@tufjs/models/dist/base.js
+var require_base = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Signed = exports.MetadataKind = void 0;
+  exports.isMetadataKind = isMetadataKind;
+  var util_1 = __importDefault(__require("util")), error_1 = require_error2(), utils_1 = require_utils2(), SPECIFICATION_VERSION = ["1", "0", "31"], MetadataKind;
+  (function(MetadataKind) {
+    MetadataKind.Root = "root", MetadataKind.Timestamp = "timestamp", MetadataKind.Snapshot = "snapshot", MetadataKind.Targets = "targets";
+  })(MetadataKind || (exports.MetadataKind = MetadataKind = {}));
+  function isMetadataKind(value) {
+    return typeof value === "string" && Object.values(MetadataKind).includes(value);
+  }
+
+  class Signed {
+    specVersion;
+    expires;
+    version;
+    unrecognizedFields;
+    constructor(options) {
+      this.specVersion = options.specVersion || SPECIFICATION_VERSION.join(".");
+      let specList = this.specVersion.split(".");
+      if (!(specList.length === 2 || specList.length === 3) || !specList.every((item) => isNumeric(item)))
+        throw new error_1.ValueError("Failed to parse specVersion");
+      if (specList[0] != SPECIFICATION_VERSION[0])
+        throw new error_1.ValueError("Unsupported specVersion");
+      this.expires = options.expires, this.version = options.version, this.unrecognizedFields = options.unrecognizedFields || {};
+    }
+    equals(other) {
+      if (!(other instanceof Signed))
+        return !1;
+      return this.specVersion === other.specVersion && this.expires === other.expires && this.version === other.version && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+    }
+    isExpired(referenceTime) {
+      if (!referenceTime)
+        referenceTime = /* @__PURE__ */ new Date;
+      return referenceTime >= new Date(this.expires);
+    }
+    static commonFieldsFromJSON(data) {
+      let { spec_version, expires, version, ...rest } = data;
+      if (!utils_1.guard.isDefined(spec_version))
+        throw new error_1.ValueError("spec_version is not defined");
+      else if (typeof spec_version !== "string")
+        throw TypeError("spec_version must be a string");
+      if (!utils_1.guard.isDefined(expires))
+        throw new error_1.ValueError("expires is not defined");
+      else if (typeof expires !== "string")
+        throw TypeError("expires must be a string");
+      else if (Number.isNaN(new Date(expires).getTime()))
+        throw new error_1.ValueError("Failed to parse expires");
+      if (!utils_1.guard.isDefined(version))
+        throw new error_1.ValueError("version is not defined");
+      else if (typeof version !== "number")
+        throw TypeError("version must be a number");
+      return {
+        specVersion: spec_version,
+        expires,
+        version,
+        unrecognizedFields: rest
+      };
+    }
+  }
+  exports.Signed = Signed;
+  function isNumeric(str) {
+    return !isNaN(Number(str));
+  }
+});
+
+// node_modules/@tufjs/models/dist/file.js
+var require_file2 = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TargetFile = exports.MetaFile = void 0;
+  var crypto_1 = __importDefault(__require("crypto")), util_1 = __importDefault(__require("util")), error_1 = require_error2(), utils_1 = require_utils2();
+
+  class MetaFile {
+    version;
+    length;
+    hashes;
+    unrecognizedFields;
+    constructor(opts) {
+      if (opts.version <= 0)
+        throw new error_1.ValueError("Metafile version must be at least 1");
+      if (opts.length !== void 0)
+        validateLength(opts.length);
+      this.version = opts.version, this.length = opts.length, this.hashes = opts.hashes, this.unrecognizedFields = opts.unrecognizedFields || {};
+    }
+    equals(other) {
+      if (!(other instanceof MetaFile))
+        return !1;
+      return this.version === other.version && this.length === other.length && util_1.default.isDeepStrictEqual(this.hashes, other.hashes) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+    }
+    verify(data) {
+      if (this.length !== void 0) {
+        if (data.length !== this.length)
+          throw new error_1.LengthOrHashMismatchError(`Expected length ${this.length} but got ${data.length}`);
+      }
+      if (this.hashes)
+        Object.entries(this.hashes).forEach(([key, value]) => {
+          let hash;
+          try {
+            hash = crypto_1.default.createHash(key);
+          } catch (e) {
+            throw new error_1.LengthOrHashMismatchError(`Hash algorithm ${key} not supported`);
+          }
+          let observedHash = hash.update(data).digest("hex");
+          if (observedHash !== value)
+            throw new error_1.LengthOrHashMismatchError(`Expected hash ${value} but got ${observedHash}`);
+        });
+    }
+    toJSON() {
+      let json = {
+        version: this.version,
+        ...this.unrecognizedFields
+      };
+      if (this.length !== void 0)
+        json.length = this.length;
+      if (this.hashes)
+        json.hashes = this.hashes;
+      return json;
+    }
+    static fromJSON(data) {
+      let { version, length, hashes, ...rest } = data;
+      if (typeof version !== "number")
+        throw TypeError("version must be a number");
+      if (utils_1.guard.isDefined(length) && typeof length !== "number")
+        throw TypeError("length must be a number");
+      if (utils_1.guard.isDefined(hashes) && !utils_1.guard.isStringRecord(hashes))
+        throw TypeError("hashes must be string keys and values");
+      return new MetaFile({
+        version,
+        length,
+        hashes,
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.MetaFile = MetaFile;
+
+  class TargetFile {
+    length;
+    path;
+    hashes;
+    unrecognizedFields;
+    constructor(opts) {
+      validateLength(opts.length), this.length = opts.length, this.path = opts.path, this.hashes = opts.hashes, this.unrecognizedFields = opts.unrecognizedFields || {};
+    }
+    get custom() {
+      let custom = this.unrecognizedFields.custom;
+      if (!custom || Array.isArray(custom) || typeof custom !== "object")
+        return {};
+      return custom;
+    }
+    equals(other) {
+      if (!(other instanceof TargetFile))
+        return !1;
+      return this.length === other.length && this.path === other.path && util_1.default.isDeepStrictEqual(this.hashes, other.hashes) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+    }
+    async verify(stream) {
+      let observedLength = 0, digests = Object.keys(this.hashes).reduce((acc, key) => {
+        try {
+          acc[key] = crypto_1.default.createHash(key);
+        } catch (e) {
+          throw new error_1.LengthOrHashMismatchError(`Hash algorithm ${key} not supported`);
+        }
+        return acc;
+      }, {});
+      for await (let chunk of stream)
+        observedLength += chunk.length, Object.values(digests).forEach((digest) => {
+          digest.update(chunk);
+        });
+      if (observedLength !== this.length)
+        throw new error_1.LengthOrHashMismatchError(`Expected length ${this.length} but got ${observedLength}`);
+      Object.entries(digests).forEach(([key, value]) => {
+        let expected = this.hashes[key], actual = value.digest("hex");
+        if (actual !== expected)
+          throw new error_1.LengthOrHashMismatchError(`Expected hash ${expected} but got ${actual}`);
+      });
+    }
+    toJSON() {
+      return {
+        length: this.length,
+        hashes: this.hashes,
+        ...this.unrecognizedFields
+      };
+    }
+    static fromJSON(path, data) {
+      let { length, hashes, ...rest } = data;
+      if (typeof length !== "number")
+        throw TypeError("length must be a number");
+      if (!utils_1.guard.isStringRecord(hashes))
+        throw TypeError("hashes must have string keys and values");
+      return new TargetFile({
+        length,
+        path,
+        hashes,
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.TargetFile = TargetFile;
+  function validateLength(length) {
+    if (length < 0)
+      throw new error_1.ValueError("Length must be at least 0");
+  }
+});
+
+// node_modules/@tufjs/models/dist/utils/oid.js
+var require_oid = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.encodeOIDString = encodeOIDString;
+  var ANS1_TAG_OID = 6;
+  function encodeOIDString(oid) {
+    let parts = oid.split("."), first = parseInt(parts[0], 10) * 40 + parseInt(parts[1], 10), rest = [];
+    parts.slice(2).forEach((part) => {
+      let bytes = encodeVariableLengthInteger(parseInt(part, 10));
+      rest.push(...bytes);
+    });
+    let der = Buffer.from([first, ...rest]);
+    return Buffer.from([ANS1_TAG_OID, der.length, ...der]);
+  }
+  function encodeVariableLengthInteger(value) {
+    let bytes = [], mask = 0;
+    do
+      bytes.unshift(value & 127 | mask), value >>= 7, mask = 128;
+    while (value > 0);
+    return bytes;
+  }
+});
+
+// node_modules/@tufjs/models/dist/utils/key.js
+var require_key = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.getPublicKey = getPublicKey;
+  var crypto_1 = __importDefault(__require("crypto")), error_1 = require_error2(), oid_1 = require_oid(), ASN1_TAG_SEQUENCE = 48, ANS1_TAG_BIT_STRING = 3, NULL_BYTE = 0, OID_EDDSA = "1.3.101.112", OID_EC_PUBLIC_KEY = "1.2.840.10045.2.1", OID_EC_CURVE_P256V1 = "1.2.840.10045.3.1.7", OID_EC_CURVE_P384 = "1.3.132.0.34", PEM_HEADER = "-----BEGIN PUBLIC KEY-----";
+  function getPublicKey(keyInfo) {
+    switch (keyInfo.keyType) {
+      case "rsa":
+        return getRSAPublicKey(keyInfo);
+      case "ed25519":
+        return getED25519PublicKey(keyInfo);
+      case "ecdsa":
+      case "ecdsa-sha2-nistp256":
+      case "ecdsa-sha2-nistp384":
+        return getECDCSAPublicKey(keyInfo);
+      default:
+        throw new error_1.UnsupportedAlgorithmError(`Unsupported key type: ${keyInfo.keyType}`);
+    }
+  }
+  function getRSAPublicKey(keyInfo) {
+    if (!keyInfo.keyVal.startsWith(PEM_HEADER))
+      throw new error_1.CryptoError("Invalid key format");
+    let key = crypto_1.default.createPublicKey(keyInfo.keyVal);
+    switch (keyInfo.scheme) {
+      case "rsassa-pss-sha256":
+      case "rsassa-pss-sha384":
+      case "rsassa-pss-sha512":
+        return {
+          key,
+          hashAlgorithm: keyInfo.scheme.slice(11),
+          padding: crypto_1.default.constants.RSA_PKCS1_PSS_PADDING
+        };
+      default:
+        throw new error_1.UnsupportedAlgorithmError(`Unsupported RSA scheme: ${keyInfo.scheme}`);
+    }
+  }
+  function getED25519PublicKey(keyInfo) {
+    let key;
+    if (keyInfo.keyVal.startsWith(PEM_HEADER))
+      key = crypto_1.default.createPublicKey(keyInfo.keyVal);
+    else {
+      if (!isHex(keyInfo.keyVal))
+        throw new error_1.CryptoError("Invalid key format");
+      key = crypto_1.default.createPublicKey({
+        key: ed25519.hexToDER(keyInfo.keyVal),
+        format: "der",
+        type: "spki"
+      });
+    }
+    return { key };
+  }
+  function getECDCSAPublicKey(keyInfo) {
+    let namedCurve, curveOID, hashAlgorithm;
+    switch (keyInfo.scheme) {
+      case "ecdsa-sha2-nistp256":
+        namedCurve = "prime256v1", curveOID = OID_EC_CURVE_P256V1, hashAlgorithm = "sha256";
+        break;
+      case "ecdsa-sha2-nistp384":
+        namedCurve = "secp384r1", curveOID = OID_EC_CURVE_P384, hashAlgorithm = "sha384";
+        break;
+      default:
+        throw new error_1.UnsupportedAlgorithmError(`Unsupported ECDSA scheme: ${keyInfo.scheme}`);
+    }
+    if (keyInfo.keyType !== "ecdsa" && keyInfo.keyType !== keyInfo.scheme)
+      throw new error_1.CryptoError("ECDSA key type does not match scheme");
+    let key;
+    if (keyInfo.keyVal.startsWith(PEM_HEADER))
+      key = crypto_1.default.createPublicKey(keyInfo.keyVal);
+    else {
+      if (!isHex(keyInfo.keyVal))
+        throw new error_1.CryptoError("Invalid key format");
+      key = crypto_1.default.createPublicKey({
+        key: ecdsa.hexToDER(keyInfo.keyVal, curveOID),
+        format: "der",
+        type: "spki"
+      });
+    }
+    if (key.asymmetricKeyType !== "ec" || key.asymmetricKeyDetails?.namedCurve !== namedCurve)
+      throw new error_1.CryptoError("ECDSA key curve does not match scheme");
+    return { key, hashAlgorithm };
+  }
+  var ed25519 = {
+    hexToDER: (hex) => {
+      let key = Buffer.from(hex, "hex"), oid = (0, oid_1.encodeOIDString)(OID_EDDSA), elements = Buffer.concat([
+        Buffer.concat([
+          Buffer.from([ASN1_TAG_SEQUENCE]),
+          Buffer.from([oid.length]),
+          oid
+        ]),
+        Buffer.concat([
+          Buffer.from([ANS1_TAG_BIT_STRING]),
+          Buffer.from([key.length + 1]),
+          Buffer.from([NULL_BYTE]),
+          key
+        ])
+      ]), der = Buffer.concat([
+        Buffer.from([ASN1_TAG_SEQUENCE]),
+        Buffer.from([elements.length]),
+        elements
+      ]);
+      return der;
+    }
+  }, ecdsa = {
+    hexToDER: (hex, curveOID) => {
+      let key = Buffer.from(hex, "hex"), bitString = Buffer.concat([
+        Buffer.from([ANS1_TAG_BIT_STRING]),
+        Buffer.from([key.length + 1]),
+        Buffer.from([NULL_BYTE]),
+        key
+      ]), oids = Buffer.concat([
+        (0, oid_1.encodeOIDString)(OID_EC_PUBLIC_KEY),
+        (0, oid_1.encodeOIDString)(curveOID)
+      ]), oidSequence = Buffer.concat([
+        Buffer.from([ASN1_TAG_SEQUENCE]),
+        Buffer.from([oids.length]),
+        oids
+      ]), der = Buffer.concat([
+        Buffer.from([ASN1_TAG_SEQUENCE]),
+        Buffer.from([oidSequence.length + bitString.length]),
+        oidSequence,
+        bitString
+      ]);
+      return der;
+    }
+  }, isHex = (key) => /^[0-9a-fA-F]+$/.test(key);
+});
+
+// node_modules/@tufjs/models/dist/key.js
+var require_key2 = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Key = void 0;
+  var util_1 = __importDefault(__require("util")), error_1 = require_error2(), utils_1 = require_utils2(), key_1 = require_key();
+
+  class Key {
+    keyID;
+    keyType;
+    scheme;
+    keyVal;
+    unrecognizedFields;
+    constructor(options) {
+      let { keyID, keyType, scheme, keyVal, unrecognizedFields } = options;
+      this.keyID = keyID, this.keyType = keyType, this.scheme = scheme, this.keyVal = keyVal, this.unrecognizedFields = unrecognizedFields || {};
+    }
+    verifySignature(metadata) {
+      let signature = metadata.signatures[this.keyID];
+      if (!signature)
+        throw new error_1.UnsignedMetadataError("no signature for key found in metadata");
+      if (!this.keyVal.public)
+        throw new error_1.UnsignedMetadataError("no public key found");
+      let publicKey = (0, key_1.getPublicKey)({
+        keyType: this.keyType,
+        scheme: this.scheme,
+        keyVal: this.keyVal.public
+      }), signedData = metadata.signed.toJSON();
+      try {
+        if (!utils_1.crypto.verifySignature(signedData, publicKey, signature.sig))
+          throw new error_1.UnsignedMetadataError(`failed to verify ${this.keyID} signature`);
+      } catch (error) {
+        if (error instanceof error_1.UnsignedMetadataError)
+          throw error;
+        throw new error_1.UnsignedMetadataError(`failed to verify ${this.keyID} signature`);
+      }
+    }
+    equals(other) {
+      if (!(other instanceof Key))
+        return !1;
+      return this.keyID === other.keyID && this.keyType === other.keyType && this.scheme === other.scheme && util_1.default.isDeepStrictEqual(this.keyVal, other.keyVal) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+    }
+    toJSON() {
+      return {
+        keytype: this.keyType,
+        scheme: this.scheme,
+        keyval: this.keyVal,
+        ...this.unrecognizedFields
+      };
+    }
+    static fromJSON(keyID, data) {
+      let { keytype, scheme, keyval, ...rest } = data;
+      if (typeof keytype !== "string")
+        throw TypeError("keytype must be a string");
+      if (typeof scheme !== "string")
+        throw TypeError("scheme must be a string");
+      if (!utils_1.guard.isStringRecord(keyval))
+        throw TypeError("keyval must be a string record");
+      return new Key({
+        keyID,
+        keyType: keytype,
+        scheme,
+        keyVal: keyval,
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.Key = Key;
+});
+
+// node_modules/minimatch/dist/commonjs/index.min.js
+var require_index_min = __commonJS(function(exports) {
+  var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), t = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.range = e.balanced = void 0, e.balanced = (n, r, i) => {
+      let a = n instanceof RegExp ? t(n, i) : n, o = r instanceof RegExp ? t(r, i) : r, s = a !== null && o != null && (0, e.range)(a, o, i);
+      return s && { start: s[0], end: s[1], pre: i.slice(0, s[0]), body: i.slice(s[0] + a.length, s[1]), post: i.slice(s[1] + o.length) };
+    };
+    let t = (e, t) => {
+      let n = t.match(e);
+      return n ? n[0] : null;
+    };
+    e.range = (e, t, n) => {
+      let r, i, a, o, s, c = n.indexOf(e), l = n.indexOf(t, c + 1), u = c;
+      if (c >= 0 && l > 0) {
+        if (e === t)
+          return [c, l];
+        for (r = [], a = n.length;u >= 0 && !s; ) {
+          if (u === c)
+            r.push(u), c = n.indexOf(e, u + 1);
+          else if (r.length === 1) {
+            let e = r.pop();
+            e !== void 0 && (s = [e, l]);
+          } else
+            (i = r.pop()) !== void 0 && i < a && (a = i, o = l), l = n.indexOf(t, u + 1);
+          u = c < l && c >= 0 ? c : l;
+        }
+        r.length && o !== void 0 && (s = [a, o]);
+      }
+      return s;
+    };
+  }), n = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.EXPANSION_MAX_REWRITES = e.EXPANSION_MAX_DEPTH = e.EXPANSION_MAX_LENGTH = e.EXPANSION_MAX = void 0, e.expand = function(t, n = {}) {
+      if (!t)
+        return [];
+      let { max: c = e.EXPANSION_MAX, maxLength: l = e.EXPANSION_MAX_LENGTH, maxDepth: u = e.EXPANSION_MAX_DEPTH, maxRewrites: d = e.EXPANSION_MAX_REWRITES } = n;
+      return t.slice(0, 2) === "{}" && (t = "\\{\\}" + t.slice(2)), O(t.replace(p, r).replace(m, i).replace(h, a).replace(g, o).replace(_, s), c, l, u, 0, d, !0).map(y);
+    };
+    let n = t(), r = "\x00SLASH" + Math.random() + "\x00", i = "\x00OPEN" + Math.random() + "\x00", a = "\x00CLOSE" + Math.random() + "\x00", o = "\x00COMMA" + Math.random() + "\x00", s = "\x00PERIOD" + Math.random() + "\x00", c = new RegExp(r, "g"), l = new RegExp(i, "g"), u = new RegExp(a, "g"), d = new RegExp(o, "g"), f = new RegExp(s, "g"), p = /\\\\/g, m = /\\{/g, h = /\\}/g, g = /\\,/g, _ = /\\\./g;
+    e.EXPANSION_MAX = 1e5, e.EXPANSION_MAX_LENGTH = 4000000, e.EXPANSION_MAX_DEPTH = 1000, e.EXPANSION_MAX_REWRITES = 1000;
+    function v(e) {
+      return isNaN(e) ? e.charCodeAt(0) : parseInt(e, 10);
+    }
+    function y(e) {
+      return e.replace(c, "\\").replace(l, "{").replace(u, "}").replace(d, ",").replace(f, ".");
+    }
+    function b(e, t) {
+      for (let n = 0;n < t.length; n++)
+        e.push(t[n]);
+    }
+    function x(e) {
+      let t = [], r = "";
+      for (;; ) {
+        let i = (0, n.balanced)("{", "}", e);
+        if (!i) {
+          let n = e.split(",");
+          return n[0] = r + n[0], b(t, n), t;
+        }
+        let { pre: a, body: o, post: s } = i, c = a.split(",");
+        if (c[0] = r + c[0], c[c.length - 1] += "{" + o + "}", !s.length)
+          return b(t, c), t;
+        r = c.pop(), b(t, c), e = s;
+      }
+    }
+    function S(e) {
+      return "{" + e + "}";
+    }
+    function C(e) {
+      return /^-?0\d/.test(e);
+    }
+    function w(e, t) {
+      return e <= t;
+    }
+    function T(e, t) {
+      return e >= t;
+    }
+    function E(e, t, n, r, i, a) {
+      let o = [], s = 0;
+      for (let c = 0;c < e.length; c++)
+        for (let l = 0;l < n.length; l++) {
+          if (o.length >= r)
+            return o;
+          let u = e[c] + t + n[l];
+          if (!a || u) {
+            if (s + u.length > i)
+              return o;
+            o.push(u), s += u.length;
+          }
+        }
+      return o;
+    }
+    function D(e, t, n, r) {
+      let i = e.split(/\.\./), a = [];
+      if (i[0] === void 0 || i[1] === void 0)
+        return a;
+      let o = v(i[0]), s = v(i[1]), c = Math.max(i[0].length, i[1].length), l = i.length === 3 && i[2] !== void 0 ? Math.max(Math.abs(v(i[2])), 1) : 1, u = w;
+      s < o && (l *= -1, u = T);
+      let d = i.some(C), f = 0;
+      for (let e = o;u(e, s) && a.length < n; e += l) {
+        let n;
+        if (t)
+          (n = String.fromCharCode(e)) === "\\" && (n = "");
+        else if (n = String(e), d) {
+          let t = c - n.length;
+          if (t > 0) {
+            let r = Array(t + 1).join("0");
+            n = e < 0 ? "-" + r + n.slice(1) : r + n;
+          }
+        }
+        if (f + n.length > r)
+          break;
+        a.push(n), f += n.length;
+      }
+      return a;
+    }
+    function O(e, t, r, i, o, s, c) {
+      if (o > i)
+        return [e];
+      let l = [""], u = 0, d = !1, f = !0;
+      for (;; ) {
+        let p = (0, n.balanced)("{", "}", e);
+        if (!p)
+          return E(l, e, [""], t, r, d);
+        let m = p.pre;
+        if (/\$$/.test(m)) {
+          if (l = E(l, m + "{" + p.body + "}", [""], t, r, d && !p.post.length), f = !1, !p.post.length)
+            break;
+          e = p.post;
+          continue;
+        }
+        let h = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(p.body), g = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(p.body), _ = h || g, v = p.body.indexOf(",") >= 0, y;
+        if (!_ && !v) {
+          if (u < s && p.post.match(/,(?!,).*\}/)) {
+            u++, e = p.pre + "{" + p.body + a + p.post, c = !0;
+            continue;
+          }
+          return E(l, m + "{" + p.body + "}" + p.post, [""], t, r, d);
+        }
+        if (f &&= (d = c && !_, !1), _)
+          y = D(p.body, g, t, r);
+        else {
+          let n = x(p.body);
+          if (n.length === 1 && n[0] !== void 0 && (n = O(n[0], t, r, i, o + 1, s, !1).map(S), n.length === 1)) {
+            if (l = E(l, m + n[0], [""], t, r, d && !p.post.length), !p.post.length)
+              break;
+            e = p.post;
+            continue;
+          }
+          let a = d && !p.post.length && !m;
+          for (let e = 0;a && e < l.length; e++)
+            l[e] && (a = !1);
+          y = [];
+          let c = 0;
+          e:
+            for (let e = 0;e < n.length; e++) {
+              let l = O(n[e], t, r, i, o + 1, s, !1);
+              for (let e = 0;e < l.length; e++) {
+                let n = l[e];
+                if (!a || n) {
+                  if (y.length >= t || c + n.length > r)
+                    break e;
+                  y.push(n), c += n.length;
+                }
+              }
+            }
+        }
+        if (l = E(l, m, y, t, r, d && !p.post.length), !p.post.length)
+          break;
+        e = p.post;
+      }
+      return l;
+    }
+  }), r = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.numericRange = void 0;
+    let t = (e, t) => e === t ? { t: "lit", ch: String(e) } : { t: "class", re: RegExp(`^[${e}-${t}]$`) }, n = (e, n) => n.map((n) => [t(e, e), ...n]), r = (e, i) => {
+      let a = 0;
+      for (;a < e.length && e[a] === i[a]; )
+        a++;
+      if (a) {
+        let n = Array.from(e.slice(0, a), (e) => t(+e, +e));
+        return r(e.slice(a), i.slice(a)).map((e) => [...n, ...e]);
+      }
+      if (!e)
+        return [[]];
+      let o = +e[0], s = +i[0], c = e.slice(1), l = i.slice(1), u = "0".repeat(c.length), d = "9".repeat(c.length), f = [];
+      c !== u && f.push(...n(o++, r(c, d)));
+      let p = l === d ? [] : n(s--, r(u, l));
+      return o <= s && f.push([t(o, s), ...Array.from(c, () => t(0, 9))]), f.push(...p), f;
+    }, i = (e, t, n) => {
+      if (n)
+        return r(String(e).padStart(n, "0"), String(t).padStart(n, "0"));
+      let i = [];
+      for (let n = String(e).length;n <= String(t).length; n++) {
+        let a = Math.max(e, n === 1 ? 0 : 10 ** (n - 1)), o = Math.min(t, 10 ** n - 1);
+        i.push(...r(String(a), String(o)));
+      }
+      return i;
+    };
+    e.numericRange = (e, t) => {
+      let n = Number(e), r = Number(t);
+      if (!Number.isSafeInteger(n) || !Number.isSafeInteger(r))
+        return;
+      n > r && ([n, r] = [r, n]);
+      let a = /^-?0\d/.test(e) || /^-?0\d/.test(t) ? Math.max(e.length, t.length) : 0, o = [];
+      if (n < 0) {
+        let e = i(Math.max(-r, 1), -n, a && a - 1);
+        o.push(...e.map((e) => [{ t: "lit", ch: "-" }, ...e]));
+      }
+      return r >= 0 && o.push(...i(Math.max(n, 0), r, a)), o;
+    };
+  }), i = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.parseClass = void 0;
+    let t = { "[:alnum:]": ["\\p{L}\\p{Nl}\\p{Nd}"], "[:alpha:]": ["\\p{L}\\p{Nl}"], "[:ascii:]": ["\\x00-\\x7f"], "[:blank:]": ["\\p{Zs}\\t"], "[:cntrl:]": ["\\p{Cc}"], "[:digit:]": ["\\p{Nd}"], "[:graph:]": ["\\p{Z}\\p{C}", !0], "[:lower:]": ["\\p{Ll}"], "[:print:]": ["\\p{C}", !0], "[:punct:]": ["\\p{P}\\p{S}"], "[:space:]": ["\\p{Z}\\t\\r\\n\\v\\f"], "[:upper:]": ["\\p{Lu}"], "[:word:]": ["\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}"], "[:xdigit:]": ["A-Fa-f0-9"] }, n = (e) => e.replace(/[[\]\\^-]/g, "\\$&"), r = /$./;
+    e.parseClass = (e, i, a = !1, o) => {
+      let s = (e) => {
+        let t = o ? e.normalize(o) : e;
+        return [...t].length === 1 ? t : e;
+      }, c = i;
+      if (e.charAt(c) !== "[")
+        throw Error("not in a brace expression");
+      let l = [], u = [], d = c + 1, f = !1, p = !1, m = !1, h = c, g = "";
+      e:
+        for (;d < e.length; ) {
+          let i = String.fromCodePoint(e.codePointAt(d));
+          if ((i === "!" || i === "^") && d === c + 1) {
+            m = !0, d++;
+            continue;
+          }
+          if (i === "]" && f && !p) {
+            h = d + 1;
+            break;
+          }
+          if (f = !0, i === "\\" && !p) {
+            p = !0, d++;
+            continue;
+          }
+          if (i === "[" && !p) {
+            for (let [n, [i, a]] of Object.entries(t))
+              if (e.startsWith(n, d)) {
+                if (g)
+                  return [r, e.length - c];
+                d += n.length, a ? u.push(i) : l.push(i);
+                continue e;
+              }
+          }
+          p = !1;
+          let a = s(i);
+          g ? (a.codePointAt(0) > g.codePointAt(0) ? l.push(n(g) + "-" + n(a)) : a === g && l.push(n(a)), g = "", d += i.length) : e.startsWith("-]", d + i.length) ? (l.push(n(a + "-")), d += i.length + 1) : e.startsWith("-", d + i.length) ? (g = a, d += i.length + 1) : (l.push(n(a)), d += i.length);
+        }
+      if (h < d)
+        return [r, 0];
+      if (!l.length && !u.length)
+        return [r, e.length - c];
+      let _ = "[" + (m ? "^" : "") + l.join("") + "]", v = "[" + (m ? "" : "^") + u.join("") + "]", y = "^" + (l.length && u.length ? "(" + _ + "|" + v + ")" : l.length ? _ : v);
+      return [new RegExp(y, a ? "iu" : "u"), h - c];
+    };
+  }), a = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.Matcher = void 0;
+    let t = r(), n = i(), a = { t: "match", id: 0 }, o = (e) => ({ t: "lit", ch: e }), s = (e) => e.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&"), c = (e) => RegExp(`^${s(e)}$`, "iu"), l = /* @__PURE__ */ new Map, u = (e) => {
+      let t = l.get(e);
+      return t || (t = c(e), l.size >= 1000 && l.clear(), l.set(e, t)), t;
+    }, d = (e, t) => {
+      if (t === e.ch)
+        return !0;
+      if (!e.re)
+        return !1;
+      let n = t.charCodeAt(0);
+      if (n >= 128)
+        return e.re.test(t);
+      let r = e.ascii ??= /* @__PURE__ */ new Uint8Array(128);
+      return r[n] ||= e.re.test(t) ? 1 : 2, r[n] === 1;
+    }, f = (e, r, i, a, s) => {
+      let c = [];
+      for (let l = 0;l < e.length; ) {
+        let u = String.fromCodePoint(e.codePointAt(l));
+        if (s) {
+          let n = u === "\\" && e.startsWith(s, l + 1) ? 1 : 0;
+          if (n || u === s) {
+            let r = l + n + s.length, i = e.indexOf(s, r), a = /^(-?\d+)\.\.(-?\d+)$/.exec(e.slice(r, i)), o = i !== -1 && a && (0, t.numericRange)(a[1], a[2]);
+            if (o) {
+              c.push({ t: "ext", type: "@", alts: o }), l = i + s.length;
+              continue;
+            }
+          }
+        }
+        if (u === "\\") {
+          let t = e.codePointAt(l + 1), n = t === void 0 ? u : String.fromCodePoint(t);
+          c.push(o(n)), l += 1 + n.length;
+        } else {
+          if (u === "[") {
+            let [t, i] = (0, n.parseClass)(e, l, r, a);
+            if (i) {
+              c.push({ t: "class", re: t }), l += i;
+              continue;
+            }
+          }
+          !i && "!?+*@".includes(u) && e[l + 1] === "(" ? (c.push({ t: "open", type: u }), l += 2) : (c.push(!i && u === "|" ? { t: "bar" } : !i && u === ")" ? { t: "close" } : u === "*" ? { t: "star" } : u === "?" ? { t: "any" } : o(u)), l += u.length);
+        }
+      }
+      return c;
+    }, p = (e) => {
+      let t = /* @__PURE__ */ new Map, n = [];
+      return e.forEach((e, r) => {
+        e.t === "open" ? n.push(r) : e.t === "close" && n.length && t.set(n.pop(), r);
+      }), t;
+    }, m = (e, t, n, r, i) => {
+      let a = [], s = [a];
+      for (let c = n;c < r; c++) {
+        let n = e[c], r = t.get(c);
+        if (n.t === "open" && r !== void 0) {
+          let i = m(e, t, c + 1, r, !1);
+          a.push({ t: "ext", type: n.type, alts: i }), c = r;
+        } else
+          n.t === "bar" && !i ? s.push(a = []) : n.t === "open" ? a.push(o(n.type), o("(")) : n.t === "bar" ? a.push(o("|")) : n.t === "close" ? a.push(o(")")) : a.push(n);
+      }
+      return s;
+    }, h = (e, t) => {
+      let n = [], r = "", i = () => {
+        for (let e of r.normalize(t))
+          n.push(o(e));
+        r = "";
+      };
+      for (let a of e)
+        a.t === "lit" ? r += a.ch : (i(), n.push(a.t === "ext" ? { ...a, alts: a.alts.map((e) => h(e, t)) } : a));
+      return i(), n;
+    }, g = (e, t) => {
+      let n = 1, r = (e) => ({ t: "split", id: n++, out: e }), i = (e, t) => e.reduceRight((e, t) => o(t, e), t), o = (e, o) => {
+        switch (e.t) {
+          case "lit":
+            let r = t ? u(e.ch) : void 0;
+            return { t: "lit", id: n++, ch: e.ch, re: r, next: o };
+          case "any":
+          case "star":
+            return { t: e.t, id: n++, next: o };
+          case "class":
+            return { t: "class", id: n++, re: e.re, next: o };
+        }
+        let s = (t) => e.alts.map((e) => i(e, t));
+        switch (e.type) {
+          case "@":
+            return r(s(o));
+          case "?":
+            return r([o, ...s(o)]);
+          case "!":
+            return { t: "neg", id: n++, sub: r(s(a)), next: o };
+        }
+        let c = r([]), l = r(s(c));
+        return c.out.push(o, l), e.type === "*" ? c : l;
+      };
+      return [i(e, a), n];
+    }, _ = (e) => {
+      let t = [], n = /* @__PURE__ */ new Set, r = (e) => e.t === "match" ? "match" : String(e.id), i = (e, a) => {
+        if (e.t === "match" || n.has(e))
+          return;
+        n.add(e);
+        let o = (n) => t.push(`${a}${e.id}: ${n}`);
+        switch (e.t) {
+          case "split":
+            o(`split -> ${e.out.map(r).join(", ")}`);
+            for (let t of e.out)
+              i(t, a);
+            return;
+          case "neg":
+            return o(`!(${r(e.sub)}) -> ${r(e.next)}`), i(e.sub, a + "  "), i(e.next, a);
+          case "lit":
+            o(`${JSON.stringify(e.ch)} -> ${r(e.next)}`);
+            break;
+          case "class":
+            o(`${e.re} -> ${r(e.next)}`);
+            break;
+          default:
+            o(`${e.t === "any" ? "?" : "*"} -> ${r(e.next)}`);
+        }
+        i(e.next, a);
+      };
+      return i(e, ""), [`start -> ${r(e)}`, ...t].join(`
+`);
+    };
+    var v = class {
+      gen;
+      threads = [];
+      match = !1;
+      runs = [];
+      ids = [];
+      constructor(e) {
+        this.gen = e;
+      }
+      get dead() {
+        return !this.threads.length && !this.match && !this.runs.length;
+      }
+    };
+    let y = 0, b = 0, x = (e = 1) => {
+      if ((y += e) > b)
+        throw RangeError("pattern is too complex to match");
+    }, S = (e, t) => (x(), e.ids.length !== t.ids.length || e.runs.length !== t.runs.length || e.ids.some((e, n) => e !== t.ids[n]) ? !1 : e.runs.every((e) => t.runs.some((t) => t.neg === e.neg && S(t.state, e.state)))), C = (e) => ({ has: new Float64Array(e), seen: new Float64Array(e), gen: 0 });
+    var w = class {
+      dots;
+      dotStart;
+      #e;
+      constructor(e, t, n) {
+        this.dots = e, this.dotStart = t, this.#e = n;
+      }
+      state() {
+        return new v(++this.#e.gen);
+      }
+      done(e) {
+        return x(e.threads.length + 1), e.ids = e.threads.map((e) => e.id).sort((e, t) => e - t), e.match && e.ids.unshift(a.id), e;
+      }
+      #t(e, t) {
+        let { seen: n } = this.#e;
+        return n[t.id] !== e.gen && (n[t.id] = e.gen, !0);
+      }
+      #n(e, t) {
+        let { has: n } = this.#e;
+        return n[t.id] !== e.gen && (n[t.id] = e.gen, e.threads.push(t), !0);
+      }
+      restricted(e, t) {
+        return t && (this.dots || this.dotStart && e === 0);
+      }
+      add(e, t, n, r) {
+        switch (x(), t.t) {
+          case "split":
+            if (!this.#t(e, t))
+              return;
+            for (let i of t.out)
+              this.add(e, i, n, r);
+            return;
+          case "neg":
+            if (!this.#t(e, t))
+              return;
+            let i = this.state();
+            return this.add(i, t.sub, n, !1), this.done(i), this.addRun(e, { t: "run", neg: t, state: i }, n, r);
+          case "star":
+            if (this.restricted(n, r))
+              return;
+            this.#n(e, t) && this.add(e, t.next, n, r);
+            return;
+          case "match":
+            e.match = !0;
+            return;
+          default:
+            this.#n(e, t);
+        }
+      }
+      addRun(e, t, n, r) {
+        for (let n of e.runs)
+          if (n.neg === t.neg && S(n.state, t.state))
+            return;
+        e.runs.push(t), t.state.match || this.add(e, t.neg.next, n, r);
+      }
+      step(e, t, n, r) {
+        let i = this.state();
+        for (let a of e.threads)
+          switch (a.t) {
+            case "lit":
+              d(a, t) && this.add(i, a.next, n + 1, r);
+              break;
+            case "any":
+              this.restricted(n, r) || this.add(i, a.next, n + 1, r);
+              break;
+            case "class":
+              !this.restricted(n, r) && a.re.test(t) && this.add(i, a.next, n + 1, r);
+              break;
+            case "star":
+              this.restricted(n, r) || this.add(i, a, n + 1, r);
+          }
+        if (!this.restricted(n, r))
+          for (let a of e.runs) {
+            if (a.state.dead) {
+              this.addRun(i, a, n + 1, r);
+              continue;
+            }
+            let e = this.step(a.state, t, n, !1);
+            this.addRun(i, { t: "run", neg: a.neg, state: e }, n + 1, r);
+          }
+        return this.done(i);
+      }
+    };
+    let T = (e) => {
+      x(e.ids.length + 1);
+      let t = e.ids.join();
+      return e.runs.length ? `${t}|${e.runs.map((e) => `${e.neg.id}(${T(e.state)})`).sort().join("|")}` : t;
+    };
+    var E = class {
+      #e;
+      #t = /* @__PURE__ */ new Map;
+      #n = 0;
+      #r;
+      #i;
+      #a;
+      #o;
+      constructor(e, t) {
+        this.#e = e, this.#a = new w(!1, !1, t), this.#o = new w(!1, !0, t);
+      }
+      #s(e) {
+        return { state: e, match: e.match, dead: e.dead, next: /* @__PURE__ */ new Map };
+      }
+      #c(e) {
+        let t = T(e), n = this.#t.get(t);
+        if (n)
+          return n;
+        this.#n > 262144 && this.#l();
+        let r = this.#s(e);
+        return this.#t.set(t, r), this.#n += t.length + 1, r;
+      }
+      #l() {
+        this.#t.clear(), this.#n = 0, this.#r = void 0, this.#i = void 0;
+      }
+      start(e) {
+        if (e) {
+          if (this.#i)
+            return this.#i;
+          let e = this.#o.state();
+          return this.#o.add(e, this.#e, 0, !0), this.#i = this.#s(this.#o.done(e));
+        }
+        if (this.#r)
+          return this.#r;
+        let t = this.#a.state();
+        return this.#a.add(t, this.#e, 0, !0), this.#r = this.#c(this.#a.done(t));
+      }
+      next(e, t) {
+        let n = t.charCodeAt(0), r = n < 128 ? void 0 : e.next.get(t);
+        if (r)
+          return r;
+        let i = e === this.#i ? this.#c(this.#o.step(e.state, t, 0, !0)) : this.#c(this.#a.step(e.state, t, 1, !0));
+        return n < 128 ? (e.ascii || (e.ascii = Array(128), this.#n += 128), e.ascii[n] = i) : e.next.set(t, i), this.#n++, i;
+      }
+    };
+    let D = (e) => {
+      let t = [];
+      for (let n = e;n.t !== "match"; n = n.next) {
+        if (n.t === "split" || n.t === "neg")
+          return;
+        t.push(n);
+      }
+      return t;
+    }, O = (e, t, n, r) => {
+      let i = e.length - 1;
+      for (;i >= 0 && e[i].t !== "star"; )
+        i--;
+      let a = 0, o = n, s = -1, c = 0;
+      for (;o < r; ) {
+        let n = e[a];
+        if (n?.t === "star") {
+          if (a === i) {
+            let t = r - (e.length - ++a);
+            if (t < o)
+              return !1;
+            o = t, s = -1;
+            continue;
+          }
+          s = a++, c = o;
+          continue;
+        }
+        let l = t[o];
+        if (n && (n.t === "any" || n.t === "lit" && d(n, l) || n.t === "class" && n.re.test(l)))
+          a++, o++;
+        else {
+          if (s === -1)
+            return !1;
+          a = s + 1, o = ++c;
+        }
+      }
+      for (;e[a]?.t === "star"; )
+        a++;
+      return a === e.length;
+    }, k = (e) => {
+      let t = 0, n = 0;
+      for (let r of e) {
+        let [e, i] = A(r);
+        t += e, n += i;
+      }
+      return [t, n];
+    }, A = (e) => {
+      if (e.t === "star")
+        return [0, 1 / 0];
+      if (e.t !== "ext")
+        return [1, 1];
+      if (e.type === "!")
+        return [0, 1 / 0];
+      let t = e.alts.map(k), n = Math.min(...t.map((e) => e[0])), r = Math.max(...t.map((e) => e[1])), i = r === 0 ? 0 : 1 / 0;
+      return e.type === "@" ? [n, r] : e.type === "?" ? [0, r] : e.type === "*" ? [0, i] : [n, i];
+    }, j = (e, t, n) => {
+      for (let r = 0;r < e.length; r++)
+        if (!d(e[r], t[n + r]))
+          return !1;
+      return !0;
+    }, M = /[/\ud800-\udfff]/, N = /[\ud800-\udfff]/, P = (e) => N.test(e) ? [...e] : e, F = (e) => {
+      if (e.includes("/"))
+        throw Error("can only match a single path portion, got: " + e);
+    };
+    e.Matcher = class {
+      pattern;
+      options;
+      #e;
+      #t;
+      #n;
+      #r;
+      #i;
+      #a = !1;
+      #o;
+      #s;
+      #c = !1;
+      #l = 0;
+      #u = 1 / 0;
+      #d = [];
+      #f = [];
+      #p;
+      #m;
+      #h = !1;
+      #g;
+      #_;
+      constructor(e, t = {}) {
+        if (e.includes("/"))
+          throw Error("can only match a single path portion, got pattern: " + e);
+        this.pattern = e, this.options = t;
+        let { nocase: n = !1, noext: r = !1, normalize: i } = t;
+        this.#_ = i === !0 ? "NFC" : i || void 0;
+        let a = /^[?*+@]\(\)$/.test(e), o = f(e, n, r || a, this.#_, t.rangeMark), [s] = m(o, p(o), 0, o.length, !0);
+        this.#_ && (s = h(s, this.#_));
+        let [c, l] = g(s, n);
+        if (this.#e = c, this.#t = l, s.every((e) => e.t === "lit"))
+          this.#i = s.map((e) => e.ch).join(""), this.#a = n;
+        else {
+          let e = (e) => e.t === "lit" ? n ? { ch: e.ch, re: u(e.ch) } : { ch: e.ch } : void 0;
+          for (let t of s) {
+            let n = e(t);
+            if (!n)
+              break;
+            this.#d.push(n);
+          }
+          for (let t = s.length - 1;t >= 0; t--) {
+            let n = e(s[t]);
+            if (!n)
+              break;
+            this.#f.unshift(n);
+          }
+          this.#h = !!(this.#d.length || this.#f.length), n || (this.#p = this.#d.map((e) => e.ch).join(""), this.#m = this.#f.map((e) => e.ch).join("")), this.#s = D(this.#e)?.slice(this.#d.length, -this.#f.length || void 0), this.#c = !!this.#s?.every((e) => e.t === "star" || e.t === "any");
+          let [t, r] = k(s);
+          this.#l = t, this.#u = r;
+        }
+      }
+      test(e) {
+        return this.#_ ? (F(e), this.#v(e.normalize(this.#_))) : M.test(e) ? (F(e), this.#v(e, [...e])) : this.#v(e, e);
+      }
+      testUnchecked(e) {
+        return this.#v(this.#_ ? e.normalize(this.#_) : e);
+      }
+      #v(e, t) {
+        if (this.#i !== void 0)
+          return this.#a ? (this.#o ??= c(this.#i)).test(e) : e === this.#i;
+        let n = this.#l, r = this.#u;
+        if (t === void 0) {
+          let i = e.length, a = i + 1 >> 1;
+          if (i < n || a > r)
+            return !1;
+          (a < n || i > r) && (t = P(e));
+        }
+        if (t !== void 0 && (t.length < n || t.length > r))
+          return !1;
+        let i = this.#d.length;
+        if (this.#h)
+          if (this.#p !== void 0 && this.#m !== void 0) {
+            if (!e.startsWith(this.#p) || !e.endsWith(this.#m))
+              return !1;
+          } else {
+            t ??= P(e);
+            let n = t.length - this.#f.length;
+            if (!j(this.#d, t, 0) || !j(this.#f, t, n))
+              return !1;
+          }
+        let a = !this.options.dot && e.startsWith(".");
+        if (this.#s) {
+          if (e === "." || e === ".." || a && !i)
+            return !1;
+          if (this.#c)
+            return !0;
+          t ??= P(e);
+          let n = t.length - this.#f.length;
+          return O(this.#s, t, i, n);
+        }
+        if (t ??= P(e), y = 0, b = Math.min(16 * (t.length + 1) * this.#t, 4194304), e === "." || e === "..") {
+          this.#n ??= C(this.#t);
+          let e = this.#r ??= new w(!0, !1, this.#n), n = e.state();
+          e.add(n, this.#e, 0, !0);
+          let r = e.done(n);
+          for (let n = 0;n < t.length; n++)
+            r = e.step(r, t[n], n, !0);
+          return r.match;
+        }
+        this.#n ??= C(this.#t);
+        let o = this.#g ??= new E(this.#e, this.#n), s = o.start(a), l = t === e;
+        for (let n = 0;n < t.length; n++) {
+          if (s.dead)
+            return !1;
+          let r = l ? e.charCodeAt(n) : t[n].charCodeAt(0);
+          s = s.ascii?.[r] ?? o.next(s, t[n]);
+        }
+        return s.match;
+      }
+      toString() {
+        return _(this.#e);
+      }
+    };
+  }), o = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.assertValidPattern = e.MAX_PATTERN_LENGTH = void 0, e.MAX_PATTERN_LENGTH = 65536, e.assertValidPattern = (t) => {
+      if (typeof t != "string")
+        throw TypeError("invalid pattern");
+      if (t.length > e.MAX_PATTERN_LENGTH)
+        throw TypeError("pattern is too long");
+    };
+  }), s = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.escape = void 0, e.escape = (e, { windowsPathsNoEscape: t = !1, allowWindowsEscape: n, magicalBraces: r = !1 } = {}) => {
+      let i = t || n === !1, a = r ? i ? e.replace(/[?*()[\]{}]/g, "[$&]") : e.replace(/[?*()[\]\\{}]/g, "\\$&") : i ? e.replace(/[?*()[\]]/g, "[$&]") : e.replace(/[?*()[\]\\]/g, "\\$&"), o = a.charAt(0);
+      return o === "#" ? (i ? "[#]" : "\\#") + a.slice(1) : o === "!" ? (i ? "@(!)" : "\\!") + a.slice(1) : a;
+    };
+  }), c = /* @__PURE__ */ e((e) => {
+    Object.defineProperty(e, "__esModule", { value: !0 }), e.unescape = void 0, e.unescape = (t, { windowsPathsNoEscape: n = !1, allowWindowsEscape: r, magicalBraces: i = !0 } = {}) => {
+      let a = n || r === !1;
+      return a && t.startsWith("@(!)") ? "!" + (0, e.unescape)(t.slice(4), { windowsPathsNoEscape: a, magicalBraces: i }) : i ? a ? t.replace(/\[([^/\\])\]/g, "$1") : t.replace(/\\.|\[([^/\\])\]/g, (e, t) => t ?? e).replace(/\\([^/])/g, "$1") : a ? t.replace(/\[([^/\\{}])\]/g, "$1") : t.replace(/\\.|\[([^/\\{}])\]/g, (e, t) => t ?? e).replace(/\\([^/{}])/g, "$1");
+    };
+  });
+  Object.defineProperty(exports, "__esModule", { value: !0 }), exports.unescape = exports.escape = exports.Minimatch = exports.match = exports.braceExpand = exports.defaults = exports.filter = exports.GLOBSTAR = exports.sep = exports.minimatch = void 0;
+  var l = n(), u = a(), d = o(), f = s(), p = c(), m = 1e5, h = (e) => Number.isFinite(e) ? e : void 0, g = "allowWindowsEscape", _ = (e, t, n) => ((0, d.assertValidPattern)(t), !n?.nocomment && t.charAt(0) === "#" ? !1 : A(t, n).match(e));
+  exports.minimatch = _;
+  var v = /* @__PURE__ */ new Map, y = /* @__PURE__ */ new Map, b = 0, x = 0, S = 4096, C = (e) => {
+    let t = 0;
+    for (let n of e.globSet)
+      if ((t += n.length + 1) > S)
+        return t;
+    let n = 0;
+    for (let t of e.globParts) {
+      for (let e of t)
+        n += e.length + 1;
+      if (n > S)
+        return n;
+    }
+    return e.pattern.length + Math.max(t, n);
+  }, w = (e) => e === void 0 ? 0 : e ? 2 : 1, T = new Map(Object.keys({ nobrace: 0, nocomment: 0, nonegate: 0, noglobstar: 0, noext: 0, nonull: 0, partial: 0, dot: 0, nocase: 0, nocaseMagicOnly: 0, magicalBraces: 0, matchBase: 0, flipNegate: 0, preserveMultipleSlashes: 0, windowsNoMagicRoot: 0 }).map((e, t) => [e, 24 * 3 ** t])), E = (e) => JSON.stringify(O(e), (e, t) => typeof t == "string" ? "s" + t : typeof t == "number" && !Number.isFinite(t) ? "n" + t : t), D = (e) => {
+    let t = 0, n = !1;
+    for (let r in e) {
+      let i = e[r];
+      switch (r) {
+        case "windowsPathsNoEscape":
+          i && (n = !0);
+          break;
+        case g:
+          i === !1 && (n = !0);
+          break;
+        case "platform": {
+          let n = i || j;
+          if (n === j)
+            break;
+          if (n === "darwin")
+            t += 3;
+          else if (n === "win32")
+            t += 6;
+          else if (n === "linux")
+            t += 9;
+          else
+            return E(e);
+          break;
+        }
+        case "optimizationLevel":
+          if (i === void 0)
+            break;
+          t += i >= 2 ? 1 : i >= 1 ? 0 : 2;
+          break;
+        case "braceExpandMax":
+          if ((h(i) ?? m) !== m)
+            return E(e);
+          break;
+        case "maxGlobstarRecursion":
+          if ((h(i) ?? 200) !== 200)
+            return E(e);
+          break;
+        case "normalize":
+          if (i !== void 0)
+            return E(e);
+          break;
+        default:
+          t += (T.get(r) ?? 0) * w(i);
+      }
+    }
+    return n ? t + 12 : t;
+  }, O = (e) => {
+    let t = Object.create(null);
+    for (let n in e)
+      t[n] = e[n];
+    return t;
+  }, k = {}, A = (e, t) => {
+    t ||= k;
+    let n = D(t), r = v.get(n)?.get(e);
+    if (r)
+      return r;
+    r = y.get(n)?.get(e) ?? new $(e, O(t));
+    let i = C(r);
+    if (i > S)
+      return r;
+    (b >= 256 || x + i > 32768) && (y = v, v = /* @__PURE__ */ new Map, b = 0, x = 0);
+    let a = v.get(n);
+    return a || v.set(n, a = /* @__PURE__ */ new Map), a.set(e, r), b++, x += i, r;
+  }, j = typeof process == "object" && process ? process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix", M = { win32: { sep: "\\" }, posix: { sep: "/" } };
+  exports.sep = j === "win32" ? M.win32.sep : M.posix.sep, exports.minimatch.sep = exports.sep, exports.GLOBSTAR = /* @__PURE__ */ Symbol("globstar **"), exports.minimatch.GLOBSTAR = exports.GLOBSTAR;
+  var N = (e, t) => {
+    let n;
+    return (r) => (n ??= A(e, t)).match(r);
+  };
+  exports.filter = N, exports.minimatch.filter = exports.filter;
+  var P = (e, t = {}) => {
+    let n = {};
+    for (let r of [e, t])
+      for (let e in r) {
+        let t = r[e];
+        e === "__proto__" ? Object.assign(n, { [e]: t }) : n[e] = t;
+      }
+    return n;
+  }, F = (e) => {
+    let t = !0;
+    if (e && typeof e == "object")
+      for (let n in e) {
+        t = !1;
+        break;
+      }
+    if (t)
+      return exports.minimatch;
+    let n = exports.minimatch;
+    return Object.assign((t, r, i = {}) => n(t, r, P(e, i)), { Minimatch: class extends n.Minimatch {
+      constructor(t, n = {}) {
+        super(t, P(e, n));
+      }
+      static defaults(t) {
+        return n.defaults(P(e, t)).Minimatch;
+      }
+    }, unescape: (t, r = {}) => n.unescape(t, P(e, r)), escape: (t, r = {}) => n.escape(t, P(e, r)), filter: (t, r = {}) => n.filter(t, P(e, r)), defaults: (t) => n.defaults(P(e, t)), braceExpand: (t, r = {}) => n.braceExpand(t, P(e, r)), match: (t, r, i = {}) => n.match(t, r, P(e, i)), sep: n.sep, GLOBSTAR: exports.GLOBSTAR });
+  };
+  exports.defaults = F, exports.minimatch.defaults = exports.defaults;
+  var ee = (e, t = {}) => {
+    if ((0, d.assertValidPattern)(e), t.nobrace || !/\{(?:(?!\{).)*\}/.test(e))
+      return [e];
+    let n = e.replace(/\\\\/g, "\\\\\\\\");
+    return (t.windowsPathsNoEscape || t[g] === !1) && (n = n.replace(/\[([{}])\]/g, "[\\$1]")), (0, l.expand)(n, { max: h(t.braceExpandMax) });
+  };
+  exports.braceExpand = ee, exports.minimatch.braceExpand = exports.braceExpand;
+  var te = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g, ne = (e, t) => {
+    let n = [];
+    for (let r = 0;r < e.length; r++) {
+      let i = e.charAt(r);
+      if (i === "\\")
+        r++;
+      else if (i === t) {
+        if (n.some((e) => e !== "@" && e !== "?"))
+          return !0;
+      } else
+        e.charAt(r + 1) === "(" && "!?+*@".includes(i) ? (n.push(i), r++) : i === ")" && n.pop();
+    }
+    return !1;
+  }, re = (e, t, n = {}) => {
+    let r = new $(t, n);
+    return e = e.filter((e) => r.match(e)), r.options.nonull && !e.length && e.push(t), e;
+  };
+  exports.match = re, exports.minimatch.match = exports.match;
+  var I = /[?*]|[+@!]\(.*?\)|\[|\]/, L = (e, t) => {
+    let n = t + 1;
+    (e.charAt(n) === "!" || e.charAt(n) === "^") && n++;
+    let r = !1;
+    for (;n < e.length; n++) {
+      let t = e.charAt(n);
+      if (t === "]" && r)
+        return n;
+      r = !0, t === "\\" && n++;
+    }
+    return -1;
+  }, ie = (e, t) => {
+    if (!t && /^[?*+@]\(\)$/.test(e))
+      return e;
+    let n = "";
+    for (let r = 0;r < e.length; r++) {
+      let i = e.charAt(r);
+      if (i === "\\")
+        n += e.charAt(++r) || i;
+      else if (i === "*" || i === "?")
+        return;
+      else if (i === "[") {
+        let t = L(e, r);
+        if (t === -1) {
+          n += i;
+          continue;
+        }
+        let a = e.slice(r + 1, t);
+        if (a.startsWith("\\") && (a = a.slice(1)), [...a].length !== 1 || "!^".includes(e.charAt(r + 1)))
+          return;
+        n += a, r = t;
+      } else if (!t && "+@!".includes(i) && e.charAt(r + 1) === "(" && e.includes(")", r + 2))
+        return;
+      else
+        n += i;
+    }
+    return n;
+  }, R = (e) => {
+    let t = 0;
+    for (let n = 0;n < e.length - 1; n++) {
+      let r = e.charAt(n);
+      r === "\\" ? n++ : "+@!?*".includes(r) && e.charAt(n + 1) === "(" && (t++, n++);
+    }
+    return t;
+  }, ae = (e) => {
+    if (R(e) > 256)
+      throw TypeError("pattern has too many extglobs");
+  }, oe = (e) => {
+    if (/^[?*+@]\(\)$/.test(e) || e.includes("[:"))
+      return !1;
+    let t = 0;
+    for (let n = 0;n < e.length; n++) {
+      let r = e.charAt(n);
+      if (r === "\\") {
+        if (++n === e.length)
+          return !1;
+      } else if (r === "[") {
+        let t = L(e, n);
+        if (t === -1)
+          return !1;
+        n = t;
+      } else if ("+@!?*".includes(r) && e.charAt(n + 1) === "(")
+        t++, n++;
+      else if (r === ")") {
+        if (!t--)
+          return !1;
+      } else if (r === "|" && !t)
+        return !1;
+    }
+    return !t;
+  }, z, B, V = (e, t) => typeof e == "string" ? t === e : t !== "" && e.testUnchecked(t), H = (e, t, n, r, i) => V(e, t) ? n : r !== void 0 && V(e, r) ? i : -1, U = (e) => e === "." || e === "..", W = (e) => typeof e == "string" && /^[a-z]:$/i.test(e), G = (e) => typeof e == "string" && /^unc$/i.test(e), K = (e) => {
+    if (e[0] !== "" || e[1] !== "")
+      return -1;
+    let t = e[2] === "?" ? G(e[3]) ? 4 : -1 : 2, n = e[t], r = e[t + 1];
+    return t !== -1 && n !== void 0 && n !== "" && n !== exports.GLOBSTAR && r !== void 0 && r !== "" && r !== exports.GLOBSTAR ? t : -1;
+  }, q = (e, t) => !U(e) && (t || !e.startsWith(".")), J = (e, t, n, r, i) => {
+    for (let a = t;a < n; ) {
+      if (e.charCodeAt(a) === 46) {
+        if (!r)
+          return !0;
+        let t = e.charCodeAt(a + 1) === 46 ? a + 2 : a + 1;
+        if (t >= n || Y(e.charCodeAt(t), i))
+          return !0;
+      }
+      let t = X(e, a, i);
+      if (t === -1)
+        return !1;
+      for (a = t + 1;a < n && Y(e.charCodeAt(a), i); )
+        a++;
+    }
+    return !1;
+  }, Y = (e, t) => t === "/" ? e === 47 : t === "\\" ? e === 92 : e === 47 || e === 92, X = (e, t, n) => {
+    if (n !== "both")
+      return e.indexOf(n, t);
+    let r = e.indexOf("/", t), i = e.indexOf("\\", t);
+    return r === -1 ? i : i === -1 ? r : Math.min(r, i);
+  }, Z = (e, t, n) => n === "both" ? Math.max(e.lastIndexOf("/", t), e.lastIndexOf("\\", t)) : e.lastIndexOf(n, t), Q = {}, $ = class {
+    options;
+    set;
+    pattern;
+    windowsPathsNoEscape;
+    nonegate;
+    negate;
+    comment;
+    empty;
+    preserveMultipleSlashes;
+    partial;
+    globSet;
+    globParts;
+    nocase;
+    isWindows;
+    platform;
+    windowsNoMagicRoot;
+    maxGlobstarRecursion;
+    #e;
+    #t;
+    #n;
+    #r;
+    #i = [];
+    #a = [];
+    #o = [];
+    #s = /* @__PURE__ */ new Map;
+    #c = !1;
+    #l;
+    #u = /* @__PURE__ */ new WeakMap;
+    constructor(e, t = {}) {
+      (0, d.assertValidPattern)(e), t ||= {}, this.options = t, this.maxGlobstarRecursion = h(t.maxGlobstarRecursion) ?? 200, this.pattern = e, this.platform = t.platform || j, this.isWindows = this.platform === "win32", this.windowsPathsNoEscape = !!t.windowsPathsNoEscape || t[g] === !1, this.windowsPathsNoEscape && (this.pattern = this.pattern.replace(/\\/g, "/")), this.preserveMultipleSlashes = !!t.preserveMultipleSlashes, this.negate = !1, this.nonegate = !!t.nonegate, this.comment = !1, this.empty = !1, this.partial = !!t.partial, this.nocase = !!this.options.nocase, this.windowsNoMagicRoot = t.windowsNoMagicRoot === void 0 ? !!(this.isWindows && this.nocase) : t.windowsNoMagicRoot, this.globSet = [], this.globParts = [], this.set = [], this.#e = !this.preserveMultipleSlashes, this.#n = (t.optimizationLevel ?? 1) >= 2;
+      let n = t.normalize;
+      this.#r = n === !0 ? "NFC" : n || void 0, this.make();
+      let r = this.set.map((e) => this.#f(e));
+      this.#o = this.set.map((e, t) => this.#e && e.length - 1 > r[t]), this.#i = this.set.map((e, t) => {
+        let n = this.#o[t] ? e.length - 1 : e.length, i = e.slice(r[t] + 1, n).filter((e) => typeof e == "string" && !!e);
+        return [...new Set(i)];
+      }), this.#t = this.#i.some((e) => e.length), this.#a = this.set.map((e, n) => {
+        let [i, a, o] = e;
+        if (this.#o[n] && e.length === 2 && i === exports.GLOBSTAR && a !== exports.GLOBSTAR)
+          return "tail";
+        if (this.#o[n] && t.matchBase && e.length === 1 && i !== exports.GLOBSTAR && i !== "")
+          return "base";
+        if (this.#e && r[n] === -1) {
+          if (e.length === 3 && i === exports.GLOBSTAR && o === exports.GLOBSTAR && a !== exports.GLOBSTAR && a !== "" && this.maxGlobstarRecursion > 0)
+            return "mid";
+          if (e.length === 2 && a === exports.GLOBSTAR && i !== exports.GLOBSTAR && i !== "")
+            return "head";
+        }
+      });
+    }
+    #d(e) {
+      return this.#r ? e.normalize(this.#r) : e;
+    }
+    #f(e) {
+      if (!this.isWindows)
+        return -1;
+      if (W(e[0]))
+        return 0;
+      if (e[0] === "" && e[1] === "" && e[2] === "?" && W(e[3]))
+        return 3;
+      let t = K(e);
+      return t === -1 ? -1 : t + 1;
+    }
+    hasMagic() {
+      if (this.options.magicalBraces && this.set.length > 1)
+        return !0;
+      for (let e of this.set)
+        for (let t of e)
+          if (typeof t != "string")
+            return !0;
+      return !1;
+    }
+    make() {
+      let e = this.pattern, t = this.options;
+      if (!t.nocomment && e.charAt(0) === "#") {
+        this.comment = !0;
+        return;
+      }
+      if (!e) {
+        this.empty = !0;
+        return;
+      }
+      this.parseNegate(), this.globSet = [...new Set(this.#E())];
+      let n = this.globSet.map((e) => this.#D(e));
+      this.globParts = this.preprocess(n), this.#c = !0;
+      let r = this.globParts.map((e, t, n) => {
+        if (this.isWindows && this.windowsNoMagicRoot) {
+          let t = e[2] === "?" && G(e[3]) ? 6 : 4, n = e[0] === "" && e[1] === "" && (e[2] === "?" || !I.test(e[2])) && e.slice(3, t).every((e) => !I.test(e)), r = /^[a-z]:/i.test(e[0]);
+          if (n)
+            return [...e.slice(0, t).map((e) => this.#d(e)), ...e.slice(t).map((e) => this.parse(e))];
+          if (r)
+            return [this.#d(e[0]), ...e.slice(1).map((e) => this.parse(e))];
+        }
+        return e.map((e) => this.parse(e));
+      });
+      if (this.set = r.filter((e) => e.indexOf(!1) === -1), this.isWindows)
+        for (let e = 0;e < this.set.length; e++) {
+          let t = this.set[e];
+          t[0] === "" && t[1] === "" && this.globParts[e][2] === "?" && (W(t[3]) || G(this.globParts[e][3])) && (G(this.globParts[e][3]) && (t[3] = "UNC"), t[2] = "?");
+        }
+      t.noext || this.mergeRows(), this.#c = !1, this.set.forEach((e, t) => {
+        for (let n = 0;n < e.length; n++)
+          e[n] === Q && (e[n] = this.parse(this.globParts[t][n]));
+      });
+    }
+    mergeRows() {
+      let e = !0;
+      for (;e; ) {
+        if (e = !1, this.set.length < 2)
+          return;
+        let t = this.#p(), n = Math.max(0, ...this.set.map((e) => e.length));
+        for (let r = 0;r < n; r++) {
+          let n = /* @__PURE__ */ new Map, i = this.set.length + 1;
+          this.set.forEach((e, a) => {
+            if (!(e[r] instanceof u.Matcher || e[r] === Q) || !oe(this.globParts[a][r]))
+              return;
+            let { pre: o, suf: s } = t[a], c = o[r] * i + s[r + 1], l = n.get(c);
+            l ? l.push(a) : n.set(c, [a]);
+          });
+          let a = /* @__PURE__ */ new Set;
+          for (let e of n.values()) {
+            if (e.length < 2)
+              continue;
+            let [t, ...n] = e, i = `@(${e.map((e) => this.globParts[e][r]).join("|")})`;
+            if (!(i.length > d.MAX_PATTERN_LENGTH || R(i) > 256)) {
+              this.globParts[t][r] = i, this.set[t][r] = this.parse(i);
+              for (let e of n)
+                a.add(e);
+            }
+          }
+          if (a.size) {
+            if (e = !0, this.set = this.set.filter((e, t) => !a.has(t)), this.globParts = this.globParts.filter((e, t) => !a.has(t)), this.set.length < 2)
+              return;
+            t = this.#p();
+          }
+        }
+      }
+    }
+    #p() {
+      let e = /* @__PURE__ */ new Map, t = this.globParts.map((t) => t.map((t) => {
+        let n = e.get(t);
+        return n === void 0 && e.set(t, n = e.size), n;
+      })), n = e.size, r = Math.max(0, ...t.map((e) => e.length)), i = t.map((e) => ({ pre: [0], suf: Array(e.length + 1).fill(0) }));
+      for (let e = 0;e < r; e++) {
+        let r = /* @__PURE__ */ new Map;
+        t.forEach((t, a) => {
+          if (e >= t.length)
+            return;
+          let { pre: o } = i[a], s = o[e] * n + t[e], c = r.get(s);
+          c === void 0 && r.set(s, c = r.size + 1), o.push(c);
+        });
+      }
+      for (let e = r - 1;e >= 0; e--) {
+        let r = /* @__PURE__ */ new Map;
+        t.forEach((t, a) => {
+          if (e >= t.length)
+            return;
+          let { suf: o } = i[a], s = o[e + 1] * n + t[e], c = r.get(s);
+          c === void 0 && r.set(s, c = r.size + 1), o[e] = c;
+        });
+      }
+      return i;
+    }
+    preprocess(e) {
+      if (this.options.noglobstar)
+        for (let t of e)
+          for (let e = 0;e < t.length; e++)
+            t[e] === "**" && (t[e] = "*");
+      let { optimizationLevel: t = 1 } = this.options;
+      return t >= 2 ? (e = this.firstPhasePreProcess(e), e = this.secondPhasePreProcess(e)) : e = t >= 1 ? this.levelOneOptimize(e) : this.adjascentGlobstarOptimize(e), e;
+    }
+    adjascentGlobstarOptimize(e) {
+      return e.map((e) => {
+        let t = -1;
+        for (;(t = e.indexOf("**", t + 1)) !== -1; ) {
+          let n = t;
+          for (;e[n + 1] === "**"; )
+            n++;
+          n !== t && e.splice(t, n - t);
+        }
+        return e;
+      });
+    }
+    levelOneOptimize(e) {
+      return e.map((e) => {
+        let t = this.#f(e) + 1;
+        return (e = e.reduce((e, n) => {
+          let r = e[e.length - 1];
+          return n === "**" && r === "**" ? e : n === ".." && e.length > t && r && r !== ".." && r !== "." && r !== "**" ? (e.pop(), e) : (e.push(n), e);
+        }, [])).length === 0 ? [""] : e;
+      });
+    }
+    #m(e) {
+      let t = !this.isWindows || !e.includes("\\") ? "/" : e.includes("/") ? "both" : "\\", n = this.#e ? 0 : -1, r = "", i = 0, a, o = 0, s = !!this.options.dot;
+      e:
+        for (let c = 0;c < this.set.length; c++) {
+          let l = this.set[c], u = l[l.length - 1], d = n !== -1 && this.#o[c] && u !== exports.GLOBSTAR;
+          if (d && n === 0) {
+            let s = Z(e, e.length, t);
+            if (i = s + 1, (r = e.slice(i)) === "" && s >= 0) {
+              let n = s;
+              for (;n > 0 && Y(e.charCodeAt(n - 1), t); )
+                n--;
+              o = n === 0 ? 0 : Z(e, n - 1, t) + 1, a = e.slice(o, n);
+            }
+            let c = this.#n && (U(r) || r === "" && a !== void 0 && U(a));
+            n = c ? -1 : 1, d = !c;
+          }
+          let f = -1;
+          if (d && typeof u == "string" && (f = H(u, r, i, a, o)) === -1)
+            continue;
+          if (this.#t) {
+            for (let t of this.#i[c])
+              if (!e.includes(t))
+                continue e;
+          }
+          if (d && typeof u == "object" && (f = H(u, r, i, a, o)) === -1)
+            continue;
+          let p = this.#a[c];
+          if (p === "base" && d)
+            return "yes";
+          if (p === "tail" && d) {
+            if (this.#n && J(e, 0, f, !0, t))
+              return "maybe";
+            if (!J(e, 0, f, s, t))
+              return "yes";
+          } else if (p === "mid" || p === "head") {
+            let n = this.#g(e, l, p === "head", s, t);
+            if (n !== "no")
+              return n;
+          } else
+            return "maybe";
+        }
+      return "no";
+    }
+    #h(e, t, n) {
+      let r = !!this.options.dot, i = e.length;
+      if (n === "head") {
+        if (i < 2 || !V(t[0], e[0]))
+          return !1;
+        for (let t = 1;t < i; t++)
+          if (!q(e[t], r))
+            return !1;
+        return !0;
+      }
+      let a = t[1];
+      if (n === "tail") {
+        let t = i - 1;
+        if (!V(a, e[t]) && (e[t] !== "" || i === 1 || !V(a, e[--t])))
+          return !1;
+        for (let n = 0;n < t; n++)
+          if (!q(e[n], r))
+            return !1;
+        return !0;
+      }
+      for (let t = 0;t < i; t++) {
+        if (V(a, e[t]) && t + 1 < i) {
+          let n = t + 1;
+          for (;n < i && q(e[n], r); )
+            n++;
+          if (n === i)
+            return !0;
+        }
+        if (!q(e[t], r))
+          return !1;
+      }
+      return !1;
+    }
+    #g(e, t, n, r, i) {
+      if (this.#n && J(e, 0, e.length, !0, i))
+        return "maybe";
+      let a = t[+!n], o = 0;
+      for (let t = X(e, o, i);t !== -1; t = X(e, o, i)) {
+        let s = t + 1;
+        for (;s < e.length && Y(e.charCodeAt(s), i); )
+          s++;
+        if ((typeof a == "string" ? t - o === a.length && e.startsWith(a, o) : t > o && a.testUnchecked(e.slice(o, t))) && !J(e, s, e.length, r, i))
+          return "yes";
+        if (n || J(e, o, s, r, i))
+          return "no";
+        o = s;
+      }
+      return "no";
+    }
+    #_(e) {
+      let t = z;
+      return t?.f === e && t.isWindows === this.isWindows && t.preserveMultipleSlashes === this.preserveMultipleSlashes && t.normalize === this.#r ? t : void 0;
+    }
+    #v(e) {
+      let { isWindows: t, preserveMultipleSlashes: n } = this, r = this.#D(t ? e.split("\\").join("/") : e), i = this.#r;
+      return i && (r = r.map((e) => e.normalize(i))), z = { f: e, isWindows: t, preserveMultipleSlashes: n, normalize: i, parts: r };
+    }
+    #y(e, t) {
+      return this.isWindows && t === 2 && e[t] === "." && e[0] === "" && e[1] === "";
+    }
+    #b(e) {
+      let t = [...e], n = !1;
+      do {
+        if (n = !1, !this.preserveMultipleSlashes) {
+          for (let e = 1;e < t.length - 1; e++) {
+            let r = t[e];
+            e === 1 && r === "" && t[0] === "" || this.#y(t, e) || (r === "." || r === "") && (n = !0, t.splice(e, 1), e--);
+          }
+          t[0] === "." && t.length === 2 && (t[1] === "." || t[1] === "") && (n = !0, t.pop());
+        }
+        let e = this.#f(t) + 1, r = e;
+        for (;(r = t.indexOf("..", r + 1)) !== -1; ) {
+          let i = t[r - 1];
+          i && i !== "." && i !== ".." && (n = !0, t.splice(r - 1, 2), r = Math.max(r - 2, e));
+        }
+      } while (n);
+      return t.length === 0 ? [""] : t;
+    }
+    firstPhasePreProcess(e) {
+      let t = h(this.options.braceExpandMax) ?? m, n = 0, r = !1;
+      do {
+        r = !1;
+        for (let i of e) {
+          let a = -1;
+          for (;(a = i.indexOf("**", a + 1)) !== -1; ) {
+            let o = a;
+            for (;i[o + 1] === "**"; )
+              o++;
+            o > a && i.splice(a + 1, o - a);
+            let s = i[a + 1], c = i[a + 2], l = i[a + 3];
+            if (s !== ".." || !c || c === "." || c === ".." || !l || l === "." || l === "..")
+              continue;
+            let u = i.length - 1;
+            if (e.length >= t || n + u > 1e6)
+              throw RangeError("optimizationLevel 2: too many patterns from '**/..'");
+            r = !0, i.splice(a, 1);
+            let d = i.slice(0);
+            d[a] = "**", n += u, e.push(d), a--;
+          }
+          if (!this.preserveMultipleSlashes) {
+            for (let e = 1;e < i.length - 1; e++) {
+              let t = i[e];
+              e === 1 && t === "" && i[0] === "" || this.#y(i, e) || (t === "." || t === "") && (r = !0, i.splice(e, 1), e--);
+            }
+            i[0] === "." && i.length === 2 && (i[1] === "." || i[1] === "") && (r = !0, i.pop());
+          }
+          let o = this.#f(i) + 1, s = o;
+          for (;(s = i.indexOf("..", s + 1)) !== -1; ) {
+            let e = i[s - 1];
+            if (e && e !== "." && e !== ".." && e !== "**") {
+              r = !0;
+              let e = s === 1 && i[s + 1] === "**" ? ["."] : [];
+              i.splice(s - 1, 2, ...e), i.length === 0 && i.push(""), s = Math.max(s - 2, o);
+            }
+          }
+        }
+      } while (r);
+      return e;
+    }
+    secondPhasePreProcess(e) {
+      let t = /* @__PURE__ */ new Set, n = e.filter((e) => {
+        let n = e.join("/");
+        return !t.has(n) && (t.add(n), !0);
+      }), r = /* @__PURE__ */ new Map;
+      for (let e of n) {
+        let t = [];
+        for (let n = 0;n < e.length; n++)
+          e[n] === "*" && t.push(n);
+        t.length && r.set(t.join(","), t);
+      }
+      if (!r.size || n.length * r.size > 1e5)
+        return n;
+      let { dot: i } = this.options;
+      return n.filter((e) => {
+        for (let n of r.values()) {
+          if (n[n.length - 1] >= e.length)
+            continue;
+          let r = [...e], a = !0, o = !1;
+          for (let t of n) {
+            let n = e[t];
+            if (n !== "*") {
+              if (!n || n === "**" || n === "." || n === ".." || !i && n.startsWith(".")) {
+                a = !1;
+                break;
+              }
+              r[t] = "*", o = !0;
+            }
+          }
+          if (a && o && t.has(r.join("/")))
+            return !1;
+        }
+        return !0;
+      });
+    }
+    parseNegate() {
+      if (this.nonegate)
+        return;
+      let e = this.pattern, t = !1, n = 0;
+      for (let r = 0;r < e.length && e.charAt(r) === "!"; r++)
+        t = !t, n++;
+      n && (this.pattern = e.slice(n)), this.negate = t;
+    }
+    #x(e, t, n, r) {
+      let i = 0, a = 0, o = this.isWindows ? K(t) : -1, s = o === -1 ? -1 : K(n);
+      if (s !== -1) {
+        let e = n[s], r = n[s + 1];
+        typeof e != "string" || typeof r != "string" ? (i = o, a = s) : t[o].toLowerCase() === e.toLowerCase() && t[o + 1].toLowerCase() === r.toLowerCase() && (i = o + 2, a = s + 2);
+      } else if (this.isWindows) {
+        let t = typeof e[0] == "string" && /^[a-z]:$/i.test(e[0]), r = !t && e[0] === "" && e[1] === "" && e[2] === "?" && /^[a-z]:$/i.test(e[3]), o = typeof n[0] == "string" && /^[a-z]:$/i.test(n[0]), s = !o && n[0] === "" && n[1] === "" && n[2] === "?" && typeof n[3] == "string" && /^[a-z]:$/i.test(n[3]), c = r ? 3 : t ? 0 : void 0, l = s ? 3 : o ? 0 : void 0;
+        if (typeof c == "number" && typeof l == "number") {
+          let [t, r] = [e[c], n[l]];
+          t.toLowerCase() === r.toLowerCase() && (a = l + 1, i = c + 1);
+        }
+      }
+      return e = t, n.includes(exports.GLOBSTAR) ? this.#S(e, n, r, i, a) : this.#T(e, n, r, i, a);
+    }
+    #S(e, t, n, r, i) {
+      let { head: a, body: o, tail: s, segments: c } = this.#C(t, n, i);
+      if (a.length) {
+        let t = r + a.length;
+        if (!this.#T(e, a, n, r, 0, t))
+          return !1;
+        r += a.length, i += a.length;
+      }
+      let l = 0;
+      if (s.length) {
+        if (s.length + r > e.length)
+          return !1;
+        let t = e.length - s.length;
+        if (this.#T(e, s, n, t, 0))
+          l = s.length;
+        else {
+          if (e[e.length - 1] !== "" || r + s.length === e.length || (t--, !this.#T(e, s, n, t, 0)))
+            return !1;
+          l = s.length + 1;
+        }
+      }
+      if (!o.length) {
+        let t = !!l;
+        for (let n = r;n < e.length - l; n++) {
+          let r = String(e[n]);
+          if (t = !0, r === "." || r === ".." || !this.options.dot && r.startsWith("."))
+            return !1;
+        }
+        return n || t;
+      }
+      return !!this.#w(e, c, e.length - l, r, 0, n, 0, !!l, Array(c.length).fill(-1));
+    }
+    #C(e, t, n) {
+      let r = this.#u.get(e);
+      r || (r = [], this.#u.set(e, r));
+      let i = n * 2 + +!!t, a = r[i];
+      if (a)
+        return a;
+      let o = e.indexOf(exports.GLOBSTAR, n), s = e.lastIndexOf(exports.GLOBSTAR), c = e.slice(n, o), l = e.slice(o + 1, t ? void 0 : s), u = t ? [] : e.slice(s + 1), d = [[[], 0]], f = d[0], p = 0, m = [0];
+      for (let e of l)
+        e === exports.GLOBSTAR ? (m.push(p), f = [[], 0], d.push(f)) : (f[0].push(e), p++);
+      d.forEach((e, t) => {
+        e[1] = p - m[t];
+      });
+      let h = { head: c, body: l, tail: u, segments: d };
+      return r[i] = h, h;
+    }
+    #w(e, t, n, r, i, a, o, s, c) {
+      let l = t[i];
+      if (!l) {
+        if (a)
+          return r >= n || r === n - 1 && e[r] === "";
+        for (let t = r;t < n; t++) {
+          s = !0;
+          let n = e[t];
+          if (n === "." || n === ".." || !this.options.dot && n.startsWith("."))
+            return !1;
+        }
+        return s;
+      }
+      let [u, d] = l, f = a ? n : n - d;
+      for (;r <= f; ) {
+        if (r <= c[i])
+          return !1;
+        if (c[i] = r, this.#T(e, u, a, r, 0, r + u.length) && o < this.maxGlobstarRecursion) {
+          let l = this.#w(e, t, n, r + u.length, i + 1, a, o + 1, s, c);
+          if (l !== !1)
+            return l;
+        }
+        if (r === f)
+          break;
+        let l = e[r];
+        if (l === "." || l === ".." || !this.options.dot && l.startsWith("."))
+          return !1;
+        r++;
+      }
+      return a || null;
+    }
+    #T(e, t, n, r, i, a = e.length) {
+      let o, s, c, l;
+      for (o = r, s = i, l = Math.min(a, e.length), c = t.length;o < l && s < c; o++, s++) {
+        let n = t[s], r = e[o];
+        if (n === !1 || n === exports.GLOBSTAR || !V(n, r))
+          return !1;
+      }
+      if (o === l && s === c)
+        return !0;
+      if (o === l)
+        return n;
+      if (s === c)
+        return o === l - 1 && e[o] === "";
+      throw Error("wtf?");
+    }
+    braceExpand() {
+      return (0, exports.braceExpand)(this.pattern, this.options);
+    }
+    #E() {
+      let { pattern: e } = this;
+      if (this.options.nobrace)
+        return this.braceExpand();
+      let t = 57344;
+      for (;e.includes(String.fromCharCode(t)); )
+        if (++t > 63743)
+          return this.braceExpand();
+      let n = String.fromCharCode(t), r = !1, i = e.replace(te, (e, t, i) => {
+        let a = Number(t), o = Number(i);
+        return !Number.isSafeInteger(a) || !Number.isSafeInteger(o) || Math.abs(a - o) + 1 < 100 ? e : (r = !0, `${n}${t}..${i}${n}`);
+      });
+      if (!r)
+        return this.braceExpand();
+      let a = (0, exports.braceExpand)(i, this.options);
+      for (let e of a)
+        for (let t of e.split("/")) {
+          let e = t.indexOf("[");
+          if (e !== -1 && e < t.lastIndexOf(n) || !this.options.noext && ne(t, n))
+            return this.braceExpand();
+        }
+      return this.#l = n, a;
+    }
+    parse(e) {
+      (0, d.assertValidPattern)(e);
+      let t = this.options;
+      if (e === "**")
+        return exports.GLOBSTAR;
+      if (e === "")
+        return "";
+      let { nocase: n, nocaseMagicOnly: r, noext: i = !1, dot: a, normalize: o } = t, s = this.#l, c = s && e.includes(s) ? void 0 : ie(e, i);
+      if (c !== void 0 && (!n || r || e.toUpperCase() === e.toLowerCase()))
+        return this.#d(c);
+      if (this.#c)
+        return Q;
+      let l = this.#s.get(e);
+      return l || (i || ae(e), l = new u.Matcher(e, { nocase: n, noext: i, dot: a, normalize: o, ...s && { rangeMark: s } }), this.#s.set(e, l)), l;
+    }
+    #D(e) {
+      return this.preserveMultipleSlashes ? e.split("/") : this.isWindows && /^\/\/[^/]+/.test(e) ? ["", ...e.split(/\/+/)] : e.split(/\/+/);
+    }
+    match(e, t = this.partial) {
+      if (this.comment)
+        return !1;
+      if (this.empty)
+        return e === "";
+      if (e === "/" && t)
+        return !0;
+      let n = this.options, r = this.#_(e);
+      if (!r) {
+        if (!t && !this.#r && (this.#e || this.#t) && B !== e) {
+          B = e;
+          let t = this.#m(e);
+          if (t === "no")
+            return !n.flipNegate && this.negate;
+          if (t === "yes")
+            return n.flipNegate ? !0 : !this.negate;
+        }
+        r = this.#v(e);
+      }
+      let i = r.parts, a = this.#n ? r.resolved ??= this.#b(i) : i, o = this.set, s = i[i.length - 1];
+      if (!s)
+        for (let e = i.length - 2;!s && e >= 0; e--)
+          s = i[e];
+      for (let e = 0;e < o.length; e++) {
+        let r = o[e], c = t ? void 0 : this.#a[e];
+        if (c === "base" ? V(r[0], s) : c ? this.#h(a, r, c) : n.matchBase && r.length === 1 ? this.#x([s], [s], r, t) : this.#x(i, a, r, t))
+          return n.flipNegate ? !0 : !this.negate;
+      }
+      return !n.flipNegate && this.negate;
+    }
+    static defaults(e) {
+      return exports.minimatch.defaults(e).Minimatch;
+    }
+  };
+  exports.Minimatch = $;
+  var se = s();
+  Object.defineProperty(exports, "escape", { enumerable: !0, get: function() {
+    return se.escape;
+  } });
+  var ce = c();
+  Object.defineProperty(exports, "unescape", { enumerable: !0, get: function() {
+    return ce.unescape;
+  } }), exports.minimatch.Minimatch = $, exports.minimatch.escape = f.escape, exports.minimatch.unescape = p.unescape;
+});
+
+// node_modules/@tufjs/models/dist/role.js
+var require_role = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.SuccinctRoles = exports.DelegatedRole = exports.Role = exports.TOP_LEVEL_ROLE_NAMES = void 0;
+  var crypto_1 = __importDefault(__require("crypto")), minimatch_1 = require_index_min(), util_1 = __importDefault(__require("util")), error_1 = require_error2(), utils_1 = require_utils2();
+  exports.TOP_LEVEL_ROLE_NAMES = [
+    "root",
+    "targets",
+    "snapshot",
+    "timestamp"
+  ];
+
+  class Role {
+    keyIDs;
+    threshold;
+    unrecognizedFields;
+    constructor(options) {
+      let { keyIDs, threshold, unrecognizedFields } = options;
+      if (hasDuplicates(keyIDs))
+        throw new error_1.ValueError("duplicate key IDs found");
+      if (threshold < 1)
+        throw new error_1.ValueError("threshold must be at least 1");
+      this.keyIDs = keyIDs, this.threshold = threshold, this.unrecognizedFields = unrecognizedFields || {};
+    }
+    equals(other) {
+      if (!(other instanceof Role))
+        return !1;
+      return this.threshold === other.threshold && util_1.default.isDeepStrictEqual(this.keyIDs, other.keyIDs) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+    }
+    toJSON() {
+      return {
+        keyids: this.keyIDs,
+        threshold: this.threshold,
+        ...this.unrecognizedFields
+      };
+    }
+    static fromJSON(data) {
+      let { keyids, threshold, ...rest } = data;
+      if (!utils_1.guard.isStringArray(keyids))
+        throw TypeError("keyids must be an array");
+      if (typeof threshold !== "number")
+        throw TypeError("threshold must be a number");
+      return new Role({
+        keyIDs: keyids,
+        threshold,
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.Role = Role;
+  function hasDuplicates(array) {
+    return new Set(array).size !== array.length;
+  }
+
+  class DelegatedRole extends Role {
+    name;
+    terminating;
+    paths;
+    pathHashPrefixes;
+    constructor(opts) {
+      super(opts);
+      let { name, terminating, paths, pathHashPrefixes } = opts;
+      if (this.name = name, this.terminating = terminating, opts.paths && opts.pathHashPrefixes)
+        throw new error_1.ValueError("paths and pathHashPrefixes are mutually exclusive");
+      this.paths = paths, this.pathHashPrefixes = pathHashPrefixes;
+    }
+    equals(other) {
+      if (!(other instanceof DelegatedRole))
+        return !1;
+      return super.equals(other) && this.name === other.name && this.terminating === other.terminating && util_1.default.isDeepStrictEqual(this.paths, other.paths) && util_1.default.isDeepStrictEqual(this.pathHashPrefixes, other.pathHashPrefixes);
+    }
+    isDelegatedPath(targetFilepath) {
+      if (this.paths)
+        return this.paths.some((pathPattern) => isTargetInPathPattern(targetFilepath, pathPattern));
+      if (this.pathHashPrefixes) {
+        let pathHash = crypto_1.default.createHash("sha256").update(targetFilepath).digest("hex");
+        return this.pathHashPrefixes.some((pathHashPrefix) => pathHash.startsWith(pathHashPrefix));
+      }
+      return !1;
+    }
+    toJSON() {
+      let json = {
+        ...super.toJSON(),
+        name: this.name,
+        terminating: this.terminating
+      };
+      if (this.paths)
+        json.paths = this.paths;
+      if (this.pathHashPrefixes)
+        json.path_hash_prefixes = this.pathHashPrefixes;
+      return json;
+    }
+    static fromJSON(data) {
+      let { keyids, threshold, name, terminating, paths, path_hash_prefixes, ...rest } = data;
+      if (!utils_1.guard.isStringArray(keyids))
+        throw TypeError("keyids must be an array of strings");
+      if (typeof threshold !== "number")
+        throw TypeError("threshold must be a number");
+      if (typeof name !== "string")
+        throw TypeError("name must be a string");
+      if (typeof terminating !== "boolean")
+        throw TypeError("terminating must be a boolean");
+      if (utils_1.guard.isDefined(paths) && !utils_1.guard.isStringArray(paths))
+        throw TypeError("paths must be an array of strings");
+      if (utils_1.guard.isDefined(path_hash_prefixes) && !utils_1.guard.isStringArray(path_hash_prefixes))
+        throw TypeError("path_hash_prefixes must be an array of strings");
+      return new DelegatedRole({
+        keyIDs: keyids,
+        threshold,
+        name,
+        terminating,
+        paths,
+        pathHashPrefixes: path_hash_prefixes,
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.DelegatedRole = DelegatedRole;
+  var zip = (a, b) => a.map((k, i) => [k, b[i]]);
+  function isTargetInPathPattern(target, pattern) {
+    let targetParts = target.split("/"), patternParts = pattern.split("/");
+    if (patternParts.length != targetParts.length)
+      return !1;
+    return zip(targetParts, patternParts).every(([targetPart, patternPart]) => (0,minimatch_1.minimatch)(targetPart, patternPart));
+  }
+
+  class SuccinctRoles extends Role {
+    bitLength;
+    namePrefix;
+    numberOfBins;
+    suffixLen;
+    constructor(opts) {
+      super(opts);
+      let { bitLength, namePrefix } = opts;
+      if (bitLength <= 0 || bitLength > 32)
+        throw new error_1.ValueError("bitLength must be between 1 and 32");
+      this.bitLength = bitLength, this.namePrefix = namePrefix, this.numberOfBins = Math.pow(2, bitLength), this.suffixLen = (this.numberOfBins - 1).toString(16).length;
+    }
+    equals(other) {
+      if (!(other instanceof SuccinctRoles))
+        return !1;
+      return super.equals(other) && this.bitLength === other.bitLength && this.namePrefix === other.namePrefix;
+    }
+    getRoleForTarget(targetFilepath) {
+      let hashBytes = crypto_1.default.createHash("sha256").update(targetFilepath).digest().subarray(0, 4), shiftValue = 32 - this.bitLength, suffix = (hashBytes.readUInt32BE() >>> shiftValue).toString(16).padStart(this.suffixLen, "0");
+      return `${this.namePrefix}-${suffix}`;
+    }
+    *getRoles() {
+      for (let i = 0;i < this.numberOfBins; i++) {
+        let suffix = i.toString(16).padStart(this.suffixLen, "0");
+        yield `${this.namePrefix}-${suffix}`;
+      }
+    }
+    isDelegatedRole(roleName) {
+      let desiredPrefix = this.namePrefix + "-";
+      if (!roleName.startsWith(desiredPrefix))
+        return !1;
+      let suffix = roleName.slice(desiredPrefix.length, roleName.length);
+      if (suffix.length != this.suffixLen)
+        return !1;
+      if (!suffix.match(/^[0-9a-fA-F]+$/))
+        return !1;
+      let num = parseInt(suffix, 16);
+      return 0 <= num && num < this.numberOfBins;
+    }
+    toJSON() {
+      return {
+        ...super.toJSON(),
+        bit_length: this.bitLength,
+        name_prefix: this.namePrefix
+      };
+    }
+    static fromJSON(data) {
+      let { keyids, threshold, bit_length, name_prefix, ...rest } = data;
+      if (!utils_1.guard.isStringArray(keyids))
+        throw TypeError("keyids must be an array of strings");
+      if (typeof threshold !== "number")
+        throw TypeError("threshold must be a number");
+      if (typeof bit_length !== "number")
+        throw TypeError("bit_length must be a number");
+      if (typeof name_prefix !== "string")
+        throw TypeError("name_prefix must be a string");
+      return new SuccinctRoles({
+        keyIDs: keyids,
+        threshold,
+        bitLength: bit_length,
+        namePrefix: name_prefix,
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.SuccinctRoles = SuccinctRoles;
+});
+
+// node_modules/@tufjs/models/dist/root.js
+var require_root = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Root = void 0;
+  var util_1 = __importDefault(__require("util")), base_1 = require_base(), error_1 = require_error2(), key_1 = require_key2(), role_1 = require_role(), utils_1 = require_utils2();
+
+  class Root extends base_1.Signed {
+    type = base_1.MetadataKind.Root;
+    keys;
+    roles;
+    consistentSnapshot;
+    constructor(options) {
+      if (super(options), this.keys = options.keys || {}, this.consistentSnapshot = options.consistentSnapshot ?? !0, !options.roles)
+        this.roles = role_1.TOP_LEVEL_ROLE_NAMES.reduce((acc, role) => ({
+          ...acc,
+          [role]: new role_1.Role({ keyIDs: [], threshold: 1 })
+        }), {});
+      else {
+        let roleNames = new Set(Object.keys(options.roles));
+        if (!role_1.TOP_LEVEL_ROLE_NAMES.every((role) => roleNames.has(role)))
+          throw new error_1.ValueError("missing top-level role");
+        this.roles = options.roles;
+      }
+    }
+    addKey(key, role) {
+      if (!this.roles[role])
+        throw new error_1.ValueError(`role ${role} does not exist`);
+      if (!this.roles[role].keyIDs.includes(key.keyID))
+        this.roles[role].keyIDs.push(key.keyID);
+      this.keys[key.keyID] = key;
+    }
+    equals(other) {
+      if (!(other instanceof Root))
+        return !1;
+      return super.equals(other) && this.consistentSnapshot === other.consistentSnapshot && util_1.default.isDeepStrictEqual(this.keys, other.keys) && util_1.default.isDeepStrictEqual(this.roles, other.roles);
+    }
+    toJSON() {
+      return {
+        _type: this.type,
+        spec_version: this.specVersion,
+        version: this.version,
+        expires: this.expires,
+        keys: keysToJSON(this.keys),
+        roles: rolesToJSON(this.roles),
+        consistent_snapshot: this.consistentSnapshot,
+        ...this.unrecognizedFields
+      };
+    }
+    static fromJSON(data) {
+      let { unrecognizedFields, ...commonFields } = base_1.Signed.commonFieldsFromJSON(data), { keys, roles, consistent_snapshot, ...rest } = unrecognizedFields;
+      if (typeof consistent_snapshot !== "boolean")
+        throw TypeError("consistent_snapshot must be a boolean");
+      return new Root({
+        ...commonFields,
+        keys: keysFromJSON(keys),
+        roles: rolesFromJSON(roles),
+        consistentSnapshot: consistent_snapshot,
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.Root = Root;
+  function keysToJSON(keys) {
+    return Object.entries(keys).reduce((acc, [keyID, key]) => ({ ...acc, [keyID]: key.toJSON() }), {});
+  }
+  function rolesToJSON(roles) {
+    return Object.entries(roles).reduce((acc, [roleName, role]) => ({ ...acc, [roleName]: role.toJSON() }), {});
+  }
+  function keysFromJSON(data) {
+    let keys;
+    if (utils_1.guard.isDefined(data)) {
+      if (!utils_1.guard.isObjectRecord(data))
+        throw TypeError("keys must be an object");
+      keys = Object.entries(data).reduce((acc, [keyID, keyData]) => ({
+        ...acc,
+        [keyID]: key_1.Key.fromJSON(keyID, keyData)
+      }), {});
+    }
+    return keys;
+  }
+  function rolesFromJSON(data) {
+    let roles;
+    if (utils_1.guard.isDefined(data)) {
+      if (!utils_1.guard.isObjectRecord(data))
+        throw TypeError("roles must be an object");
+      roles = Object.entries(data).reduce((acc, [roleName, roleData]) => ({
+        ...acc,
+        [roleName]: role_1.Role.fromJSON(roleData)
+      }), {});
+    }
+    return roles;
+  }
+});
+
+// node_modules/@tufjs/models/dist/signature.js
+var require_signature = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Signature = void 0;
+
+  class Signature {
+    keyID;
+    sig;
+    constructor(options) {
+      let { keyID, sig } = options;
+      this.keyID = keyID, this.sig = sig;
+    }
+    toJSON() {
+      return {
+        keyid: this.keyID,
+        sig: this.sig
+      };
+    }
+    static fromJSON(data) {
+      let { keyid, sig } = data;
+      if (typeof keyid !== "string")
+        throw TypeError("keyid must be a string");
+      if (typeof sig !== "string")
+        throw TypeError("sig must be a string");
+      return new Signature({
+        keyID: keyid,
+        sig
+      });
+    }
+  }
+  exports.Signature = Signature;
+});
+
+// node_modules/@tufjs/models/dist/snapshot.js
+var require_snapshot = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Snapshot = void 0;
+  var util_1 = __importDefault(__require("util")), base_1 = require_base(), file_1 = require_file2(), utils_1 = require_utils2();
+
+  class Snapshot extends base_1.Signed {
+    type = base_1.MetadataKind.Snapshot;
+    meta;
+    constructor(opts) {
+      super(opts), this.meta = opts.meta || { "targets.json": new file_1.MetaFile({ version: 1 }) };
+    }
+    equals(other) {
+      if (!(other instanceof Snapshot))
+        return !1;
+      return super.equals(other) && util_1.default.isDeepStrictEqual(this.meta, other.meta);
+    }
+    toJSON() {
+      return {
+        _type: this.type,
+        meta: metaToJSON(this.meta),
+        spec_version: this.specVersion,
+        version: this.version,
+        expires: this.expires,
+        ...this.unrecognizedFields
+      };
+    }
+    static fromJSON(data) {
+      let { unrecognizedFields, ...commonFields } = base_1.Signed.commonFieldsFromJSON(data), { meta, ...rest } = unrecognizedFields;
+      return new Snapshot({
+        ...commonFields,
+        meta: metaFromJSON(meta),
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.Snapshot = Snapshot;
+  function metaToJSON(meta) {
+    return Object.entries(meta).reduce((acc, [path, metadata]) => ({
+      ...acc,
+      [path]: metadata.toJSON()
+    }), {});
+  }
+  function metaFromJSON(data) {
+    let meta;
+    if (utils_1.guard.isDefined(data))
+      if (!utils_1.guard.isObjectRecord(data))
+        throw TypeError("meta field is malformed");
+      else
+        meta = Object.entries(data).reduce((acc, [path, metadata]) => ({
+          ...acc,
+          [path]: file_1.MetaFile.fromJSON(metadata)
+        }), {});
+    return meta;
+  }
+});
+
+// node_modules/@tufjs/models/dist/delegations.js
+var require_delegations = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Delegations = void 0;
+  var util_1 = __importDefault(__require("util")), error_1 = require_error2(), key_1 = require_key2(), role_1 = require_role(), utils_1 = require_utils2();
+
+  class Delegations {
+    keys;
+    roles;
+    unrecognizedFields;
+    succinctRoles;
+    constructor(options) {
+      if (this.keys = options.keys, this.unrecognizedFields = options.unrecognizedFields || {}, options.roles) {
+        if (Object.keys(options.roles).some((roleName) => role_1.TOP_LEVEL_ROLE_NAMES.includes(roleName)))
+          throw new error_1.ValueError("Delegated role name conflicts with top-level role name");
+      }
+      this.succinctRoles = options.succinctRoles, this.roles = options.roles;
+    }
+    equals(other) {
+      if (!(other instanceof Delegations))
+        return !1;
+      return util_1.default.isDeepStrictEqual(this.keys, other.keys) && util_1.default.isDeepStrictEqual(this.roles, other.roles) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields) && util_1.default.isDeepStrictEqual(this.succinctRoles, other.succinctRoles);
+    }
+    *rolesForTarget(targetPath) {
+      if (this.roles) {
+        for (let role of Object.values(this.roles))
+          if (role.isDelegatedPath(targetPath))
+            yield { role: role.name, terminating: role.terminating };
+      } else if (this.succinctRoles)
+        yield {
+          role: this.succinctRoles.getRoleForTarget(targetPath),
+          terminating: !0
+        };
+    }
+    toJSON() {
+      let json = {
+        keys: keysToJSON(this.keys),
+        ...this.unrecognizedFields
+      };
+      if (this.roles)
+        json.roles = rolesToJSON(this.roles);
+      else if (this.succinctRoles)
+        json.succinct_roles = this.succinctRoles.toJSON();
+      return json;
+    }
+    static fromJSON(data) {
+      let { keys, roles, succinct_roles, ...unrecognizedFields } = data, succinctRoles;
+      if (utils_1.guard.isObject(succinct_roles))
+        succinctRoles = role_1.SuccinctRoles.fromJSON(succinct_roles);
+      return new Delegations({
+        keys: keysFromJSON(keys),
+        roles: rolesFromJSON(roles),
+        unrecognizedFields,
+        succinctRoles
+      });
+    }
+  }
+  exports.Delegations = Delegations;
+  function keysToJSON(keys) {
+    return Object.entries(keys).reduce((acc, [keyId, key]) => ({
+      ...acc,
+      [keyId]: key.toJSON()
+    }), {});
+  }
+  function rolesToJSON(roles) {
+    return Object.values(roles).map((role) => role.toJSON());
+  }
+  function keysFromJSON(data) {
+    if (!utils_1.guard.isObjectRecord(data))
+      throw TypeError("keys is malformed");
+    return Object.entries(data).reduce((acc, [keyID, keyData]) => ({
+      ...acc,
+      [keyID]: key_1.Key.fromJSON(keyID, keyData)
+    }), {});
+  }
+  function rolesFromJSON(data) {
+    let roleMap;
+    if (utils_1.guard.isDefined(data)) {
+      if (!utils_1.guard.isObjectArray(data))
+        throw TypeError("roles is malformed");
+      roleMap = data.reduce((acc, role) => {
+        let delegatedRole = role_1.DelegatedRole.fromJSON(role);
+        if (Object.hasOwn(acc, delegatedRole.name))
+          throw new error_1.ValueError(`duplicate delegated role: ${delegatedRole.name}`);
+        return {
+          ...acc,
+          [delegatedRole.name]: delegatedRole
+        };
+      }, {});
+    }
+    return roleMap;
+  }
+});
+
+// node_modules/@tufjs/models/dist/targets.js
+var require_targets = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Targets = void 0;
+  var util_1 = __importDefault(__require("util")), base_1 = require_base(), delegations_1 = require_delegations(), file_1 = require_file2(), utils_1 = require_utils2();
+
+  class Targets extends base_1.Signed {
+    type = base_1.MetadataKind.Targets;
+    targets;
+    delegations;
+    constructor(options) {
+      super(options), this.targets = options.targets || {}, this.delegations = options.delegations;
+    }
+    addTarget(target) {
+      this.targets[target.path] = target;
+    }
+    equals(other) {
+      if (!(other instanceof Targets))
+        return !1;
+      return super.equals(other) && util_1.default.isDeepStrictEqual(this.targets, other.targets) && util_1.default.isDeepStrictEqual(this.delegations, other.delegations);
+    }
+    toJSON() {
+      let json = {
+        _type: this.type,
+        spec_version: this.specVersion,
+        version: this.version,
+        expires: this.expires,
+        targets: targetsToJSON(this.targets),
+        ...this.unrecognizedFields
+      };
+      if (this.delegations)
+        json.delegations = this.delegations.toJSON();
+      return json;
+    }
+    static fromJSON(data) {
+      let { unrecognizedFields, ...commonFields } = base_1.Signed.commonFieldsFromJSON(data), { targets, delegations, ...rest } = unrecognizedFields;
+      return new Targets({
+        ...commonFields,
+        targets: targetsFromJSON(targets),
+        delegations: delegationsFromJSON(delegations),
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.Targets = Targets;
+  function targetsToJSON(targets) {
+    return Object.entries(targets).reduce((acc, [path, target]) => ({
+      ...acc,
+      [path]: target.toJSON()
+    }), {});
+  }
+  function targetsFromJSON(data) {
+    let targets;
+    if (utils_1.guard.isDefined(data))
+      if (!utils_1.guard.isObjectRecord(data))
+        throw TypeError("targets must be an object");
+      else
+        targets = Object.entries(data).reduce((acc, [path, target]) => ({
+          ...acc,
+          [path]: file_1.TargetFile.fromJSON(path, target)
+        }), {});
+    return targets;
+  }
+  function delegationsFromJSON(data) {
+    let delegations;
+    if (utils_1.guard.isDefined(data))
+      if (!utils_1.guard.isObject(data))
+        throw TypeError("delegations must be an object");
+      else
+        delegations = delegations_1.Delegations.fromJSON(data);
+    return delegations;
+  }
+});
+
+// node_modules/@tufjs/models/dist/timestamp.js
+var require_timestamp2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Timestamp = void 0;
+  var base_1 = require_base(), file_1 = require_file2(), utils_1 = require_utils2();
+
+  class Timestamp extends base_1.Signed {
+    type = base_1.MetadataKind.Timestamp;
+    snapshotMeta;
+    constructor(options) {
+      super(options), this.snapshotMeta = options.snapshotMeta || new file_1.MetaFile({ version: 1 });
+    }
+    equals(other) {
+      if (!(other instanceof Timestamp))
+        return !1;
+      return super.equals(other) && this.snapshotMeta.equals(other.snapshotMeta);
+    }
+    toJSON() {
+      return {
+        _type: this.type,
+        spec_version: this.specVersion,
+        version: this.version,
+        expires: this.expires,
+        meta: { "snapshot.json": this.snapshotMeta.toJSON() },
+        ...this.unrecognizedFields
+      };
+    }
+    static fromJSON(data) {
+      let { unrecognizedFields, ...commonFields } = base_1.Signed.commonFieldsFromJSON(data), { meta, ...rest } = unrecognizedFields;
+      return new Timestamp({
+        ...commonFields,
+        snapshotMeta: snapshotMetaFromJSON(meta),
+        unrecognizedFields: rest
+      });
+    }
+  }
+  exports.Timestamp = Timestamp;
+  function snapshotMetaFromJSON(data) {
+    let snapshotMeta;
+    if (utils_1.guard.isDefined(data)) {
+      let snapshotData = data["snapshot.json"];
+      if (!utils_1.guard.isDefined(snapshotData) || !utils_1.guard.isObject(snapshotData))
+        throw TypeError("missing snapshot.json in meta");
+      else
+        snapshotMeta = file_1.MetaFile.fromJSON(snapshotData);
+    }
+    return snapshotMeta;
+  }
+});
+
+// node_modules/@tufjs/models/dist/metadata.js
+var require_metadata = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Metadata = void 0;
+  var canonical_json_1 = require_lib2(), util_1 = __importDefault(__require("util")), base_1 = require_base(), error_1 = require_error2(), root_1 = require_root(), signature_1 = require_signature(), snapshot_1 = require_snapshot(), targets_1 = require_targets(), timestamp_1 = require_timestamp2(), utils_1 = require_utils2();
+
+  class Metadata {
+    signed;
+    signatures;
+    unrecognizedFields;
+    constructor(signed, signatures, unrecognizedFields) {
+      this.signed = signed, this.signatures = signatures || {}, this.unrecognizedFields = unrecognizedFields || {};
+    }
+    sign(signer, append = !0) {
+      let bytes = Buffer.from((0, canonical_json_1.canonicalize)(this.signed.toJSON())), signature = signer(bytes);
+      if (!append)
+        this.signatures = {};
+      this.signatures[signature.keyID] = signature;
+    }
+    verifyDelegate(delegatedRole, delegatedMetadata) {
+      let role, keys = {};
+      switch (this.signed.type) {
+        case base_1.MetadataKind.Root:
+          keys = this.signed.keys, role = this.signed.roles[delegatedRole];
+          break;
+        case base_1.MetadataKind.Targets:
+          if (!this.signed.delegations)
+            throw new error_1.ValueError(`No delegations found for ${delegatedRole}`);
+          if (keys = this.signed.delegations.keys, this.signed.delegations.roles)
+            role = this.signed.delegations.roles[delegatedRole];
+          else if (this.signed.delegations.succinctRoles) {
+            if (this.signed.delegations.succinctRoles.isDelegatedRole(delegatedRole))
+              role = this.signed.delegations.succinctRoles;
+          }
+          break;
+        default:
+          throw TypeError("invalid metadata type");
+      }
+      if (!role)
+        throw new error_1.ValueError(`no delegation found for ${delegatedRole}`);
+      let signingKeys = /* @__PURE__ */ new Set;
+      if (role.keyIDs.forEach((keyID) => {
+        let key = keys[keyID];
+        if (!key)
+          return;
+        try {
+          key.verifySignature(delegatedMetadata), signingKeys.add(key.keyID);
+        } catch (error) {}
+      }), signingKeys.size < role.threshold)
+        throw new error_1.UnsignedMetadataError(`${delegatedRole} was signed by ${signingKeys.size}/${role.threshold} keys`);
+    }
+    equals(other) {
+      if (!(other instanceof Metadata))
+        return !1;
+      return this.signed.equals(other.signed) && util_1.default.isDeepStrictEqual(this.signatures, other.signatures) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+    }
+    toJSON() {
+      return {
+        signatures: Object.values(this.signatures).map((signature) => signature.toJSON()),
+        signed: this.signed.toJSON(),
+        ...this.unrecognizedFields
+      };
+    }
+    static fromJSON(type, data) {
+      let { signed, signatures, ...rest } = data;
+      if (!utils_1.guard.isDefined(signed) || !utils_1.guard.isObject(signed))
+        throw TypeError("signed is not defined");
+      if (type !== signed._type)
+        throw new error_1.ValueError(`expected '${type}', got ${signed._type}`);
+      if (!utils_1.guard.isObjectArray(signatures))
+        throw TypeError("signatures is not an array");
+      let signedObj;
+      switch (type) {
+        case base_1.MetadataKind.Root:
+          signedObj = root_1.Root.fromJSON(signed);
+          break;
+        case base_1.MetadataKind.Timestamp:
+          signedObj = timestamp_1.Timestamp.fromJSON(signed);
+          break;
+        case base_1.MetadataKind.Snapshot:
+          signedObj = snapshot_1.Snapshot.fromJSON(signed);
+          break;
+        case base_1.MetadataKind.Targets:
+          signedObj = targets_1.Targets.fromJSON(signed);
+          break;
+        default:
+          throw TypeError("invalid metadata type");
+      }
+      let sigMap = {};
+      return signatures.forEach((sigData) => {
+        let sig = signature_1.Signature.fromJSON(sigData);
+        if (sigMap[sig.keyID])
+          throw new error_1.ValueError(`multiple signatures found for keyid: ${sig.keyID}`);
+        sigMap[sig.keyID] = sig;
+      }), new Metadata(signedObj, sigMap, rest);
+    }
+  }
+  exports.Metadata = Metadata;
+});
+
+// node_modules/@tufjs/models/dist/index.js
+var require_dist3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Timestamp = exports.Targets = exports.Snapshot = exports.Signature = exports.Root = exports.Metadata = exports.Key = exports.TargetFile = exports.MetaFile = exports.ValueError = exports.MetadataKind = void 0;
+  var base_1 = require_base();
+  Object.defineProperty(exports, "MetadataKind", { enumerable: !0, get: function() {
+    return base_1.MetadataKind;
+  } });
+  var error_1 = require_error2();
+  Object.defineProperty(exports, "ValueError", { enumerable: !0, get: function() {
+    return error_1.ValueError;
+  } });
+  var file_1 = require_file2();
+  Object.defineProperty(exports, "MetaFile", { enumerable: !0, get: function() {
+    return file_1.MetaFile;
+  } });
+  Object.defineProperty(exports, "TargetFile", { enumerable: !0, get: function() {
+    return file_1.TargetFile;
+  } });
+  var key_1 = require_key2();
+  Object.defineProperty(exports, "Key", { enumerable: !0, get: function() {
+    return key_1.Key;
+  } });
+  var metadata_1 = require_metadata();
+  Object.defineProperty(exports, "Metadata", { enumerable: !0, get: function() {
+    return metadata_1.Metadata;
+  } });
+  var root_1 = require_root();
+  Object.defineProperty(exports, "Root", { enumerable: !0, get: function() {
+    return root_1.Root;
+  } });
+  var signature_1 = require_signature();
+  Object.defineProperty(exports, "Signature", { enumerable: !0, get: function() {
+    return signature_1.Signature;
+  } });
+  var snapshot_1 = require_snapshot();
+  Object.defineProperty(exports, "Snapshot", { enumerable: !0, get: function() {
+    return snapshot_1.Snapshot;
+  } });
+  var targets_1 = require_targets();
+  Object.defineProperty(exports, "Targets", { enumerable: !0, get: function() {
+    return targets_1.Targets;
+  } });
+  var timestamp_1 = require_timestamp2();
+  Object.defineProperty(exports, "Timestamp", { enumerable: !0, get: function() {
+    return timestamp_1.Timestamp;
+  } });
+});
+
+// node_modules/ms/index.js
+var require_ms = __commonJS(function(exports, module) {
+  var s = 1000, m = s * 60, h = m * 60, d = h * 24, w = d * 7, y = d * 365.25;
+  module.exports = function(val, options) {
+    options = options || {};
+    var type = typeof val;
+    if (type === "string" && val.length > 0)
+      return parse(val);
+    else if (type === "number" && isFinite(val))
+      return options.long ? fmtLong(val) : fmtShort(val);
+    throw Error("val is not a non-empty string or a valid number. val=" + JSON.stringify(val));
+  };
+  function parse(str) {
+    if (str = String(str), str.length > 100)
+      return;
+    var match = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(str);
+    if (!match)
+      return;
+    var n = parseFloat(match[1]), type = (match[2] || "ms").toLowerCase();
+    switch (type) {
+      case "years":
+      case "year":
+      case "yrs":
+      case "yr":
+      case "y":
+        return n * y;
+      case "weeks":
+      case "week":
+      case "w":
+        return n * w;
+      case "days":
+      case "day":
+      case "d":
+        return n * d;
+      case "hours":
+      case "hour":
+      case "hrs":
+      case "hr":
+      case "h":
+        return n * h;
+      case "minutes":
+      case "minute":
+      case "mins":
+      case "min":
+      case "m":
+        return n * m;
+      case "seconds":
+      case "second":
+      case "secs":
+      case "sec":
+      case "s":
+        return n * s;
+      case "milliseconds":
+      case "millisecond":
+      case "msecs":
+      case "msec":
+      case "ms":
+        return n;
+      default:
+        return;
+    }
+  }
+  function fmtShort(ms) {
+    var msAbs = Math.abs(ms);
+    if (msAbs >= d)
+      return Math.round(ms / d) + "d";
+    if (msAbs >= h)
+      return Math.round(ms / h) + "h";
+    if (msAbs >= m)
+      return Math.round(ms / m) + "m";
+    if (msAbs >= s)
+      return Math.round(ms / s) + "s";
+    return ms + "ms";
+  }
+  function fmtLong(ms) {
+    var msAbs = Math.abs(ms);
+    if (msAbs >= d)
+      return plural(ms, msAbs, d, "day");
+    if (msAbs >= h)
+      return plural(ms, msAbs, h, "hour");
+    if (msAbs >= m)
+      return plural(ms, msAbs, m, "minute");
+    if (msAbs >= s)
+      return plural(ms, msAbs, s, "second");
+    return ms + " ms";
+  }
+  function plural(ms, msAbs, n, name) {
+    var isPlural = msAbs >= n * 1.5;
+    return Math.round(ms / n) + " " + name + (isPlural ? "s" : "");
+  }
+});
+
+// node_modules/debug/src/common.js
+var require_common = __commonJS(function(exports, module) {
+  function setup(env) {
+    createDebug.debug = createDebug, createDebug.default = createDebug, createDebug.coerce = coerce, createDebug.disable = disable, createDebug.enable = enable, createDebug.enabled = enabled, createDebug.humanize = require_ms(), createDebug.destroy = destroy, Object.keys(env).forEach((key) => {
+      createDebug[key] = env[key];
+    }), createDebug.names = [], createDebug.skips = [], createDebug.formatters = {};
+    function selectColor(namespace) {
+      let hash = 0;
+      for (let i = 0;i < namespace.length; i++)
+        hash = (hash << 5) - hash + namespace.charCodeAt(i), hash |= 0;
+      return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
+    }
+    createDebug.selectColor = selectColor;
+    function createDebug(namespace) {
+      let prevTime, enableOverride = null, namespacesCache, enabledCache;
+      function debug(...args) {
+        if (!debug.enabled)
+          return;
+        let self = debug, curr = Number(/* @__PURE__ */ new Date), ms = curr - (prevTime || curr);
+        if (self.diff = ms, self.prev = prevTime, self.curr = curr, prevTime = curr, args[0] = createDebug.coerce(args[0]), typeof args[0] !== "string")
+          args.unshift("%O");
+        let index = 0;
+        args[0] = args[0].replace(/%([a-zA-Z%])/g, (match, format) => {
+          if (match === "%%")
+            return "%";
+          index++;
+          let formatter = createDebug.formatters[format];
+          if (typeof formatter === "function") {
+            let val = args[index];
+            match = formatter.call(self, val), args.splice(index, 1), index--;
+          }
+          return match;
+        }), createDebug.formatArgs.call(self, args), (self.log || createDebug.log).apply(self, args);
+      }
+      if (debug.namespace = namespace, debug.useColors = createDebug.useColors(), debug.color = createDebug.selectColor(namespace), debug.extend = extend, debug.destroy = createDebug.destroy, Object.defineProperty(debug, "enabled", {
+        enumerable: !0,
+        configurable: !1,
+        get: () => {
+          if (enableOverride !== null)
+            return enableOverride;
+          if (namespacesCache !== createDebug.namespaces)
+            namespacesCache = createDebug.namespaces, enabledCache = createDebug.enabled(namespace);
+          return enabledCache;
+        },
+        set: (v) => {
+          enableOverride = v;
+        }
+      }), typeof createDebug.init === "function")
+        createDebug.init(debug);
+      return debug;
+    }
+    function extend(namespace, delimiter) {
+      let newDebug = createDebug(this.namespace + (typeof delimiter > "u" ? ":" : delimiter) + namespace);
+      return newDebug.log = this.log, newDebug;
+    }
+    function enable(namespaces) {
+      createDebug.save(namespaces), createDebug.namespaces = namespaces, createDebug.names = [], createDebug.skips = [];
+      let split = (typeof namespaces === "string" ? namespaces : "").trim().replace(/\s+/g, ",").split(",").filter(Boolean);
+      for (let ns of split)
+        if (ns[0] === "-")
+          createDebug.skips.push(ns.slice(1));
+        else
+          createDebug.names.push(ns);
+    }
+    function matchesTemplate(search, template) {
+      let searchIndex = 0, templateIndex = 0, starIndex = -1, matchIndex = 0;
+      while (searchIndex < search.length)
+        if (templateIndex < template.length && (template[templateIndex] === search[searchIndex] || template[templateIndex] === "*"))
+          if (template[templateIndex] === "*")
+            starIndex = templateIndex, matchIndex = searchIndex, templateIndex++;
+          else
+            searchIndex++, templateIndex++;
+        else if (starIndex !== -1)
+          templateIndex = starIndex + 1, matchIndex++, searchIndex = matchIndex;
+        else
+          return !1;
+      while (templateIndex < template.length && template[templateIndex] === "*")
+        templateIndex++;
+      return templateIndex === template.length;
+    }
+    function disable() {
+      let namespaces = [
+        ...createDebug.names,
+        ...createDebug.skips.map((namespace) => "-" + namespace)
+      ].join(",");
+      return createDebug.enable(""), namespaces;
+    }
+    function enabled(name) {
+      for (let skip of createDebug.skips)
+        if (matchesTemplate(name, skip))
+          return !1;
+      for (let ns of createDebug.names)
+        if (matchesTemplate(name, ns))
+          return !0;
+      return !1;
+    }
+    function coerce(val) {
+      if (val instanceof Error)
+        return val.stack || val.message;
+      return val;
+    }
+    function destroy() {
+      console.warn("Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
+    }
+    return createDebug.enable(createDebug.load()), createDebug;
+  }
+  module.exports = setup;
+});
+
+// node_modules/debug/src/browser.js
+var require_browser = __commonJS(function(exports, module) {
+  exports.formatArgs = formatArgs;
+  exports.save = save;
+  exports.load = load;
+  exports.useColors = useColors;
+  exports.storage = localstorage();
+  exports.destroy = /* @__PURE__ */ (() => {
+    let warned = !1;
+    return () => {
+      if (!warned)
+        warned = !0, console.warn("Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
+    };
+  })();
+  exports.colors = [
+    "#0000CC",
+    "#0000FF",
+    "#0033CC",
+    "#0033FF",
+    "#0066CC",
+    "#0066FF",
+    "#0099CC",
+    "#0099FF",
+    "#00CC00",
+    "#00CC33",
+    "#00CC66",
+    "#00CC99",
+    "#00CCCC",
+    "#00CCFF",
+    "#3300CC",
+    "#3300FF",
+    "#3333CC",
+    "#3333FF",
+    "#3366CC",
+    "#3366FF",
+    "#3399CC",
+    "#3399FF",
+    "#33CC00",
+    "#33CC33",
+    "#33CC66",
+    "#33CC99",
+    "#33CCCC",
+    "#33CCFF",
+    "#6600CC",
+    "#6600FF",
+    "#6633CC",
+    "#6633FF",
+    "#66CC00",
+    "#66CC33",
+    "#9900CC",
+    "#9900FF",
+    "#9933CC",
+    "#9933FF",
+    "#99CC00",
+    "#99CC33",
+    "#CC0000",
+    "#CC0033",
+    "#CC0066",
+    "#CC0099",
+    "#CC00CC",
+    "#CC00FF",
+    "#CC3300",
+    "#CC3333",
+    "#CC3366",
+    "#CC3399",
+    "#CC33CC",
+    "#CC33FF",
+    "#CC6600",
+    "#CC6633",
+    "#CC9900",
+    "#CC9933",
+    "#CCCC00",
+    "#CCCC33",
+    "#FF0000",
+    "#FF0033",
+    "#FF0066",
+    "#FF0099",
+    "#FF00CC",
+    "#FF00FF",
+    "#FF3300",
+    "#FF3333",
+    "#FF3366",
+    "#FF3399",
+    "#FF33CC",
+    "#FF33FF",
+    "#FF6600",
+    "#FF6633",
+    "#FF9900",
+    "#FF9933",
+    "#FFCC00",
+    "#FFCC33"
+  ];
+  function useColors() {
+    if (typeof window < "u" && window.process && (window.process.type === "renderer" || window.process.__nwjs))
+      return !0;
+    if (typeof navigator < "u" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/(edge|trident)\/(\d+)/))
+      return !1;
+    let m;
+    return typeof document < "u" && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance || typeof window < "u" && window.console && (window.console.firebug || window.console.exception && window.console.table) || typeof navigator < "u" && navigator.userAgent && (m = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m[1], 10) >= 31 || typeof navigator < "u" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
+  }
+  function formatArgs(args) {
+    if (args[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + args[0] + (this.useColors ? "%c " : " ") + "+" + module.exports.humanize(this.diff), !this.useColors)
+      return;
+    let c = "color: " + this.color;
+    args.splice(1, 0, c, "color: inherit");
+    let index = 0, lastC = 0;
+    args[0].replace(/%[a-zA-Z%]/g, (match) => {
+      if (match === "%%")
+        return;
+      if (index++, match === "%c")
+        lastC = index;
+    }), args.splice(lastC, 0, c);
+  }
+  exports.log = console.debug || console.log || (() => {});
+  function save(namespaces) {
+    try {
+      if (namespaces)
+        exports.storage.setItem("debug", namespaces);
+      else
+        exports.storage.removeItem("debug");
+    } catch (error) {}
+  }
+  function load() {
+    let r;
+    try {
+      r = exports.storage.getItem("debug") || exports.storage.getItem("DEBUG");
+    } catch (error) {}
+    if (!r && typeof process < "u" && "env" in process)
+      r = process.env.DEBUG;
+    return r;
+  }
+  function localstorage() {
+    try {
+      return localStorage;
+    } catch (error) {}
+  }
+  module.exports = require_common()(exports);
+  var { formatters } = module.exports;
+  formatters.j = function(v) {
+    try {
+      return JSON.stringify(v);
+    } catch (error) {
+      return "[UnexpectedJSONParseError]: " + error.message;
+    }
+  };
+});
+
+// node_modules/debug/src/node.js
+var require_node = __commonJS(function(exports, module) {
+  var tty = __require("tty"), util = __require("util");
+  exports.init = init;
+  exports.log = log;
+  exports.formatArgs = formatArgs;
+  exports.save = save;
+  exports.load = load;
+  exports.useColors = useColors;
+  exports.destroy = util.deprecate(() => {}, "Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
+  exports.colors = [6, 2, 3, 4, 5, 1];
+  try {
+    let supportsColor = (()=>{throw new Error("Cannot require module "+"supports-color");})();
+    if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2)
+      exports.colors = [
+        20,
+        21,
+        26,
+        27,
+        32,
+        33,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        56,
+        57,
+        62,
+        63,
+        68,
+        69,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        92,
+        93,
+        98,
+        99,
+        112,
+        113,
+        128,
+        129,
+        134,
+        135,
+        148,
+        149,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        178,
+        179,
+        184,
+        185,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        214,
+        215,
+        220,
+        221
+      ];
+  } catch (error) {}
+  exports.inspectOpts = Object.keys(process.env).filter((key) => /^debug_/i.test(key)).reduce((obj, key) => {
+    let prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => k.toUpperCase()), val = process.env[key];
+    if (/^(yes|on|true|enabled)$/i.test(val))
+      val = !0;
+    else if (/^(no|off|false|disabled)$/i.test(val))
+      val = !1;
+    else if (val === "null")
+      val = null;
+    else
+      val = Number(val);
+    return obj[prop] = val, obj;
+  }, {});
+  function useColors() {
+    return "colors" in exports.inspectOpts ? Boolean(exports.inspectOpts.colors) : tty.isatty(process.stderr.fd);
+  }
+  function formatArgs(args) {
+    let { namespace: name, useColors } = this;
+    if (useColors) {
+      let c = this.color, colorCode = "\x1B[3" + (c < 8 ? c : "8;5;" + c), prefix = `  ${colorCode};1m${name} \x1B[0m`;
+      args[0] = prefix + args[0].split(`
+`).join(`
+` + prefix), args.push(colorCode + "m+" + module.exports.humanize(this.diff) + "\x1B[0m");
+    } else
+      args[0] = getDate() + name + " " + args[0];
+  }
+  function getDate() {
+    if (exports.inspectOpts.hideDate)
+      return "";
+    return (/* @__PURE__ */ new Date()).toISOString() + " ";
+  }
+  function log(...args) {
+    return process.stderr.write(util.formatWithOptions(exports.inspectOpts, ...args) + `
+`);
+  }
+  function save(namespaces) {
+    if (namespaces)
+      process.env.DEBUG = namespaces;
+    else
+      delete process.env.DEBUG;
+  }
+  function load() {
+    return process.env.DEBUG;
+  }
+  function init(debug) {
+    debug.inspectOpts = {};
+    let keys = Object.keys(exports.inspectOpts);
+    for (let i = 0;i < keys.length; i++)
+      debug.inspectOpts[keys[i]] = exports.inspectOpts[keys[i]];
+  }
+  module.exports = require_common()(exports);
+  var { formatters } = module.exports;
+  formatters.o = function(v) {
+    return this.inspectOpts.colors = this.useColors, util.inspect(v, this.inspectOpts).split(`
+`).map((str) => str.trim()).join(" ");
+  };
+  formatters.O = function(v) {
+    return this.inspectOpts.colors = this.useColors, util.inspect(v, this.inspectOpts);
+  };
+});
+
+// node_modules/debug/src/index.js
+var require_src = __commonJS(function(exports, module) {
+  if (typeof process > "u" || process.type === "renderer" || !1 || process.__nwjs)
+    module.exports = require_browser();
+  else
+    module.exports = require_node();
+});
+
+// node_modules/tuf-js/dist/error.js
+var require_error3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.DownloadHTTPError = exports.DownloadLengthMismatchError = exports.DownloadError = exports.ExpiredMetadataError = exports.EqualVersionError = exports.BadVersionError = exports.RepositoryError = exports.PersistError = exports.RuntimeError = exports.ValueError = void 0;
+
+  class ValueError extends Error {
+  }
+  exports.ValueError = ValueError;
+
+  class RuntimeError extends Error {
+  }
+  exports.RuntimeError = RuntimeError;
+
+  class PersistError extends Error {
+  }
+  exports.PersistError = PersistError;
+
+  class RepositoryError extends Error {
+  }
+  exports.RepositoryError = RepositoryError;
+
+  class BadVersionError extends RepositoryError {
+  }
+  exports.BadVersionError = BadVersionError;
+
+  class EqualVersionError extends BadVersionError {
+  }
+  exports.EqualVersionError = EqualVersionError;
+
+  class ExpiredMetadataError extends RepositoryError {
+  }
+  exports.ExpiredMetadataError = ExpiredMetadataError;
+
+  class DownloadError extends Error {
+  }
+  exports.DownloadError = DownloadError;
+
+  class DownloadLengthMismatchError extends DownloadError {
+  }
+  exports.DownloadLengthMismatchError = DownloadLengthMismatchError;
+
+  class DownloadHTTPError extends DownloadError {
+    statusCode;
+    constructor(message, statusCode) {
+      super(message), this.statusCode = statusCode;
+    }
+  }
+  exports.DownloadHTTPError = DownloadHTTPError;
+});
+
+// node_modules/tuf-js/dist/utils/tmpfile.js
+var require_tmpfile = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.tempFile = tempFile;
+  var promises_1 = __require("fs/promises"), os_1 = __importDefault(__require("os")), path_1 = __importDefault(__require("path"));
+  async function tempFile() {
+    let tmpDir = await (0, promises_1.realpath)(os_1.default.tmpdir()), dir = await (0, promises_1.mkdtemp)(tmpDir + path_1.default.sep), file = path_1.default.join(dir, "tempfile");
+    try {
+      await (await (0, promises_1.open)(file, "a")).close();
+    } catch (error) {
+      throw await (0, promises_1.rm)(dir, { force: !0, recursive: !0, maxRetries: 3 }), error;
+    }
+    return {
+      path: file,
+      async [Symbol.asyncDispose]() {
+        await (0, promises_1.rm)(dir, { force: !0, recursive: !0, maxRetries: 3 });
+      }
+    };
+  }
+});
+
+// node_modules/@gar/promise-retry/lib/retry.js
+var require_retry2 = __commonJS(function(exports, module) {
+  class RetryOperation {
+    #attempts = 1;
+    #cachedTimeouts = null;
+    #errors = [];
+    #fn = null;
+    #maxRetryTime;
+    #operationStart = null;
+    #originalTimeouts;
+    #timeouts;
+    #timer = null;
+    #unref;
+    constructor(timeouts, options = {}) {
+      if (this.#originalTimeouts = [...timeouts], this.#timeouts = [...timeouts], this.#unref = options.unref, this.#maxRetryTime = options.maxRetryTime || 1 / 0, options.forever)
+        this.#cachedTimeouts = [...this.#timeouts];
+    }
+    get timeouts() {
+      return [...this.#timeouts];
+    }
+    get errors() {
+      return [...this.#errors];
+    }
+    get attempts() {
+      return this.#attempts;
+    }
+    get mainError() {
+      let mainError = null;
+      if (this.#errors.length) {
+        let mainErrorCount = 0, counts = {};
+        for (let i = 0;i < this.#errors.length; i++) {
+          let error = this.#errors[i], { message } = error;
+          if (!counts[message])
+            counts[message] = 0;
+          if (counts[message]++, counts[message] >= mainErrorCount)
+            mainError = error, mainErrorCount = counts[message];
+        }
+      }
+      return mainError;
+    }
+    reset() {
+      this.#attempts = 1, this.#timeouts = [...this.#originalTimeouts];
+    }
+    stop() {
+      if (this.#timer)
+        clearTimeout(this.#timer);
+      this.#timeouts = [], this.#cachedTimeouts = null;
+    }
+    retry(err) {
+      if (this.#errors.push(err), (/* @__PURE__ */ new Date()).getTime() - this.#operationStart >= this.#maxRetryTime)
+        return this.#errors.unshift(Error("RetryOperation timeout occurred")), !1;
+      let timeout = this.#timeouts.shift();
+      if (timeout === void 0)
+        if (this.#cachedTimeouts)
+          this.#errors.pop(), timeout = this.#cachedTimeouts.at(-1);
+        else
+          return !1;
+      if (this.#timer = setTimeout(() => {
+        this.#attempts++, this.#fn(this.#attempts);
+      }, timeout), this.#unref)
+        this.#timer.unref();
+      return !0;
+    }
+    attempt(fn) {
+      this.#fn = fn, this.#operationStart = (/* @__PURE__ */ new Date()).getTime(), this.#fn(this.#attempts);
+    }
+  }
+  module.exports = { RetryOperation };
+});
+
+// node_modules/@gar/promise-retry/lib/index.js
+var require_lib3 = __commonJS(function(exports, module) {
+  var { RetryOperation } = require_retry2(), createTimeout = (attempt, opts) => Math.min(Math.round((1 + (opts.randomize ? Math.random() : 0)) * Math.max(opts.minTimeout, 1) * Math.pow(opts.factor, attempt)), opts.maxTimeout), isRetryError = (err) => err?.code === "EPROMISERETRY" && Object.hasOwn(err, "retried"), promiseRetry = async (fn, options = {}) => {
+    let timeouts = [];
+    if (options instanceof Array)
+      timeouts = [...options];
+    else {
+      if (options.retries === 1 / 0)
+        options.forever = !0, delete options.retries;
+      let opts = {
+        retries: 10,
+        factor: 2,
+        minTimeout: 1000,
+        maxTimeout: 1 / 0,
+        randomize: !1,
+        ...options
+      };
+      if (opts.minTimeout > opts.maxTimeout)
+        throw Error("minTimeout is greater than maxTimeout");
+      if (opts.retries) {
+        for (let i = 0;i < opts.retries; i++)
+          timeouts.push(createTimeout(i, opts));
+        timeouts.sort((a, b) => a - b);
+      } else if (options.forever)
+        timeouts.push(createTimeout(0, opts));
+    }
+    let operation = new RetryOperation(timeouts, {
+      forever: options.forever,
+      unref: options.unref,
+      maxRetryTime: options.maxRetryTime
+    });
+    return new Promise(function(resolve, reject) {
+      operation.attempt(async (number) => {
+        try {
+          let result = await fn((err) => {
+            throw Object.assign(Error("Retrying"), { code: "EPROMISERETRY", retried: err });
+          }, number, operation);
+          return resolve(result);
+        } catch (err) {
+          if (!isRetryError(err))
+            return reject(err);
+          if (!operation.retry(err.retried || Error()))
+            return reject(err.retried);
+        }
+      });
+    });
+  };
+  module.exports = { promiseRetry };
+});
+
+// node_modules/tuf-js/dist/fetcher.js
+var require_fetcher = __commonJS(function(exports) {
+  var __addDisposableResource = exports && exports.__addDisposableResource || function(env, value, async) {
+    if (value !== null && value !== void 0) {
+      if (typeof value !== "object" && typeof value !== "function")
+        throw TypeError("Object expected.");
+      var dispose, inner;
+      if (async) {
+        if (!Symbol.asyncDispose)
+          throw TypeError("Symbol.asyncDispose is not defined.");
+        dispose = value[Symbol.asyncDispose];
+      }
+      if (dispose === void 0) {
+        if (!Symbol.dispose)
+          throw TypeError("Symbol.dispose is not defined.");
+        if (dispose = value[Symbol.dispose], async)
+          inner = dispose;
+      }
+      if (typeof dispose !== "function")
+        throw TypeError("Object not disposable.");
+      if (inner)
+        dispose = function() {
+          try {
+            inner.call(this);
+          } catch (e) {
+            return Promise.reject(e);
+          }
+        };
+      env.stack.push({ value, dispose, async });
+    } else if (async)
+      env.stack.push({ async: !0 });
+    return value;
+  }, __disposeResources = exports && exports.__disposeResources || /* @__PURE__ */ function(SuppressedError2) {
+    return function(env) {
+      function fail(e) {
+        env.error = env.hasError ? new SuppressedError2(e, env.error, "An error was suppressed during disposal.") : e, env.hasError = !0;
+      }
+      var r, s = 0;
+      function next() {
+        while (r = env.stack.pop())
+          try {
+            if (!r.async && s === 1)
+              return s = 0, env.stack.push(r), Promise.resolve().then(next);
+            if (r.dispose) {
+              var result = r.dispose.call(r.value);
+              if (r.async)
+                return s |= 2, Promise.resolve(result).then(next, function(e) {
+                  return fail(e), next();
+                });
+            } else
+              s |= 1;
+          } catch (e) {
+            fail(e);
+          }
+        if (s === 1)
+          return env.hasError ? Promise.reject(env.error) : Promise.resolve();
+        if (env.hasError)
+          throw env.error;
+      }
+      return next();
+    };
+  }(typeof SuppressedError === "function" ? SuppressedError : function(error, suppressed, message) {
+    var e = Error(message);
+    return e.name = "SuppressedError", e.error = error, e.suppressed = suppressed, e;
+  }), __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.DefaultFetcher = exports.BaseFetcher = void 0;
+  var debug_1 = __importDefault(require_src()), fs_1 = __importDefault(__require("fs")), error_1 = require_error3(), tmpfile_1 = require_tmpfile(), promise_retry_1 = require_lib3(), log = (0, debug_1.default)("tuf:fetch"), USER_AGENT_HEADER = "User-Agent";
+
+  class BaseFetcher {
+    async downloadFile(url, maxLength, handler) {
+      let env_1 = { stack: [], error: void 0, hasError: !1 };
+      try {
+        let temporaryFile = __addDisposableResource(env_1, await (0, tmpfile_1.tempFile)(), !0), reader = await this.fetch(url);
+        {
+          let env_2 = { stack: [], error: void 0, hasError: !1 };
+          try {
+            let fileStream = __addDisposableResource(env_2, createFileWriteStream(temporaryFile.path), !0), numberOfBytesReceived = 0, streamReader = reader.getReader();
+            try {
+              while (!0) {
+                let { done, value: chunk } = await streamReader.read();
+                if (done)
+                  break;
+                if (numberOfBytesReceived += chunk.length, numberOfBytesReceived > maxLength)
+                  throw new error_1.DownloadLengthMismatchError("Max length reached");
+                await fileStream.write(Buffer.from(chunk));
+              }
+            } finally {
+              streamReader.releaseLock();
+            }
+          } catch (e_1) {
+            env_2.error = e_1, env_2.hasError = !0;
+          } finally {
+            let result_1 = __disposeResources(env_2);
+            if (result_1)
+              await result_1;
+          }
+        }
+        return await handler(temporaryFile.path);
+      } catch (e_2) {
+        env_1.error = e_2, env_1.hasError = !0;
+      } finally {
+        let result_2 = __disposeResources(env_1);
+        if (result_2)
+          await result_2;
+      }
+    }
+    async downloadBytes(url, maxLength) {
+      return this.downloadFile(url, maxLength, async (file) => {
+        let stream = fs_1.default.createReadStream(file), chunks = [];
+        for await (let chunk of stream)
+          chunks.push(chunk);
+        return Buffer.concat(chunks);
+      });
+    }
+  }
+  exports.BaseFetcher = BaseFetcher;
+
+  class DefaultFetcher extends BaseFetcher {
+    userAgent;
+    timeout;
+    retry;
+    constructor(options = {}) {
+      if (super(), this.userAgent = options.userAgent, this.timeout = options.timeout, options.retry === !0)
+        this.retry = { forever: !0 };
+      else if (options.retry === !1 || options.retry === void 0)
+        this.retry = void 0;
+      else if (typeof options.retry === "number") {
+        if (options.retry < 0)
+          throw Error("Retry count must be non-negative number");
+        this.retry = { retries: options.retry };
+      } else
+        this.retry = options.retry;
+    }
+    async fetch(url) {
+      let shouldRetry = this.retry !== void 0;
+      return (0,promise_retry_1.promiseRetry)(async (retry, number) => {
+        log("GET %s (attempt %d)", url, number);
+        let response;
+        try {
+          response = await fetch(url, {
+            headers: {
+              [USER_AGENT_HEADER]: this.userAgent || ""
+            },
+            signal: this.timeout ? AbortSignal.timeout(this.timeout) : void 0
+          });
+        } catch (error) {
+          let err = error instanceof Error ? error : Error(String(error));
+          if (shouldRetry)
+            return retry(err);
+          throw err;
+        }
+        if (!response.ok || !response.body) {
+          let err = new error_1.DownloadHTTPError("Failed to download", response.status);
+          if (shouldRetry && response.status >= 500 && response.status < 600)
+            return retry(err);
+          throw err;
+        }
+        return response.body;
+      }, this.retry);
+    }
+  }
+  exports.DefaultFetcher = DefaultFetcher;
+  var createFileWriteStream = (file) => {
+    let stream = fs_1.default.createWriteStream(file);
+    return {
+      write(buffer) {
+        return new Promise((resolve, reject) => {
+          stream.write(buffer, (error) => {
+            if (error) {
+              reject(error);
+              return;
+            }
+            resolve();
+          });
+        });
+      },
+      async [Symbol.asyncDispose]() {
+        await new Promise((resolve, reject) => {
+          stream.close((error) => {
+            if (error) {
+              reject(error);
+              return;
+            }
+            resolve();
+          });
+        });
+      }
+    };
+  };
+});
+
+// node_modules/tuf-js/package.json
+var require_package = __commonJS(function(exports, module) {
+  module.exports = {
+    name: "tuf-js",
+    version: "6.0.3",
+    description: "JavaScript implementation of The Update Framework (TUF)",
+    main: "dist/index.js",
+    types: "dist/index.d.ts",
+    scripts: {
+      build: "tsc --build tsconfig.build.json",
+      clean: "rm -rf dist && rm tsconfig.build.tsbuildinfo",
+      test: "jest"
+    },
+    repository: {
+      type: "git",
+      url: "git+https://github.com/theupdateframework/tuf-js.git"
+    },
+    files: [
+      "dist"
+    ],
+    keywords: [
+      "tuf",
+      "security",
+      "update"
+    ],
+    author: "bdehamer@github.com",
+    license: "MIT",
+    bugs: {
+      url: "https://github.com/theupdateframework/tuf-js/issues"
+    },
+    homepage: "https://github.com/theupdateframework/tuf-js/tree/main/packages/client#readme",
+    devDependencies: {
+      "@tufjs/repo-mock": "5.0.3",
+      "@types/debug": "^4.1.13",
+      "@types/retry": "^0.12.5"
+    },
+    dependencies: {
+      "@gar/promise-retry": "^1.0.3",
+      "@tufjs/models": "5.0.3",
+      debug: "^4.4.3"
+    },
+    engines: {
+      node: "^22.22.2 || ^24.15.0 || >=26.0.0"
+    }
+  };
+});
+
+// node_modules/tuf-js/dist/config.js
+var require_config = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.defaultConfig = void 0;
+  exports.defaultConfig = {
+    maxRootRotations: 256,
+    maxDelegations: 32,
+    rootMaxLength: 512000,
+    timestampMaxLength: 16384,
+    snapshotMaxLength: 2000000,
+    targetsMaxLength: 5000000,
+    prefixTargetsWithHash: !0,
+    fetchTimeout: 1e5,
+    fetchRetries: void 0,
+    fetchRetry: 2,
+    userAgent: ""
+  };
+});
+
+// node_modules/tuf-js/dist/store.js
+var require_store = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TrustedMetadataStore = void 0;
+  var models_1 = require_dist3(), error_1 = require_error3();
+
+  class TrustedMetadataStore {
+    trustedSet = {};
+    referenceTime;
+    constructor(rootData) {
+      this.referenceTime = /* @__PURE__ */ new Date, this.loadTrustedRoot(rootData);
+    }
+    get root() {
+      if (!this.trustedSet.root)
+        throw ReferenceError("No trusted root metadata");
+      return this.trustedSet.root;
+    }
+    get timestamp() {
+      return this.trustedSet.timestamp;
+    }
+    get snapshot() {
+      return this.trustedSet.snapshot;
+    }
+    get targets() {
+      return this.trustedSet.targets;
+    }
+    getRole(name) {
+      return this.trustedSet[name];
+    }
+    updateRoot(bytesBuffer) {
+      let data = JSON.parse(bytesBuffer.toString("utf8")), newRoot = models_1.Metadata.fromJSON(models_1.MetadataKind.Root, data);
+      if (newRoot.signed.type != models_1.MetadataKind.Root)
+        throw new error_1.RepositoryError(`Expected 'root', got ${newRoot.signed.type}`);
+      if (this.root.verifyDelegate(models_1.MetadataKind.Root, newRoot), newRoot.signed.version != this.root.signed.version + 1)
+        throw new error_1.BadVersionError(`Expected version ${this.root.signed.version + 1}, got ${newRoot.signed.version}`);
+      return newRoot.verifyDelegate(models_1.MetadataKind.Root, newRoot), this.trustedSet.root = newRoot, newRoot;
+    }
+    updateTimestamp(bytesBuffer) {
+      if (this.snapshot)
+        throw new error_1.RuntimeError("Cannot update timestamp after snapshot");
+      if (this.root.signed.isExpired(this.referenceTime))
+        throw new error_1.ExpiredMetadataError("Final root.json is expired");
+      let data = JSON.parse(bytesBuffer.toString("utf8")), newTimestamp = models_1.Metadata.fromJSON(models_1.MetadataKind.Timestamp, data);
+      if (newTimestamp.signed.type != models_1.MetadataKind.Timestamp)
+        throw new error_1.RepositoryError(`Expected 'timestamp', got ${newTimestamp.signed.type}`);
+      if (this.root.verifyDelegate(models_1.MetadataKind.Timestamp, newTimestamp), this.timestamp) {
+        if (newTimestamp.signed.version < this.timestamp.signed.version)
+          throw new error_1.BadVersionError(`New timestamp version ${newTimestamp.signed.version} is less than current version ${this.timestamp.signed.version}`);
+        if (newTimestamp.signed.version === this.timestamp.signed.version)
+          throw new error_1.EqualVersionError(`New timestamp version ${newTimestamp.signed.version} is equal to current version ${this.timestamp.signed.version}`);
+        let snapshotMeta = this.timestamp.signed.snapshotMeta, newSnapshotMeta = newTimestamp.signed.snapshotMeta;
+        if (newSnapshotMeta.version < snapshotMeta.version)
+          throw new error_1.BadVersionError(`New snapshot version ${newSnapshotMeta.version} is less than current version ${snapshotMeta.version}`);
+      }
+      return this.trustedSet.timestamp = newTimestamp, this.checkFinalTimestamp(), newTimestamp;
+    }
+    updateSnapshot(bytesBuffer, trusted = !1) {
+      if (!this.timestamp)
+        throw new error_1.RuntimeError("Cannot update snapshot before timestamp");
+      if (this.targets)
+        throw new error_1.RuntimeError("Cannot update snapshot after targets");
+      this.checkFinalTimestamp();
+      let snapshotMeta = this.timestamp.signed.snapshotMeta;
+      if (!trusted)
+        snapshotMeta.verify(bytesBuffer);
+      let data = JSON.parse(bytesBuffer.toString("utf8")), newSnapshot = models_1.Metadata.fromJSON(models_1.MetadataKind.Snapshot, data);
+      if (newSnapshot.signed.type != models_1.MetadataKind.Snapshot)
+        throw new error_1.RepositoryError(`Expected 'snapshot', got ${newSnapshot.signed.type}`);
+      if (this.root.verifyDelegate(models_1.MetadataKind.Snapshot, newSnapshot), this.snapshot)
+        Object.entries(this.snapshot.signed.meta).forEach(([fileName, fileInfo]) => {
+          let newFileInfo = newSnapshot.signed.meta[fileName];
+          if (!newFileInfo)
+            throw new error_1.RepositoryError(`Missing file ${fileName} in new snapshot`);
+          if (newFileInfo.version < fileInfo.version)
+            throw new error_1.BadVersionError(`New version ${newFileInfo.version} of ${fileName} is less than current version ${fileInfo.version}`);
+        });
+      return this.trustedSet.snapshot = newSnapshot, this.checkFinalSnapsnot(), newSnapshot;
+    }
+    updateDelegatedTargets(bytesBuffer, roleName, delegatorName) {
+      if (!this.snapshot)
+        throw new error_1.RuntimeError("Cannot update delegated targets before snapshot");
+      this.checkFinalSnapsnot();
+      let delegator = this.trustedSet[delegatorName];
+      if (!delegator)
+        throw new error_1.RuntimeError(`No trusted ${delegatorName} metadata`);
+      let meta = this.snapshot.signed.meta?.[`${roleName}.json`];
+      if (!meta)
+        throw new error_1.RepositoryError(`Missing ${roleName}.json in snapshot`);
+      meta.verify(bytesBuffer);
+      let data = JSON.parse(bytesBuffer.toString("utf8")), newDelegate = models_1.Metadata.fromJSON(models_1.MetadataKind.Targets, data);
+      if (newDelegate.signed.type != models_1.MetadataKind.Targets)
+        throw new error_1.RepositoryError(`Expected 'targets', got ${newDelegate.signed.type}`);
+      delegator.verifyDelegate(roleName, newDelegate);
+      let version = newDelegate.signed.version;
+      if (version != meta.version)
+        throw new error_1.BadVersionError(`Version ${version} of ${roleName} does not match snapshot version ${meta.version}`);
+      if (newDelegate.signed.isExpired(this.referenceTime))
+        throw new error_1.ExpiredMetadataError(`${roleName}.json is expired`);
+      this.trustedSet[roleName] = newDelegate;
+    }
+    loadTrustedRoot(bytesBuffer) {
+      let data = JSON.parse(bytesBuffer.toString("utf8")), root = models_1.Metadata.fromJSON(models_1.MetadataKind.Root, data);
+      if (root.signed.type != models_1.MetadataKind.Root)
+        throw new error_1.RepositoryError(`Expected 'root', got ${root.signed.type}`);
+      root.verifyDelegate(models_1.MetadataKind.Root, root), this.trustedSet.root = root;
+    }
+    checkFinalTimestamp() {
+      if (!this.timestamp)
+        throw ReferenceError("No trusted timestamp metadata");
+      if (this.timestamp.signed.isExpired(this.referenceTime))
+        throw new error_1.ExpiredMetadataError("Final timestamp.json is expired");
+    }
+    checkFinalSnapsnot() {
+      if (!this.snapshot)
+        throw ReferenceError("No trusted snapshot metadata");
+      if (!this.timestamp)
+        throw ReferenceError("No trusted timestamp metadata");
+      if (this.snapshot.signed.isExpired(this.referenceTime))
+        throw new error_1.ExpiredMetadataError("snapshot.json is expired");
+      let snapshotMeta = this.timestamp.signed.snapshotMeta;
+      if (this.snapshot.signed.version !== snapshotMeta.version)
+        throw new error_1.BadVersionError("Snapshot version doesn't match timestamp");
+    }
+  }
+  exports.TrustedMetadataStore = TrustedMetadataStore;
+});
+
+// node_modules/tuf-js/dist/utils/url.js
+var require_url = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.join = join;
+  var url_1 = __require("url");
+  function join(base, path) {
+    return new url_1.URL(ensureTrailingSlash(base) + removeLeadingSlash(path)).toString();
+  }
+  function ensureTrailingSlash(path) {
+    return path.endsWith("/") ? path : path + "/";
+  }
+  function removeLeadingSlash(path) {
+    return path.startsWith("/") ? path.slice(1) : path;
+  }
+});
+
+// node_modules/tuf-js/dist/updater.js
+var require_updater = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: !0, value: v });
+  } : function(o, v) {
+    o.default = v;
+  }), __importStar = exports && exports.__importStar || /* @__PURE__ */ function() {
+    var ownKeys = function(o) {
+      return ownKeys = Object.getOwnPropertyNames || function(o) {
+        var ar = [];
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
+            ar[ar.length] = k;
+        return ar;
+      }, ownKeys(o);
+    };
+    return function(mod) {
+      if (mod && mod.__esModule)
+        return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k = ownKeys(mod), i = 0;i < k.length; i++)
+          if (k[i] !== "default")
+            __createBinding(result, mod, k[i]);
+      }
+      return __setModuleDefault(result, mod), result;
+    };
+  }(), __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Updater = void 0;
+  var models_1 = require_dist3(), debug_1 = __importDefault(require_src()), fs = __importStar(__require("fs")), path = __importStar(__require("path")), package_json_1 = require_package(), config_1 = require_config(), error_1 = require_error3(), fetcher_1 = require_fetcher(), store_1 = require_store(), url = __importStar(require_url()), log = (0, debug_1.default)("tuf:cache");
+
+  class Updater {
+    dir;
+    metadataBaseUrl;
+    targetDir;
+    targetBaseUrl;
+    forceCache;
+    trustedSet;
+    config;
+    fetcher;
+    constructor(options) {
+      let { metadataDir, metadataBaseUrl, targetDir, targetBaseUrl, fetcher, config } = options;
+      this.dir = metadataDir, this.metadataBaseUrl = metadataBaseUrl, this.targetDir = targetDir, this.targetBaseUrl = targetBaseUrl, this.forceCache = options.forceCache ?? !1;
+      let data = this.loadLocalMetadata(models_1.MetadataKind.Root);
+      this.trustedSet = new store_1.TrustedMetadataStore(data), this.config = { ...config_1.defaultConfig, ...config };
+      let userAgent = config?.userAgent ? `${config.userAgent} tuf-js/${package_json_1.version}` : `tuf-js/${package_json_1.version}`;
+      this.fetcher = fetcher || new fetcher_1.DefaultFetcher({
+        userAgent,
+        timeout: this.config.fetchTimeout,
+        retry: this.config.fetchRetries ?? this.config.fetchRetry
+      });
+    }
+    async refresh() {
+      if (this.forceCache)
+        try {
+          await this.loadTimestamp({ checkRemote: !1 });
+        } catch (error) {
+          await this.loadRoot(), await this.loadTimestamp();
+        }
+      else
+        await this.loadRoot(), await this.loadTimestamp();
+      await this.loadSnapshot(), await this.loadTargets(models_1.MetadataKind.Targets, models_1.MetadataKind.Root);
+    }
+    async getTargetInfo(targetPath) {
+      if (!this.trustedSet.targets)
+        await this.refresh();
+      return this.preorderDepthFirstWalk(targetPath);
+    }
+    async downloadTarget(targetInfo, filePath, targetBaseUrl) {
+      let targetPath = filePath || this.generateTargetPath(targetInfo);
+      if (!targetBaseUrl) {
+        if (!this.targetBaseUrl)
+          throw new error_1.ValueError("Target base URL not set");
+        targetBaseUrl = this.targetBaseUrl;
+      }
+      let targetFilePath = targetInfo.path;
+      if (this.trustedSet.root.signed.consistentSnapshot && this.config.prefixTargetsWithHash) {
+        let hashes = Object.values(targetInfo.hashes), { dir, base } = path.parse(targetFilePath), filename = `${hashes[0]}.${base}`;
+        targetFilePath = dir ? `${dir}/${filename}` : filename;
+      }
+      let targetUrl = url.join(targetBaseUrl, targetFilePath);
+      return await this.fetcher.downloadFile(targetUrl, targetInfo.length, async (fileName) => {
+        await targetInfo.verify(fs.createReadStream(fileName)), log("WRITE %s", targetPath), fs.copyFileSync(fileName, targetPath);
+      }), targetPath;
+    }
+    async findCachedTarget(targetInfo, filePath) {
+      if (!filePath)
+        filePath = this.generateTargetPath(targetInfo);
+      try {
+        if (fs.existsSync(filePath))
+          return await targetInfo.verify(fs.createReadStream(filePath)), filePath;
+      } catch (error) {
+        return;
+      }
+      return;
+    }
+    loadLocalMetadata(fileName) {
+      let filePath = path.join(this.dir, `${fileName}.json`);
+      return log("READ %s", filePath), fs.readFileSync(filePath);
+    }
+    async loadRoot() {
+      let lowerBound = this.trustedSet.root.signed.version + 1, upperBound = lowerBound + this.config.maxRootRotations;
+      for (let version = lowerBound;version < upperBound; version++) {
+        let rootUrl = url.join(this.metadataBaseUrl, `${version}.root.json`);
+        try {
+          let bytesData = await this.fetcher.downloadBytes(rootUrl, this.config.rootMaxLength);
+          this.trustedSet.updateRoot(bytesData), this.persistMetadata(models_1.MetadataKind.Root, bytesData);
+        } catch (error) {
+          if (error instanceof error_1.DownloadHTTPError) {
+            if ([403, 404].includes(error.statusCode))
+              break;
+          }
+          throw error;
+        }
+      }
+    }
+    async loadTimestamp({ checkRemote } = { checkRemote: !0 }) {
+      try {
+        let data = this.loadLocalMetadata(models_1.MetadataKind.Timestamp);
+        if (this.trustedSet.updateTimestamp(data), !checkRemote)
+          return;
+      } catch (error) {}
+      let timestampUrl = url.join(this.metadataBaseUrl, "timestamp.json"), bytesData = await this.fetcher.downloadBytes(timestampUrl, this.config.timestampMaxLength);
+      try {
+        this.trustedSet.updateTimestamp(bytesData);
+      } catch (error) {
+        if (error instanceof error_1.EqualVersionError)
+          return;
+        throw error;
+      }
+      this.persistMetadata(models_1.MetadataKind.Timestamp, bytesData);
+    }
+    async loadSnapshot() {
+      try {
+        let data = this.loadLocalMetadata(models_1.MetadataKind.Snapshot);
+        this.trustedSet.updateSnapshot(data, !0);
+      } catch (error) {
+        if (!this.trustedSet.timestamp)
+          throw ReferenceError("No timestamp metadata", { cause: error });
+        let snapshotMeta = this.trustedSet.timestamp.signed.snapshotMeta, maxLength = snapshotMeta.length || this.config.snapshotMaxLength, version = this.trustedSet.root.signed.consistentSnapshot ? snapshotMeta.version : void 0, snapshotUrl = url.join(this.metadataBaseUrl, version ? `${version}.snapshot.json` : "snapshot.json");
+        try {
+          let bytesData = await this.fetcher.downloadBytes(snapshotUrl, maxLength);
+          this.trustedSet.updateSnapshot(bytesData), this.persistMetadata(models_1.MetadataKind.Snapshot, bytesData);
+        } catch (error) {
+          throw new error_1.RuntimeError(`Unable to load snapshot metadata error ${error}`);
+        }
+      }
+    }
+    async loadTargets(role, parentRole) {
+      let cachedRole = this.trustedSet.getRole(role);
+      if (cachedRole) {
+        let delegator = this.trustedSet.getRole(parentRole);
+        if (!delegator)
+          throw new error_1.RuntimeError(`No trusted ${parentRole} metadata`);
+        return delegator.verifyDelegate(role, cachedRole), cachedRole;
+      }
+      try {
+        let buffer = this.loadLocalMetadata(role);
+        this.trustedSet.updateDelegatedTargets(buffer, role, parentRole);
+      } catch (error) {
+        if (!this.trustedSet.snapshot)
+          throw ReferenceError("No snapshot metadata", { cause: error });
+        let metaInfo = this.trustedSet.snapshot.signed.meta[`${role}.json`], maxLength = metaInfo.length || this.config.targetsMaxLength, version = this.trustedSet.root.signed.consistentSnapshot ? metaInfo.version : void 0, encodedRole = encodeURIComponent(role), metadataUrl = url.join(this.metadataBaseUrl, version ? `${version}.${encodedRole}.json` : `${encodedRole}.json`);
+        try {
+          let bytesData = await this.fetcher.downloadBytes(metadataUrl, maxLength);
+          this.trustedSet.updateDelegatedTargets(bytesData, role, parentRole), this.persistMetadata(role, bytesData);
+        } catch (error) {
+          throw new error_1.RuntimeError(`Unable to load targets error ${error}`);
+        }
+      }
+      return this.trustedSet.getRole(role);
+    }
+    async preorderDepthFirstWalk(targetPath) {
+      let delegationsToVisit = [
+        {
+          roleName: models_1.MetadataKind.Targets,
+          parentRoleName: models_1.MetadataKind.Root
+        }
+      ], visitedRoleNames = /* @__PURE__ */ new Set;
+      while (visitedRoleNames.size <= this.config.maxDelegations && delegationsToVisit.length > 0) {
+        let { roleName, parentRoleName } = delegationsToVisit.pop();
+        if (visitedRoleNames.has(roleName))
+          continue;
+        let targets = (await this.loadTargets(roleName, parentRoleName))?.signed;
+        if (!targets)
+          continue;
+        let target = targets.targets?.[targetPath];
+        if (target)
+          return target;
+        if (visitedRoleNames.add(roleName), targets.delegations) {
+          let childRolesToVisit = [], rolesForTarget = targets.delegations.rolesForTarget(targetPath);
+          for (let { role: childName, terminating } of rolesForTarget)
+            if (childRolesToVisit.push({
+              roleName: childName,
+              parentRoleName: roleName
+            }), terminating) {
+              delegationsToVisit.splice(0);
+              break;
+            }
+          childRolesToVisit.reverse(), delegationsToVisit.push(...childRolesToVisit);
+        }
+      }
+      return;
+    }
+    generateTargetPath(targetInfo) {
+      if (!this.targetDir)
+        throw new error_1.ValueError("Target directory not set");
+      let filePath = encodeURIComponent(targetInfo.path);
+      return path.join(this.targetDir, filePath);
+    }
+    persistMetadata(metaDataName, bytesData) {
+      let encodedName = encodeURIComponent(metaDataName);
+      try {
+        let filePath = path.join(this.dir, `${encodedName}.json`);
+        log("WRITE %s", filePath), fs.writeFileSync(filePath, bytesData.toString("utf8"));
+      } catch (error) {
+        throw new error_1.PersistError(`Failed to persist metadata ${encodedName} error: ${error}`);
+      }
+    }
+  }
+  exports.Updater = Updater;
+});
+
+// node_modules/tuf-js/dist/index.js
+var require_dist4 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Updater = exports.BaseFetcher = exports.TargetFile = void 0;
+  var models_1 = require_dist3();
+  Object.defineProperty(exports, "TargetFile", { enumerable: !0, get: function() {
+    return models_1.TargetFile;
+  } });
+  var fetcher_1 = require_fetcher();
+  Object.defineProperty(exports, "BaseFetcher", { enumerable: !0, get: function() {
+    return fetcher_1.BaseFetcher;
+  } });
+  var updater_1 = require_updater();
+  Object.defineProperty(exports, "Updater", { enumerable: !0, get: function() {
+    return updater_1.Updater;
+  } });
+});
+
+// node_modules/@sigstore/tuf/package.json
+var require_package2 = __commonJS(function(exports, module) {
+  module.exports = {
+    name: "@sigstore/tuf",
+    version: "5.0.2",
+    description: "Client for the Sigstore TUF repository",
+    main: "dist/index.js",
+    types: "dist/index.d.ts",
+    scripts: {
+      clean: "shx rm -rf dist *.tsbuildinfo",
+      build: "tsc --build",
+      test: "jest"
+    },
+    files: [
+      "dist",
+      "seeds.json"
+    ],
+    author: "bdehamer@github.com",
+    license: "Apache-2.0",
+    repository: {
+      type: "git",
+      url: "git+https://github.com/sigstore/sigstore-js.git"
+    },
+    bugs: {
+      url: "https://github.com/sigstore/sigstore-js/issues"
+    },
+    homepage: "https://github.com/sigstore/sigstore-js/tree/main/packages/tuf#readme",
+    publishConfig: {
+      provenance: !0
+    },
+    devDependencies: {
+      "@sigstore/jest": "^0.0.0",
+      "@tufjs/repo-mock": "^5.0.3",
+      "@types/make-fetch-happen": "^10.0.4"
+    },
+    dependencies: {
+      "@sigstore/protobuf-specs": "^0.5.2",
+      "tuf-js": "^6.0.3"
+    },
+    engines: {
+      node: "^22.22.2 || ^24.15.0 || >=26.0.0"
+    }
+  };
+});
+
+// node_modules/@sigstore/tuf/dist/error.js
+var require_error4 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TUFError = void 0;
+
+  class TUFError extends Error {
+    code;
+    cause;
+    constructor({ code, message, cause }) {
+      super(message), this.code = code, this.cause = cause, this.name = this.constructor.name;
+    }
+  }
+  exports.TUFError = TUFError;
+});
+
+// node_modules/@sigstore/tuf/dist/target.js
+var require_target = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.readTarget = readTarget;
+  var fs_1 = __importDefault(__require("fs")), error_1 = require_error4();
+  async function readTarget(tuf, targetPath) {
+    let path = await getTargetPath(tuf, targetPath);
+    return new Promise((resolve, reject) => {
+      fs_1.default.readFile(path, "utf-8", (err, data) => {
+        if (err)
+          reject(new error_1.TUFError({
+            code: "TUF_READ_TARGET_ERROR",
+            message: `error reading target ${path}`,
+            cause: err
+          }));
+        else
+          resolve(data);
+      });
+    });
+  }
+  async function getTargetPath(tuf, target) {
+    let targetInfo;
+    try {
+      targetInfo = await tuf.getTargetInfo(target);
+    } catch (err) {
+      throw new error_1.TUFError({
+        code: "TUF_REFRESH_METADATA_ERROR",
+        message: "error refreshing TUF metadata",
+        cause: err
+      });
+    }
+    if (!targetInfo)
+      throw new error_1.TUFError({
+        code: "TUF_FIND_TARGET_ERROR",
+        message: `target ${target} not found`
+      });
+    let path = await tuf.findCachedTarget(targetInfo);
+    if (!path)
+      try {
+        path = await tuf.downloadTarget(targetInfo);
+      } catch (err) {
+        throw new error_1.TUFError({
+          code: "TUF_DOWNLOAD_TARGET_ERROR",
+          message: `error downloading target ${path}`,
+          cause: err
+        });
+      }
+    return path;
+  }
+});
+
+// node_modules/@sigstore/tuf/seeds.json
+var require_seeds = __commonJS(function(exports, module) {
+  module.exports = { "https://tuf-repo-cdn.sigstore.dev": { "root.json": "ewogInNpZ25hdHVyZXMiOiBbCiAgewogICAia2V5aWQiOiAiZTcxYTU0ZDU0MzgzNWJhODZhZGFkOTQ2MDM3OWM3NjQxZmI4NzI2ZDE2NGVhNzY2ODAxYTFjNTIyYWJhN2VhMiIsCiAgICJzaWciOiAiMzA0NTAyMjA2NWM2OGYyOGViZTQ0ZDBhNGUwNDdhNmUyODdmOTY2OWM4ZTNiMzFlMDg1MzYzOTZjNjdhMTQ4MzMyNmJlOGM2MDIyMTAwZTc1MjRhODg5ZTQwZGUwZGY4NDIzMWRkNDBlMWZjYzU3ZmJiYmY2MjA1NWMxNzA3NjU2ODMwN2RiYzUwOTA0NiIKICB9LAogIHsKICAgImtleWlkIjogIjIyZjRjYWVjNmQ4ZTZmOTU1NWFmNjZiM2Q0YzNjYjA2YTNiYjIzZmRjN2UzOWM5MTZjNjFmNDYyZTZmNTJiMDYiLAogICAic2lnIjogIjMwNDUwMjIwNmZlZGM0YTM4MmEwYzUxNTVlODEyYzliNzQ2MWZlMzg4ZWY3MDRmZWY5ZTA5M2M1YzIzNmUyMGFiYmY4ZTY2MjAyMjEwMDhiYmVjMzZiNjNiZjliYWViYzAzYTgzYzc3MGNmOTM4N2VmYzkwOTA3ZWI4MzA3MGI3YTg3NTEyOTUxMmQ2ODciCiAgfSwKICB7CiAgICJrZXlpZCI6ICI2MTY0MzgzODEyNWI0NDBiNDBkYjY5NDJmNWNiNWEzMWMwZGMwNDM2ODMxNmViMmFhYTU4Yjk1OTA0YTU4MjIyIiwKICAgInNpZyI6ICIzMDQ1MDIyMDQ2OGY0MjE5ZGI1MWM3ZTgxNWUxZTNkMzNkOTk4Nzg3OGFhMTJhZWFmMzMxNjA0ZDUxODBkZDYwYjE5ZGZiMzUwMjIxMDA5Zjc3OGVmNWU5NjY0N2MwOGJkMjNkNjNmNjljMGNjZTZmYzM1M2Q3NDdiOWQ1MWYzNWRjMGY4Njc4ZGU5ZmVmIgogIH0sCiAgewogICAia2V5aWQiOiAiYTY4N2U1YmY0ZmFiODJiMGVlNThkNDZlMDVjOTUzNTE0NWEyYzlhZmI0NThmNDNkNDJiNDVjYTBmZGNlMmE3MCIsCiAgICJzaWciOiAiMzA0NTAyMjAyOWUyNTE4YTdiY2FjMDVlYzBiMjI3ODA5Y2UwYzk2OTQwNjc0MzQxMmY5MGRjNTI1NTQwMWFmYjEzMzYzZjQ2MDIyMTAwODdhNjQxODIyNDllNDFkZDExZGU5MWM5ZjM4NWEzMzY1OWJkNjAxNDdhOTNkMTNjODZiN2E2NGU0NDdmOTgyNiIKICB9LAogIHsKICAgImtleWlkIjogIjE4M2U2NGYzNzY3MGRjMTNjYTBkMjg5OTVhMzA1M2YzNzQwOTU0ZGRjZTQ0MzIxYTQxZTQ2NTM0Y2Y0NGU2MzIiLAogICAic2lnIjogIjMwNDUwMjIxMDA4MDUxYzQ1NmVkMmJmNDhhYTVmYzU3NDI5MjhhYjA5MDQyNjZjMWQ2YmRkZTVmYzc1YWUyMGYxMmQwOThhOTU1MDIyMDNjYzY4M2JkODY3OTM4MDhlNmM5Zjg5ZTJjYTkzZjgwYjAwYzZlYTY0ODgwYWM0ZTM3ZGI2OWUyZTg2YjI0ZTMiCiAgfQogXSwKICJzaWduZWQiOiB7CiAgIl90eXBlIjogInJvb3QiLAogICJjb25zaXN0ZW50X3NuYXBzaG90IjogdHJ1ZSwKICAiZXhwaXJlcyI6ICIyMDI3LTA0LTIyVDE5OjI3OjMxWiIsCiAgImtleXMiOiB7CiAgICIwYzg3NDMyYzNiZjA5ZmQ5OTE4OWZkYzMyZmE1ZWFlZGY0ZTRhNWZhYzdiYWI3M2ZhMDRhMmUwZmM2NGFmNmY1IjogewogICAgImtleWlkX2hhc2hfYWxnb3JpdGhtcyI6IFsKICAgICAic2hhMjU2IiwKICAgICAic2hhNTEyIgogICAgXSwKICAgICJrZXl0eXBlIjogImVjZHNhIiwKICAgICJrZXl2YWwiOiB7CiAgICAgInB1YmxpYyI6ICItLS0tLUJFR0lOIFBVQkxJQyBLRVktLS0tLVxuTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFV1JpR3I1K2orM0o1U3NIK1p0cjVuRTJIMndPN1xuQlYrbk8zczkzZ0xjYTE4cVRPekhZMW9XeUFHRHlrTVNzR1RVQlN0OUQrQW4wS2ZLc0QybWZTTTQyUT09XG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cbiIKICAgIH0sCiAgICAic2NoZW1lIjogImVjZHNhLXNoYTItbmlzdHAyNTYiLAogICAgIngtdHVmLW9uLWNpLW9ubGluZS11cmkiOiAiZ2Nwa21zOnByb2plY3RzL3NpZ3N0b3JlLXJvb3Qtc2lnbmluZy9sb2NhdGlvbnMvZ2xvYmFsL2tleVJpbmdzL3Jvb3QvY3J5cHRvS2V5cy90aW1lc3RhbXAvY3J5cHRvS2V5VmVyc2lvbnMvMSIKICAgfSwKICAgIjE4M2U2NGYzNzY3MGRjMTNjYTBkMjg5OTVhMzA1M2YzNzQwOTU0ZGRjZTQ0MzIxYTQxZTQ2NTM0Y2Y0NGU2MzIiOiB7CiAgICAia2V5dHlwZSI6ICJlY2RzYSIsCiAgICAia2V5dmFsIjogewogICAgICJwdWJsaWMiOiAiLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS1cbk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRU14cFBPSkNJWjVvdEc0MTA2ZkdKc2VFUWkzVjlcbnBrTVlRNHV5VjlUajFNN1dIWEl5TEcramtmdnVHMGdsUTFKWmJSWlpCVjNnQVI0c29qZEdISVNlb3c9PVxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4iCiAgICB9LAogICAgInNjaGVtZSI6ICJlY2RzYS1zaGEyLW5pc3RwMjU2IiwKICAgICJ4LXR1Zi1vbi1jaS1rZXlvd25lciI6ICJAbGFuY2UiCiAgIH0sCiAgICIyMmY0Y2FlYzZkOGU2Zjk1NTVhZjY2YjNkNGMzY2IwNmEzYmIyM2ZkYzdlMzljOTE2YzYxZjQ2MmU2ZjUyYjA2IjogewogICAgImtleWlkX2hhc2hfYWxnb3JpdGhtcyI6IFsKICAgICAic2hhMjU2IiwKICAgICAic2hhNTEyIgogICAgXSwKICAgICJrZXl0eXBlIjogImVjZHNhIiwKICAgICJrZXl2YWwiOiB7CiAgICAgInB1YmxpYyI6ICItLS0tLUJFR0lOIFBVQkxJQyBLRVktLS0tLVxuTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFekJ6Vk9tSENQb2pNVkxTSTM2NFdpaVY4TlByRFxuNklnUnhWbGlza3ovdit5M0pFUjVtY1ZHY09ObGlEY1dNQzVKMmxmSG1qUE5QaGI0SDd4bThMemZTQT09XG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cbiIKICAgIH0sCiAgICAic2NoZW1lIjogImVjZHNhLXNoYTItbmlzdHAyNTYiLAogICAgIngtdHVmLW9uLWNpLWtleW93bmVyIjogIkBzYW50aWFnb3RvcnJlcyIKICAgfSwKICAgIjYxNjQzODM4MTI1YjQ0MGI0MGRiNjk0MmY1Y2I1YTMxYzBkYzA0MzY4MzE2ZWIyYWFhNThiOTU5MDRhNTgyMjIiOiB7CiAgICAia2V5aWRfaGFzaF9hbGdvcml0aG1zIjogWwogICAgICJzaGEyNTYiLAogICAgICJzaGE1MTIiCiAgICBdLAogICAgImtleXR5cGUiOiAiZWNkc2EiLAogICAgImtleXZhbCI6IHsKICAgICAicHVibGljIjogIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXG5NRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVpbmlrU3NBUW1Za05lSDVlWXEvQ25JekxhYWNPXG54bFNhYXdRRE93cUt5L3RDcXhxNXh4UFNKYzIxSzRXSWhzOUd5T2tLZnp1ZVkzR0lMemNNSlo0Y1d3PT1cbi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLVxuIgogICAgfSwKICAgICJzY2hlbWUiOiAiZWNkc2Etc2hhMi1uaXN0cDI1NiIsCiAgICAieC10dWYtb24tY2kta2V5b3duZXIiOiAiQGJvYmNhbGxhd2F5IgogICB9LAogICAiYTY4N2U1YmY0ZmFiODJiMGVlNThkNDZlMDVjOTUzNTE0NWEyYzlhZmI0NThmNDNkNDJiNDVjYTBmZGNlMmE3MCI6IHsKICAgICJrZXlpZF9oYXNoX2FsZ29yaXRobXMiOiBbCiAgICAgInNoYTI1NiIsCiAgICAgInNoYTUxMiIKICAgIF0sCiAgICAia2V5dHlwZSI6ICJlY2RzYSIsCiAgICAia2V5dmFsIjogewogICAgICJwdWJsaWMiOiAiLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS1cbk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRTBnaHJoOTJMdzFZcjNpZEdWNVdxQ3RNREI4Q3hcbitEOGhkQzR3MlpMTklwbFZSb1ZHTHNrWWEzZ2hlTXlPamlKOGtQaTE1YVEyLy83UCtvajdVdkpQR3c9PVxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4iCiAgICB9LAogICAgInNjaGVtZSI6ICJlY2RzYS1zaGEyLW5pc3RwMjU2IiwKICAgICJ4LXR1Zi1vbi1jaS1rZXlvd25lciI6ICJAam9zaHVhZ2wiCiAgIH0sCiAgICJlNzFhNTRkNTQzODM1YmE4NmFkYWQ5NDYwMzc5Yzc2NDFmYjg3MjZkMTY0ZWE3NjY4MDFhMWM1MjJhYmE3ZWEyIjogewogICAgImtleWlkX2hhc2hfYWxnb3JpdGhtcyI6IFsKICAgICAic2hhMjU2IiwKICAgICAic2hhNTEyIgogICAgXSwKICAgICJrZXl0eXBlIjogImVjZHNhIiwKICAgICJrZXl2YWwiOiB7CiAgICAgInB1YmxpYyI6ICItLS0tLUJFR0lOIFBVQkxJQyBLRVktLS0tLVxuTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFRVhzejNTWlhGYjhqTVY0Mmo2cEpseWpialI4S1xuTjNCd29jZXhxNkxNSWI1cXNXS09RdkxOMTZOVWVmTGM0SHN3T291bVJzVlZhYWpTcFFTNmZvYmtSdz09XG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cbiIKICAgIH0sCiAgICAic2NoZW1lIjogImVjZHNhLXNoYTItbmlzdHAyNTYiLAogICAgIngtdHVmLW9uLWNpLWtleW93bmVyIjogIkBtbm02NzgiCiAgIH0KICB9LAogICJyb2xlcyI6IHsKICAgInJvb3QiOiB7CiAgICAia2V5aWRzIjogWwogICAgICJlNzFhNTRkNTQzODM1YmE4NmFkYWQ5NDYwMzc5Yzc2NDFmYjg3MjZkMTY0ZWE3NjY4MDFhMWM1MjJhYmE3ZWEyIiwKICAgICAiMjJmNGNhZWM2ZDhlNmY5NTU1YWY2NmIzZDRjM2NiMDZhM2JiMjNmZGM3ZTM5YzkxNmM2MWY0NjJlNmY1MmIwNiIsCiAgICAgIjYxNjQzODM4MTI1YjQ0MGI0MGRiNjk0MmY1Y2I1YTMxYzBkYzA0MzY4MzE2ZWIyYWFhNThiOTU5MDRhNTgyMjIiLAogICAgICJhNjg3ZTViZjRmYWI4MmIwZWU1OGQ0NmUwNWM5NTM1MTQ1YTJjOWFmYjQ1OGY0M2Q0MmI0NWNhMGZkY2UyYTcwIiwKICAgICAiMTgzZTY0ZjM3NjcwZGMxM2NhMGQyODk5NWEzMDUzZjM3NDA5NTRkZGNlNDQzMjFhNDFlNDY1MzRjZjQ0ZTYzMiIKICAgIF0sCiAgICAidGhyZXNob2xkIjogMwogICB9LAogICAic25hcHNob3QiOiB7CiAgICAia2V5aWRzIjogWwogICAgICIwYzg3NDMyYzNiZjA5ZmQ5OTE4OWZkYzMyZmE1ZWFlZGY0ZTRhNWZhYzdiYWI3M2ZhMDRhMmUwZmM2NGFmNmY1IgogICAgXSwKICAgICJ0aHJlc2hvbGQiOiAxLAogICAgIngtdHVmLW9uLWNpLWV4cGlyeS1wZXJpb2QiOiAzNjUwLAogICAgIngtdHVmLW9uLWNpLXNpZ25pbmctcGVyaW9kIjogMzY1CiAgIH0sCiAgICJ0YXJnZXRzIjogewogICAgImtleWlkcyI6IFsKICAgICAiZTcxYTU0ZDU0MzgzNWJhODZhZGFkOTQ2MDM3OWM3NjQxZmI4NzI2ZDE2NGVhNzY2ODAxYTFjNTIyYWJhN2VhMiIsCiAgICAgIjIyZjRjYWVjNmQ4ZTZmOTU1NWFmNjZiM2Q0YzNjYjA2YTNiYjIzZmRjN2UzOWM5MTZjNjFmNDYyZTZmNTJiMDYiLAogICAgICI2MTY0MzgzODEyNWI0NDBiNDBkYjY5NDJmNWNiNWEzMWMwZGMwNDM2ODMxNmViMmFhYTU4Yjk1OTA0YTU4MjIyIiwKICAgICAiYTY4N2U1YmY0ZmFiODJiMGVlNThkNDZlMDVjOTUzNTE0NWEyYzlhZmI0NThmNDNkNDJiNDVjYTBmZGNlMmE3MCIsCiAgICAgIjE4M2U2NGYzNzY3MGRjMTNjYTBkMjg5OTVhMzA1M2YzNzQwOTU0ZGRjZTQ0MzIxYTQxZTQ2NTM0Y2Y0NGU2MzIiCiAgICBdLAogICAgInRocmVzaG9sZCI6IDMKICAgfSwKICAgInRpbWVzdGFtcCI6IHsKICAgICJrZXlpZHMiOiBbCiAgICAgIjBjODc0MzJjM2JmMDlmZDk5MTg5ZmRjMzJmYTVlYWVkZjRlNGE1ZmFjN2JhYjczZmEwNGEyZTBmYzY0YWY2ZjUiCiAgICBdLAogICAgInRocmVzaG9sZCI6IDEsCiAgICAieC10dWYtb24tY2ktZXhwaXJ5LXBlcmlvZCI6IDcsCiAgICAieC10dWYtb24tY2ktc2lnbmluZy1wZXJpb2QiOiA2CiAgIH0KICB9LAogICJzcGVjX3ZlcnNpb24iOiAiMS4wIiwKICAidmVyc2lvbiI6IDE2LAogICJ4LXR1Zi1vbi1jaS1leHBpcnktcGVyaW9kIjogMTk3LAogICJ4LXR1Zi1vbi1jaS1zaWduaW5nLXBlcmlvZCI6IDQ2CiB9Cn0=", targets: { "trusted_root.json": "ewogICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRldi5zaWdzdG9yZS50cnVzdGVkcm9vdCtqc29uO3ZlcnNpb249MC4xIiwKICAidGxvZ3MiOiBbCiAgICB7CiAgICAgICJiYXNlVXJsIjogImh0dHBzOi8vcmVrb3Iuc2lnc3RvcmUuZGV2IiwKICAgICAgImhhc2hBbGdvcml0aG0iOiAiU0hBMl8yNTYiLAogICAgICAicHVibGljS2V5IjogewogICAgICAgICJyYXdCeXRlcyI6ICJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUyRzJZKzJ0YWJkVFY1QmNHaUJJeDBhOWZBRndya0JibUxTR3RrczRMM3FYNnlZWTB6dWZCbmhDOFVyL2l5NTVHaFdQLzlBL2JZMkxoQzMwTTkrUll0dz09IiwKICAgICAgICAia2V5RGV0YWlscyI6ICJQS0lYX0VDRFNBX1AyNTZfU0hBXzI1NiIsCiAgICAgICAgInZhbGlkRm9yIjogewogICAgICAgICAgInN0YXJ0IjogIjIwMjEtMDEtMTJUMTE6NTM6MjdaIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImxvZ0lkIjogewogICAgICAgICJrZXlJZCI6ICJ3Tkk5YXRRR2x6K1ZXZk82TFJ5Z0g0UVVmWS84VzRSRndpVDVpNVdSZ0IwPSIKICAgICAgfQogICAgfSwKICAgIHsKICAgICAgImJhc2VVcmwiOiAiaHR0cHM6Ly9sb2cyMDI1LTEucmVrb3Iuc2lnc3RvcmUuZGV2IiwKICAgICAgImhhc2hBbGdvcml0aG0iOiAiU0hBMl8yNTYiLAogICAgICAicHVibGljS2V5IjogewogICAgICAgICJyYXdCeXRlcyI6ICJNQ293QlFZREsyVndBeUVBdDhybHAxa25Hd2pmYmNYQVlQWUFrbjBYaUx6MXg4TzR0MFlrRWhpZTI0ND0iLAogICAgICAgICJrZXlEZXRhaWxzIjogIlBLSVhfRUQyNTUxOSIsCiAgICAgICAgInZhbGlkRm9yIjogewogICAgICAgICAgInN0YXJ0IjogIjIwMjUtMDktMjNUMDA6MDA6MDBaIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImxvZ0lkIjogewogICAgICAgICJrZXlJZCI6ICJ6eEdaRlZ2ZDBGRW1qUjhXckZ3TWRjQUo5dnRhWS9RWGY0NFkxd1VlUDZBPSIKICAgICAgfQogICAgfQogIF0sCiAgImNlcnRpZmljYXRlQXV0aG9yaXRpZXMiOiBbCiAgICB7CiAgICAgICJzdWJqZWN0IjogewogICAgICAgICJvcmdhbml6YXRpb24iOiAic2lnc3RvcmUuZGV2IiwKICAgICAgICAiY29tbW9uTmFtZSI6ICJzaWdzdG9yZSIKICAgICAgfSwKICAgICAgInVyaSI6ICJodHRwczovL2Z1bGNpby5zaWdzdG9yZS5kZXYiLAogICAgICAiY2VydENoYWluIjogewogICAgICAgICJjZXJ0aWZpY2F0ZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJyYXdCeXRlcyI6ICJNSUlCK0RDQ0FYNmdBd0lCQWdJVE5Wa0Rab0Npb2ZQRHN5N2RmbTZnZUxidWh6QUtCZ2dxaGtqT1BRUURBekFxTVJVd0V3WURWUVFLRXd4emFXZHpkRzl5WlM1a1pYWXhFVEFQQmdOVkJBTVRDSE5wWjNOMGIzSmxNQjRYRFRJeE1ETXdOekF6TWpBeU9Wb1hEVE14TURJeU16QXpNakF5T1Zvd0tqRVZNQk1HQTFVRUNoTU1jMmxuYzNSdmNtVXVaR1YyTVJFd0R3WURWUVFERXdoemFXZHpkRzl5WlRCMk1CQUdCeXFHU000OUFnRUdCU3VCQkFBaUEySUFCTFN5QTdJaTVrK3BOTzhaRVdZMHlsZW1XRG93T2tOYTNrTCtHWkU1WjVHV2VoTDkvQTliUk5BM1JicnNaNWkwSmNhc3RhUkw3U3A1ZnAvakQ1ZHhxYy9VZFRWbmx2UzE2YW4rMllmc3dlL1F1TG9sUlVDcmNPRTIrMmlBNSt0emQ2Tm1NR1F3RGdZRFZSMFBBUUgvQkFRREFnRUdNQklHQTFVZEV3RUIvd1FJTUFZQkFmOENBUUV3SFFZRFZSME9CQllFRk1qRkhRQkJtaVFwTWxFazZ3MnVTdTFLQnRQc01COEdBMVVkSXdRWU1CYUFGTWpGSFFCQm1pUXBNbEVrNncydVN1MUtCdFBzTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTUg4bGlXSmZNdWk2dlhYQmhqRGdZNE13c2xtTi9USnhWZS84M1dyRm9td21OZjA1NnkxWDQ4RjljNG0zYTNvelhBSXhBS2pSYXk1L2FqL2pzS0tHSWttUWF0akk4dXVwSHIvK0N4RnZhSldtcFlxTmtMREdSVSs5b3J6aDVoSTJScmN1YVE9PSIKICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgICJ2YWxpZEZvciI6IHsKICAgICAgICAic3RhcnQiOiAiMjAyMS0wMy0wN1QwMzoyMDoyOVoiLAogICAgICAgICJlbmQiOiAiMjAyMi0xMi0zMVQyMzo1OTo1OS45OTlaIgogICAgICB9CiAgICB9LAogICAgewogICAgICAic3ViamVjdCI6IHsKICAgICAgICAib3JnYW5pemF0aW9uIjogInNpZ3N0b3JlLmRldiIsCiAgICAgICAgImNvbW1vbk5hbWUiOiAic2lnc3RvcmUiCiAgICAgIH0sCiAgICAgICJ1cmkiOiAiaHR0cHM6Ly9mdWxjaW8uc2lnc3RvcmUuZGV2IiwKICAgICAgImNlcnRDaGFpbiI6IHsKICAgICAgICAiY2VydGlmaWNhdGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAicmF3Qnl0ZXMiOiAiTUlJQ0dqQ0NBYUdnQXdJQkFnSVVBTG5WaVZmblUwYnJKYXNtUmtIcm4vVW5mYVF3Q2dZSUtvWkl6ajBFQXdNd0tqRVZNQk1HQTFVRUNoTU1jMmxuYzNSdmNtVXVaR1YyTVJFd0R3WURWUVFERXdoemFXZHpkRzl5WlRBZUZ3MHlNakEwTVRNeU1EQTJNVFZhRncwek1URXdNRFV4TXpVMk5UaGFNRGN4RlRBVEJnTlZCQW9UREhOcFozTjBiM0psTG1SbGRqRWVNQndHQTFVRUF4TVZjMmxuYzNSdmNtVXRhVzUwWlhKdFpXUnBZWFJsTUhZd0VBWUhLb1pJemowQ0FRWUZLNEVFQUNJRFlnQUU4UlZTL3lzSCtOT3Z1RFp5UEladGlsZ1VGOU5sYXJZcEFkOUhQMXZCQkgxVTVDVjc3TFNTN3MwWmlING5FN0h2N3B0UzZMdnZSL1NUazc5OExWZ016TGxKNEhlSWZGM3RIU2FleExjWXBTQVNyMWtTME4vUmdCSnovOWpXQ2lYbm8zc3dlVEFPQmdOVkhROEJBZjhFQkFNQ0FRWXdFd1lEVlIwbEJBd3dDZ1lJS3dZQkJRVUhBd013RWdZRFZSMFRBUUgvQkFnd0JnRUIvd0lCQURBZEJnTlZIUTRFRmdRVTM5UHB6MVlrRVpiNXFOanBLRldpeGk0WVpEOHdId1lEVlIwakJCZ3dGb0FVV01BZVg1RkZwV2FwZXN5UW9aTWkwQ3JGeGZvd0NnWUlLb1pJemowRUF3TURad0F3WkFJd1BDc1FLNERZaVpZRFBJYURpNUhGS25meFh4NkFTU1ZtRVJmc3luWUJpWDJYNlNKUm5aVTg0LzlEWmRuRnZ2eG1BakJPdDZRcEJsYzRKLzBEeHZrVENxcGNsdnppTDZCQ0NQbmpkbElCM1B1M0J4c1BteWdVWTdJaTJ6YmRDZGxpaW93PSIKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJyYXdCeXRlcyI6ICJNSUlCOXpDQ0FYeWdBd0lCQWdJVUFMWk5BUEZkeEhQd2plRGxvRHd5WUNoQU8vNHdDZ1lJS29aSXpqMEVBd013S2pFVk1CTUdBMVVFQ2hNTWMybG5jM1J2Y21VdVpHVjJNUkV3RHdZRFZRUURFd2h6YVdkemRHOXlaVEFlRncweU1URXdNRGN4TXpVMk5UbGFGdzB6TVRFd01EVXhNelUyTlRoYU1Db3hGVEFUQmdOVkJBb1RESE5wWjNOMGIzSmxMbVJsZGpFUk1BOEdBMVVFQXhNSWMybG5jM1J2Y21Vd2RqQVFCZ2NxaGtqT1BRSUJCZ1VyZ1FRQUlnTmlBQVQ3WGVGVDRyYjNQUUd3UzRJYWp0TGszL09sbnBnYW5nYUJjbFlwc1lCcjVpKzR5bkIwN2NlYjNMUDBPSU9aZHhleFg2OWM1aVZ1eUpSUStIejA1eWkrVUYzdUJXQWxIcGlTNXNoMCtIMkdIRTdTWHJrMUVDNW0xVHIxOUw5Z2c5MmpZekJoTUE0R0ExVWREd0VCL3dRRUF3SUJCakFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQjBHQTFVZERnUVdCQlJZd0I1ZmtVV2xacWw2ekpDaGt5TFFLc1hGK2pBZkJnTlZIU01FR0RBV2dCUll3QjVma1VXbFpxbDZ6SkNoa3lMUUtzWEYrakFLQmdncWhrak9QUVFEQXdOcEFEQm1BakVBajFuSGVYWnArMTNOV0JOYStFRHNEUDhHMVdXZzF0Q01XUC9XSFBxcGFWbzBqaHN3ZU5GWmdTczBlRTd3WUk0cUFqRUEyV0I5b3Q5OHNJa29GM3ZaWWRkMy9WdFdCNWI5VE5NZWE3SXgvc3RKNVRmY0xMZUFCTEU0Qk5KT3NRNHZuQkhKIgogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgInZhbGlkRm9yIjogewogICAgICAgICJzdGFydCI6ICIyMDIyLTA0LTEzVDIwOjA2OjE1WiIKICAgICAgfQogICAgfQogIF0sCiAgImN0bG9ncyI6IFsKICAgIHsKICAgICAgImJhc2VVcmwiOiAiaHR0cHM6Ly9jdGZlLnNpZ3N0b3JlLmRldi90ZXN0IiwKICAgICAgImhhc2hBbGdvcml0aG0iOiAiU0hBMl8yNTYiLAogICAgICAicHVibGljS2V5IjogewogICAgICAgICJyYXdCeXRlcyI6ICJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUViZndSK1JKdWRYc2NnUkJScEtYMVhGRHkzUHl1ZER4ei9TZm5SaTFmVDhla3BmQmQyTzF1b3o3anIzWjhuS3p4QTY5RVVRK2VGQ0ZJM3pldWJQV1U3dz09IiwKICAgICAgICAia2V5RGV0YWlscyI6ICJQS0lYX0VDRFNBX1AyNTZfU0hBXzI1NiIsCiAgICAgICAgInZhbGlkRm9yIjogewogICAgICAgICAgInN0YXJ0IjogIjIwMjEtMDMtMTRUMDA6MDA6MDBaIiwKICAgICAgICAgICJlbmQiOiAiMjAyMi0xMC0zMVQyMzo1OTo1OS45OTlaIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImxvZ0lkIjogewogICAgICAgICJrZXlJZCI6ICJDR0NTOENoUy8yaEYwZEZySjRTY1JXY1lyQlk5d3pqU2JlYThJZ1kyYjNJPSIKICAgICAgfQogICAgfSwKICAgIHsKICAgICAgImJhc2VVcmwiOiAiaHR0cHM6Ly9jdGZlLnNpZ3N0b3JlLmRldi8yMDIyIiwKICAgICAgImhhc2hBbGdvcml0aG0iOiAiU0hBMl8yNTYiLAogICAgICAicHVibGljS2V5IjogewogICAgICAgICJyYXdCeXRlcyI6ICJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVpUFNsRmkwQ21GVGZFakNVcUY5SHVDRWNZWE5LQWFZYWxJSm1CWjh5eWV6UGpUcWh4cktCcE1uYW9jVnRMSkJJMWVNM3VYblF6UUdBSmRKNGdzOUZ5dz09IiwKICAgICAgICAia2V5RGV0YWlscyI6ICJQS0lYX0VDRFNBX1AyNTZfU0hBXzI1NiIsCiAgICAgICAgInZhbGlkRm9yIjogewogICAgICAgICAgInN0YXJ0IjogIjIwMjItMTAtMjBUMDA6MDA6MDBaIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImxvZ0lkIjogewogICAgICAgICJrZXlJZCI6ICIzVDB3YXNiSEVUSmpHUjRjbVdjM0FxSktYcmplUEszL2g0cHlnQzhwN280PSIKICAgICAgfQogICAgfQogIF0sCiAgInRpbWVzdGFtcEF1dGhvcml0aWVzIjogWwogICAgewogICAgICAic3ViamVjdCI6IHsKICAgICAgICAib3JnYW5pemF0aW9uIjogInNpZ3N0b3JlLmRldiIsCiAgICAgICAgImNvbW1vbk5hbWUiOiAic2lnc3RvcmUtdHNhLXNlbGZzaWduZWQiCiAgICAgIH0sCiAgICAgICJ1cmkiOiAiaHR0cHM6Ly90aW1lc3RhbXAuc2lnc3RvcmUuZGV2L2FwaS92MS90aW1lc3RhbXAiLAogICAgICAiY2VydENoYWluIjogewogICAgICAgICJjZXJ0aWZpY2F0ZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJyYXdCeXRlcyI6ICJNSUlDRURDQ0FaYWdBd0lCQWdJVU9oTlVMd3lRWWU2OHdVTXZ5NHFPaXlvaml3d3dDZ1lJS29aSXpqMEVBd013T1RFVk1CTUdBMVVFQ2hNTWMybG5jM1J2Y21VdVpHVjJNU0F3SGdZRFZRUURFeGR6YVdkemRHOXlaUzEwYzJFdGMyVnNabk5wWjI1bFpEQWVGdzB5TlRBME1EZ3dOalU1TkROYUZ3MHpOVEEwTURZd05qVTVORE5hTUM0eEZUQVRCZ05WQkFvVERITnBaM04wYjNKbExtUmxkakVWTUJNR0ExVUVBeE1NYzJsbmMzUnZjbVV0ZEhOaE1IWXdFQVlIS29aSXpqMENBUVlGSzRFRUFDSURZZ0FFNHJhMlo4aEtOaWcyVDlrRmpDQVRvR0czMGpreStXUXYzQnpMK21LdmgxU0tOUi9Vd3V3c2ZOQ2c0c3J5b1lBZDhFNmlzb3ZWQTNNNGFvTmRtOVFEaTUwWjhuVEV5dnFnZkRQdFRJd1hJdGZpVy9BRmYxVjd1d2tia0FvajB4eGNvMm93YURBT0JnTlZIUThCQWY4RUJBTUNCNEF3SFFZRFZSME9CQllFRkluOWVVT0h6OUJsUnNNQ1JzY3NjMXQ5dE9zRE1COEdBMVVkSXdRWU1CYUFGSmpzQWU5L3UxSC8xSlVlYjRxSW1GTUhpYzYvTUJZR0ExVWRKUUVCL3dRTU1Bb0dDQ3NHQVFVRkJ3TUlNQW9HQ0NxR1NNNDlCQU1EQTJnQU1HVUNNRHRwc1YvNkthTzBxeUYvVU1zWDJhU1VYS1FGZG9HVHB0UUdjMGZ0cTFjc3VsSFBHRzZkc215TU5kM0pCK0czRVFJeEFPYWp2QmNqcEptS2I0TnYrMlRhb2o4VWM1K2I2aWg2RlhDQ0tyYVNxdXBlMDd6cXN3TWNYSlRlMWNFeHZIdnZsdz09IgogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgInJhd0J5dGVzIjogIk1JSUI5ekNDQVh5Z0F3SUJBZ0lVVjdmMEdMRE9vRXpJaDhMWFNXODBPSmlVcDE0d0NnWUlLb1pJemowRUF3TXdPVEVWTUJNR0ExVUVDaE1NYzJsbmMzUnZjbVV1WkdWMk1TQXdIZ1lEVlFRREV4ZHphV2R6ZEc5eVpTMTBjMkV0YzJWc1puTnBaMjVsWkRBZUZ3MHlOVEEwTURnd05qVTVORE5hRncwek5UQTBNRFl3TmpVNU5ETmFNRGt4RlRBVEJnTlZCQW9UREhOcFozTjBiM0psTG1SbGRqRWdNQjRHQTFVRUF4TVhjMmxuYzNSdmNtVXRkSE5oTFhObGJHWnphV2R1WldRd2RqQVFCZ2NxaGtqT1BRSUJCZ1VyZ1FRQUlnTmlBQVFVUU50ZlJUL291M1lBVGE2d0Iva0tUZTcwY2ZKd3lSSUJvdk1udDhSY0pwaC9DT0U4MnV5UzZGbXBwTExMMVZCUEdjUGZwUVBZSk5Yeld3aThpY3doS1E2Vy9RZTJoM29lYkJiMkZIcHdOSkRxbytUTWFDL3RkZmt2L0VsSkI3MmpSVEJETUE0R0ExVWREd0VCL3dRRUF3SUJCakFTQmdOVkhSTUJBZjhFQ0RBR0FRSC9BZ0VBTUIwR0ExVWREZ1FXQkJTWTdBSHZmN3RSLzlTVkhtK0tpSmhUQjRuT3Z6QUtCZ2dxaGtqT1BRUURBd05wQURCbUFqRUF3R0VHcmZHWlIxY2VuMVI4L0RUVk1JOTQzTHNzWm1KUnREcC9pN1NmR0htR1JQNmdSYnVqOXZPSzNiNjdaMFFRQWpFQXVUMkg2NzNMUUVhSFRjeVFTWnJrcDRtWDdXd2ttRitzVmJrWVk1bVhOK1JNSDEzS1VFSEhPcUFTYWVtWVdLL0UiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAidmFsaWRGb3IiOiB7CiAgICAgICAgInN0YXJ0IjogIjIwMjUtMDctMDRUMDA6MDA6MDBaIgogICAgICB9CiAgICB9CiAgXQp9Cg==", "registry.npmjs.org%2Fkeys.json": "ewogICAgImtleXMiOiBbCiAgICAgICAgewogICAgICAgICAgICAia2V5SWQiOiAiU0hBMjU2OmpsM2J3c3d1ODBQampva0NnaDBvMnc1YzJVNExoUUFFNTdnajljejFrekEiLAogICAgICAgICAgICAia2V5VXNhZ2UiOiAibnBtOnNpZ25hdHVyZXMiLAogICAgICAgICAgICAicHVibGljS2V5IjogewogICAgICAgICAgICAgICAgInJhd0J5dGVzIjogIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRTFPbGIzek1BRkZ4WEtIaUlrUU81Y0ozWWhsNWk2VVBwK0lodXRlQkpidUhjQTVVb2dLbzBFV3RsV3dXNktTYUtvVE5FWUw3SmxDUWlWbmtoQmt0VWdnPT0iLAogICAgICAgICAgICAgICAgImtleURldGFpbHMiOiAiUEtJWF9FQ0RTQV9QMjU2X1NIQV8yNTYiLAogICAgICAgICAgICAgICAgInZhbGlkRm9yIjogewogICAgICAgICAgICAgICAgICAgICJzdGFydCI6ICIxOTk5LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICAgICAgICAgICAgICAgICAgICJlbmQiOiAiMjAyNS0wMS0yOVQwMDowMDowMC4wMDBaIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAgICJrZXlJZCI6ICJTSEEyNTY6amwzYndzd3U4MFBqam9rQ2doMG8ydzVjMlU0TGhRQUU1N2dqOWN6MWt6QSIsCiAgICAgICAgICAgICJrZXlVc2FnZSI6ICJucG06YXR0ZXN0YXRpb25zIiwKICAgICAgICAgICAgInB1YmxpY0tleSI6IHsKICAgICAgICAgICAgICAgICJyYXdCeXRlcyI6ICJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUxT2xiM3pNQUZGeFhLSGlJa1FPNWNKM1lobDVpNlVQcCtJaHV0ZUJKYnVIY0E1VW9nS28wRVd0bFd3VzZLU2FLb1RORVlMN0psQ1FpVm5raEJrdFVnZz09IiwKICAgICAgICAgICAgICAgICJrZXlEZXRhaWxzIjogIlBLSVhfRUNEU0FfUDI1Nl9TSEFfMjU2IiwKICAgICAgICAgICAgICAgICJ2YWxpZEZvciI6IHsKICAgICAgICAgICAgICAgICAgICAic3RhcnQiOiAiMjAyMi0xMi0wMVQwMDowMDowMC4wMDBaIiwKICAgICAgICAgICAgICAgICAgICAiZW5kIjogIjIwMjUtMDEtMjlUMDA6MDA6MDAuMDAwWiIKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgICAia2V5SWQiOiAiU0hBMjU2OkRoUTh3UjVBUEJ2RkhMRi8rVGMrQVl2UE9kVHBjSURxT2h4c0JIUndDN1UiLAogICAgICAgICAgICAia2V5VXNhZ2UiOiAibnBtOnNpZ25hdHVyZXMiLAogICAgICAgICAgICAicHVibGljS2V5IjogewogICAgICAgICAgICAgICAgInJhd0J5dGVzIjogIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVk2WWE3VysrN2FVUHp2TVRyZXpINlljeDNjK0hPS1lDY05HeWJKWlNDSnEvZmQ3UWE4dXVBS3RkSWtVUXRRaUVLRVJoQW1FNWxNTUpoUDhPa0RPYTJnPT0iLAogICAgICAgICAgICAgICAgImtleURldGFpbHMiOiAiUEtJWF9FQ0RTQV9QMjU2X1NIQV8yNTYiLAogICAgICAgICAgICAgICAgInZhbGlkRm9yIjogewogICAgICAgICAgICAgICAgICAgICJzdGFydCI6ICIyMDI1LTAxLTEzVDAwOjAwOjAwLjAwMFoiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICAgImtleUlkIjogIlNIQTI1NjpEaFE4d1I1QVBCdkZITEYvK1RjK0FZdlBPZFRwY0lEcU9oeHNCSFJ3QzdVIiwKICAgICAgICAgICAgImtleVVzYWdlIjogIm5wbTphdHRlc3RhdGlvbnMiLAogICAgICAgICAgICAicHVibGljS2V5IjogewogICAgICAgICAgICAgICAgInJhd0J5dGVzIjogIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVk2WWE3VysrN2FVUHp2TVRyZXpINlljeDNjK0hPS1lDY05HeWJKWlNDSnEvZmQ3UWE4dXVBS3RkSWtVUXRRaUVLRVJoQW1FNWxNTUpoUDhPa0RPYTJnPT0iLAogICAgICAgICAgICAgICAgImtleURldGFpbHMiOiAiUEtJWF9FQ0RTQV9QMjU2X1NIQV8yNTYiLAogICAgICAgICAgICAgICAgInZhbGlkRm9yIjogewogICAgICAgICAgICAgICAgICAgICJzdGFydCI6ICIyMDI1LTAxLTEzVDAwOjAwOjAwLjAwMFoiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICBdCn0K" } } };
+});
+
+// node_modules/@sigstore/tuf/dist/client.js
+var require_client2 = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TUFClient = void 0;
+  var fs_1 = __importDefault(__require("fs")), path_1 = __importDefault(__require("path")), tuf_js_1 = require_dist4(), _1 = require_dist5(), package_json_1 = require_package2(), target_1 = require_target(), TARGETS_DIR_NAME = "targets";
+
+  class TUFClient {
+    updater;
+    constructor(options) {
+      let url = new URL(options.mirrorURL), repoName = encodeURIComponent(url.host + url.pathname.replace(/\/$/, "")), cachePath = path_1.default.join(options.cachePath, repoName);
+      initTufCache(cachePath), seedCache({
+        cachePath,
+        mirrorURL: options.mirrorURL,
+        tufRootPath: options.rootPath,
+        forceInit: options.forceInit
+      }), this.updater = initClient({
+        mirrorURL: options.mirrorURL,
+        cachePath,
+        forceCache: options.forceCache,
+        retry: options.retry,
+        timeout: options.timeout
+      });
+    }
+    async refresh() {
+      return this.updater.refresh();
+    }
+    getTarget(targetName) {
+      return (0,target_1.readTarget)(this.updater, targetName);
+    }
+  }
+  exports.TUFClient = TUFClient;
+  function initTufCache(cachePath) {
+    let targetsPath = path_1.default.join(cachePath, TARGETS_DIR_NAME);
+    if (!fs_1.default.existsSync(cachePath))
+      fs_1.default.mkdirSync(cachePath, { recursive: !0 });
+    if (!fs_1.default.existsSync(targetsPath))
+      fs_1.default.mkdirSync(targetsPath);
+  }
+  function seedCache({ cachePath, mirrorURL, tufRootPath, forceInit }) {
+    let cachedRootPath = path_1.default.join(cachePath, "root.json");
+    if (!fs_1.default.existsSync(cachedRootPath) || forceInit)
+      if (tufRootPath)
+        fs_1.default.copyFileSync(tufRootPath, cachedRootPath);
+      else {
+        let repoSeed = require_seeds()[mirrorURL];
+        if (!repoSeed)
+          throw new _1.TUFError({
+            code: "TUF_INIT_CACHE_ERROR",
+            message: `No root.json found for mirror: ${mirrorURL}`
+          });
+        fs_1.default.writeFileSync(cachedRootPath, Buffer.from(repoSeed["root.json"], "base64")), Object.entries(repoSeed.targets).forEach(([targetName, target]) => {
+          fs_1.default.writeFileSync(path_1.default.join(cachePath, TARGETS_DIR_NAME, targetName), Buffer.from(target, "base64"));
+        });
+      }
+  }
+  function initClient(options) {
+    let config = {
+      fetchTimeout: options.timeout,
+      fetchRetry: options.retry,
+      userAgent: `${encodeURIComponent(package_json_1.name)}/${package_json_1.version}`
+    };
+    return new tuf_js_1.Updater({
+      metadataBaseUrl: options.mirrorURL,
+      targetBaseUrl: `${options.mirrorURL}/targets`,
+      metadataDir: options.cachePath,
+      targetDir: path_1.default.join(options.cachePath, TARGETS_DIR_NAME),
+      forceCache: options.forceCache,
+      config
+    });
+  }
+});
+
+// node_modules/@sigstore/tuf/dist/index.js
+var require_dist5 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TUFError = exports.DEFAULT_MIRROR_URL = void 0;
+  exports.getTrustedRoot = getTrustedRoot;
+  exports.initTUF = initTUF;
+  var protobuf_specs_1 = require_dist(), appdata_1 = require_appdata(), client_1 = require_client2();
+  exports.DEFAULT_MIRROR_URL = "https://tuf-repo-cdn.sigstore.dev";
+  var DEFAULT_CACHE_DIR = "sigstore-js", DEFAULT_RETRY = { retries: 2 }, DEFAULT_TIMEOUT = 5000, TRUSTED_ROOT_TARGET = "trusted_root.json";
+  async function getTrustedRoot(options = {}) {
+    let trustedRoot = await createClient(options).getTarget(TRUSTED_ROOT_TARGET);
+    return protobuf_specs_1.TrustedRoot.fromJSON(JSON.parse(trustedRoot));
+  }
+  async function initTUF(options = {}) {
+    let client = createClient(options);
+    return client.refresh().then(() => client);
+  }
+  function createClient(options) {
+    return new client_1.TUFClient({
+      cachePath: options.cachePath || (0, appdata_1.appDataPath)(DEFAULT_CACHE_DIR),
+      rootPath: options.rootPath,
+      mirrorURL: options.mirrorURL || exports.DEFAULT_MIRROR_URL,
+      retry: options.retry ?? DEFAULT_RETRY,
+      timeout: options.timeout ?? DEFAULT_TIMEOUT,
+      forceCache: options.forceCache ?? !1,
+      forceInit: options.forceInit ?? options.force ?? !1
+    });
+  }
+  var error_1 = require_error4();
+  Object.defineProperty(exports, "TUFError", { enumerable: !0, get: function() {
+    return error_1.TUFError;
+  } });
+});
+
+// node_modules/@sigstore/core/dist/stream.js
+var require_stream = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ByteStream = void 0;
+
+  class StreamError extends Error {
+  }
+
+  class ByteStream {
+    static BLOCK_SIZE = 1024;
+    buf;
+    view;
+    start = 0;
+    constructor(buffer) {
+      if (buffer)
+        this.buf = buffer, this.view = Buffer.from(buffer);
+      else
+        this.buf = Buffer.alloc(0), this.view = Buffer.from(this.buf);
+    }
+    get buffer() {
+      return this.view.subarray(0, this.start);
+    }
+    get length() {
+      return this.view.byteLength;
+    }
+    get position() {
+      return this.start;
+    }
+    seek(position) {
+      this.start = position;
+    }
+    slice(start, len) {
+      let end = start + len;
+      if (end > this.length)
+        throw new StreamError("request past end of buffer");
+      return this.view.subarray(start, end);
+    }
+    appendChar(char) {
+      this.ensureCapacity(1), this.view[this.start] = char, this.start += 1;
+    }
+    appendUint16(num) {
+      this.ensureCapacity(2);
+      let value = new Uint16Array([num]), view = new Uint8Array(value.buffer);
+      this.view[this.start] = view[1], this.view[this.start + 1] = view[0], this.start += 2;
+    }
+    appendUint24(num) {
+      this.ensureCapacity(3);
+      let value = new Uint32Array([num]), view = new Uint8Array(value.buffer);
+      this.view[this.start] = view[2], this.view[this.start + 1] = view[1], this.view[this.start + 2] = view[0], this.start += 3;
+    }
+    appendView(view) {
+      this.ensureCapacity(view.length), this.view.set(view, this.start), this.start += view.length;
+    }
+    getBlock(size) {
+      if (size <= 0)
+        return Buffer.alloc(0);
+      if (this.start + size > this.view.length)
+        throw Error("request past end of buffer");
+      let result = this.view.subarray(this.start, this.start + size);
+      return this.start += size, result;
+    }
+    getUint8() {
+      return this.getBlock(1)[0];
+    }
+    getUint16() {
+      let block = this.getBlock(2);
+      return block[0] << 8 | block[1];
+    }
+    ensureCapacity(size) {
+      if (this.start + size > this.view.byteLength) {
+        let blockSize = ByteStream.BLOCK_SIZE + (size > ByteStream.BLOCK_SIZE ? size : 0);
+        this.realloc(this.view.byteLength + blockSize);
+      }
+    }
+    realloc(size) {
+      let newArray = Buffer.alloc(size), newView = Buffer.from(newArray);
+      newView.set(this.view), this.buf = newArray, this.view = newView;
+    }
+  }
+  exports.ByteStream = ByteStream;
+});
+
+// node_modules/@sigstore/core/dist/asn1/error.js
+var require_error5 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ASN1TypeError = exports.ASN1ParseError = void 0;
+
+  class ASN1ParseError extends Error {
+  }
+  exports.ASN1ParseError = ASN1ParseError;
+
+  class ASN1TypeError extends Error {
+  }
+  exports.ASN1TypeError = ASN1TypeError;
+});
+
+// node_modules/@sigstore/core/dist/asn1/length.js
+var require_length = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.decodeLength = decodeLength;
+  exports.encodeLength = encodeLength;
+  var error_1 = require_error5();
+  function decodeLength(stream) {
+    let buf = stream.getUint8();
+    if ((buf & 128) === 0)
+      return buf;
+    let byteCount = buf & 127;
+    if (byteCount > 6)
+      throw new error_1.ASN1ParseError("length exceeds 6 byte limit");
+    let len = 0;
+    for (let i = 0;i < byteCount; i++) {
+      let byte = stream.getUint8();
+      if (i === 0 && byte === 0)
+        throw new error_1.ASN1ParseError("non-minimal length encoding");
+      len = len * 256 + byte;
+    }
+    if (len === 0)
+      throw new error_1.ASN1ParseError("indefinite length encoding not supported");
+    if (len < 128)
+      throw new error_1.ASN1ParseError("non-minimal length encoding");
+    return len;
+  }
+  function encodeLength(len) {
+    if (len < 128)
+      return Buffer.from([len]);
+    let val = BigInt(len), bytes = [];
+    while (val > 0n)
+      bytes.unshift(Number(val & 255n)), val = val >> 8n;
+    return Buffer.from([128 | bytes.length, ...bytes]);
+  }
+});
+
+// node_modules/@sigstore/core/dist/asn1/parse.js
+var require_parse3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.parseInteger = parseInteger;
+  exports.parseStringASCII = parseStringASCII;
+  exports.parseTime = parseTime;
+  exports.parseOID = parseOID;
+  exports.parseBoolean = parseBoolean;
+  exports.parseBitString = parseBitString;
+  var error_1 = require_error5(), RE_TIME_SHORT_YEAR = /^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\.\d{3})?Z$/, RE_TIME_LONG_YEAR = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\.\d{3})?Z$/;
+  function parseInteger(buf) {
+    let pos = 0, end = buf.length, val = buf[pos], neg = val > 127, pad = neg ? 255 : 0;
+    while (val == pad && ++pos < end)
+      val = buf[pos];
+    if (end - pos === 0)
+      return BigInt(neg ? -1 : 0);
+    val = neg ? val - 256 : val;
+    let n = BigInt(val);
+    for (let i = pos + 1;i < end; ++i)
+      n = n * BigInt(256) + BigInt(buf[i]);
+    return n;
+  }
+  function parseStringASCII(buf) {
+    return buf.toString("ascii");
+  }
+  function parseTime(buf, shortYear) {
+    let timeStr = parseStringASCII(buf), m = shortYear ? RE_TIME_SHORT_YEAR.exec(timeStr) : RE_TIME_LONG_YEAR.exec(timeStr);
+    if (!m)
+      throw Error("invalid time");
+    if (shortYear) {
+      let year = Number(m[1]);
+      year += year >= 50 ? 1900 : 2000, m[1] = year.toString();
+    }
+    return /* @__PURE__ */ new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`);
+  }
+  function parseOID(buf) {
+    let pos = 0, end = buf.length, n = buf[pos++], first = Math.floor(n / 40), second = n % 40, oid = `${first}.${second}`, val = 0n;
+    for (;pos < end; ++pos)
+      if (n = buf[pos], val = (val << 7n) + BigInt(n & 127), (n & 128) === 0)
+        oid += `.${val}`, val = 0n;
+    return oid;
+  }
+  function parseBoolean(buf) {
+    if (buf.length !== 1)
+      throw new error_1.ASN1ParseError("invalid boolean");
+    switch (buf[0]) {
+      case 0:
+        return !1;
+      case 255:
+        return !0;
+      default:
+        throw new error_1.ASN1ParseError("invalid boolean");
+    }
+  }
+  function parseBitString(buf) {
+    let unused = buf[0];
+    if (unused > 7)
+      throw new error_1.ASN1ParseError("invalid bit string");
+    let start = 1, end = buf.length, bits = [];
+    for (let i = start;i < end; ++i) {
+      let byte = buf[i], skip = i === end - 1 ? unused : 0;
+      for (let j = 7;j >= skip; --j)
+        bits.push(byte >> j & 1);
+    }
+    return bits;
+  }
+});
+
+// node_modules/@sigstore/core/dist/asn1/tag.js
+var require_tag = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ASN1Tag = void 0;
+  var error_1 = require_error5(), UNIVERSAL_TAG = {
+    BOOLEAN: 1,
+    INTEGER: 2,
+    BIT_STRING: 3,
+    OCTET_STRING: 4,
+    OBJECT_IDENTIFIER: 6,
+    SEQUENCE: 16,
+    SET: 17,
+    PRINTABLE_STRING: 19,
+    UTC_TIME: 23,
+    GENERALIZED_TIME: 24
+  }, TAG_CLASS = {
+    UNIVERSAL: 0,
+    APPLICATION: 1,
+    CONTEXT_SPECIFIC: 2,
+    PRIVATE: 3
+  };
+
+  class ASN1Tag {
+    number;
+    constructed;
+    class;
+    constructor(enc) {
+      if (this.number = enc & 31, this.constructed = (enc & 32) === 32, this.class = enc >> 6, this.number === 31)
+        throw new error_1.ASN1ParseError("long form tags not supported");
+      if (this.class === TAG_CLASS.UNIVERSAL && this.number === 0)
+        throw new error_1.ASN1ParseError("unsupported tag 0x00");
+    }
+    isUniversal() {
+      return this.class === TAG_CLASS.UNIVERSAL;
+    }
+    isContextSpecific(num) {
+      let res = this.class === TAG_CLASS.CONTEXT_SPECIFIC;
+      return num !== void 0 ? res && this.number === num : res;
+    }
+    isBoolean() {
+      return this.isUniversal() && this.number === UNIVERSAL_TAG.BOOLEAN;
+    }
+    isInteger() {
+      return this.isUniversal() && this.number === UNIVERSAL_TAG.INTEGER;
+    }
+    isBitString() {
+      return this.isUniversal() && this.number === UNIVERSAL_TAG.BIT_STRING;
+    }
+    isOctetString() {
+      return this.isUniversal() && this.number === UNIVERSAL_TAG.OCTET_STRING;
+    }
+    isOID() {
+      return this.isUniversal() && this.number === UNIVERSAL_TAG.OBJECT_IDENTIFIER;
+    }
+    isUTCTime() {
+      return this.isUniversal() && this.number === UNIVERSAL_TAG.UTC_TIME;
+    }
+    isGeneralizedTime() {
+      return this.isUniversal() && this.number === UNIVERSAL_TAG.GENERALIZED_TIME;
+    }
+    toDER() {
+      return this.number | (this.constructed ? 32 : 0) | this.class << 6;
+    }
+  }
+  exports.ASN1Tag = ASN1Tag;
+});
+
+// node_modules/@sigstore/core/dist/asn1/obj.js
+var require_obj = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ASN1Obj = void 0;
+  var stream_1 = require_stream(), error_1 = require_error5(), length_1 = require_length(), parse_1 = require_parse3(), tag_1 = require_tag();
+
+  class ASN1Obj {
+    tag;
+    subs;
+    value;
+    constructor(tag, value, subs) {
+      this.tag = tag, this.value = value, this.subs = subs;
+    }
+    static parseBuffer(buf) {
+      let stream = new stream_1.ByteStream(buf), obj = parseStream(stream);
+      if (stream.position !== stream.length)
+        throw new error_1.ASN1ParseError("invalid trailing data");
+      return obj;
+    }
+    toDER() {
+      let valueStream = new stream_1.ByteStream;
+      if (this.subs.length > 0)
+        for (let sub of this.subs)
+          valueStream.appendView(sub.toDER());
+      else
+        valueStream.appendView(this.value);
+      let value = valueStream.buffer, obj = new stream_1.ByteStream;
+      return obj.appendChar(this.tag.toDER()), obj.appendView((0, length_1.encodeLength)(value.length)), obj.appendView(value), obj.buffer;
+    }
+    toBoolean() {
+      if (!this.tag.isBoolean())
+        throw new error_1.ASN1TypeError("not a boolean");
+      return (0,parse_1.parseBoolean)(this.value);
+    }
+    toInteger() {
+      if (!this.tag.isInteger())
+        throw new error_1.ASN1TypeError("not an integer");
+      return (0,parse_1.parseInteger)(this.value);
+    }
+    toOID() {
+      if (!this.tag.isOID())
+        throw new error_1.ASN1TypeError("not an OID");
+      return (0,parse_1.parseOID)(this.value);
+    }
+    toDate() {
+      switch (!0) {
+        case this.tag.isUTCTime():
+          return (0,parse_1.parseTime)(this.value, !0);
+        case this.tag.isGeneralizedTime():
+          return (0,parse_1.parseTime)(this.value, !1);
+        default:
+          throw new error_1.ASN1TypeError("not a date");
+      }
+    }
+    toBitString() {
+      if (!this.tag.isBitString())
+        throw new error_1.ASN1TypeError("not a bit string");
+      return (0,parse_1.parseBitString)(this.value);
+    }
+  }
+  exports.ASN1Obj = ASN1Obj;
+  var MAX_DEPTH = 100;
+  function parseStream(stream, depth = 0) {
+    if (depth > MAX_DEPTH)
+      throw new error_1.ASN1ParseError("maximum nesting depth exceeded");
+    let tag = new tag_1.ASN1Tag(stream.getUint8()), len = (0, length_1.decodeLength)(stream), value = stream.slice(stream.position, len), start = stream.position, subs = [];
+    if (tag.constructed)
+      subs = collectSubs(stream, len, depth);
+    else if (tag.isOctetString())
+      try {
+        subs = collectSubs(stream, len, depth);
+      } catch (e) {}
+    if (subs.length === 0)
+      stream.seek(start + len);
+    return new ASN1Obj(tag, value, subs);
+  }
+  function collectSubs(stream, len, depth) {
+    let end = stream.position + len;
+    if (end > stream.length)
+      throw new error_1.ASN1ParseError("invalid length");
+    let subs = [];
+    while (stream.position < end)
+      subs.push(parseStream(stream, depth + 1));
+    if (stream.position !== end)
+      throw new error_1.ASN1ParseError("invalid length");
+    return subs;
+  }
+});
+
+// node_modules/@sigstore/core/dist/asn1/index.js
+var require_asn1 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ASN1Obj = void 0;
+  var obj_1 = require_obj();
+  Object.defineProperty(exports, "ASN1Obj", { enumerable: !0, get: function() {
+    return obj_1.ASN1Obj;
+  } });
+});
+
+// node_modules/@sigstore/core/dist/ed25519.js
+var require_ed25519 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.ED25519_D = void 0;
+  exports.isEd25519Key = isEd25519Key;
+  exports.assertValidEd25519Key = assertValidEd25519Key;
+  exports.isValidEd25519Key = isValidEd25519Key;
+  exports.isValidEd25519Signature = isValidEd25519Signature;
+  exports.isValidEd25519Point = isValidEd25519Point;
+  var ED25519_P = (BigInt(1) << BigInt(255)) - BigInt(19);
+  exports.ED25519_D = mod(-BigInt(121665) * modPow(BigInt(121666), ED25519_P - BigInt(2), ED25519_P), ED25519_P);
+  var ED25519_ORDER_8_Y = BigInt("0x7a03ac9277fdc74ec6cc392cfa53202a0f67100d760b3cba4fd84d3d706a17c7"), ED25519_SMALL_ORDER_Y = /* @__PURE__ */ new Set([
+    BigInt(0),
+    BigInt(1),
+    ED25519_P - BigInt(1),
+    ED25519_ORDER_8_Y,
+    ED25519_P - ED25519_ORDER_8_Y
+  ]);
+  function isEd25519Key(key) {
+    return key.asymmetricKeyType === "ed25519";
+  }
+  function assertValidEd25519Key(key) {
+    if (!isValidEd25519Key(key))
+      throw Error("invalid Ed25519 public key: small-order, non-canonical or off-curve point");
+  }
+  function isValidEd25519Key(key) {
+    let spki = key.export({ format: "der", type: "spki" });
+    if (spki.length !== 44)
+      return !1;
+    return isValidEd25519Point(spki.subarray(12));
+  }
+  function isValidEd25519Signature(signature) {
+    return signature.length === 64 && isValidEd25519Point(signature.subarray(0, 32));
+  }
+  function isValidEd25519Point(encoded) {
+    if (encoded.length !== 32)
+      return !1;
+    let y = BigInt(0);
+    for (let i = 31;i >= 0; i--) {
+      let byte = i === 31 ? encoded[i] & 127 : encoded[i];
+      y = y << BigInt(8) | BigInt(byte);
+    }
+    if (y >= ED25519_P)
+      return !1;
+    if (ED25519_SMALL_ORDER_Y.has(y))
+      return !1;
+    let y2 = mod(y * y, ED25519_P), u = mod(y2 - BigInt(1), ED25519_P), v = mod(exports.ED25519_D * y2 + BigInt(1), ED25519_P), x2 = mod(u * modPow(v, ED25519_P - BigInt(2), ED25519_P), ED25519_P);
+    return modPow(x2, (ED25519_P - BigInt(1)) / BigInt(2), ED25519_P) === BigInt(1);
+  }
+  function mod(a, m) {
+    let r = a % m;
+    return r >= BigInt(0) ? r : r + m;
+  }
+  function modPow(base, exp, m) {
+    let result = BigInt(1), b = mod(base, m), e = exp;
+    while (e > BigInt(0)) {
+      if (e & BigInt(1))
+        result = result * b % m;
+      b = b * b % m, e >>= BigInt(1);
+    }
+    return result;
+  }
+});
+
+// node_modules/@sigstore/core/dist/crypto.js
+var require_crypto = __commonJS(function(exports) {
+  var __importDefault = exports && exports.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : { default: mod };
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.createPublicKey = createPublicKey;
+  exports.digest = digest;
+  exports.verify = verify;
+  exports.bufferEqual = bufferEqual;
+  var crypto_1 = __importDefault(__require("crypto")), ed25519_1 = require_ed25519();
+  function createPublicKey(key, type = "spki") {
+    let keyObject;
+    if (typeof key === "string")
+      if (key.startsWith("-----"))
+        keyObject = crypto_1.default.createPublicKey(key);
+      else
+        keyObject = crypto_1.default.createPublicKey({
+          key: Buffer.from(key, "base64"),
+          format: "der",
+          type
+        });
+    else
+      keyObject = crypto_1.default.createPublicKey({ key, format: "der", type });
+    if ((0, ed25519_1.isEd25519Key)(keyObject))
+      (0, ed25519_1.assertValidEd25519Key)(keyObject);
+    return keyObject;
+  }
+  function digest(algorithm, ...data) {
+    let hash = crypto_1.default.createHash(algorithm);
+    for (let d of data)
+      if (typeof d === "string" || ArrayBuffer.isView(d))
+        hash.update(d);
+      else
+        hash.update(new Uint8Array(d));
+    return hash.digest();
+  }
+  function verify(data, key, signature, algorithm) {
+    try {
+      let keyObject = key instanceof crypto_1.default.KeyObject ? key : crypto_1.default.createPublicKey(key);
+      if ((0, ed25519_1.isEd25519Key)(keyObject) && (!(0, ed25519_1.isValidEd25519Key)(keyObject) || !(0, ed25519_1.isValidEd25519Signature)(signature)))
+        return !1;
+      let verificationAlgorithm = algorithm;
+      if (verificationAlgorithm === void 0) {
+        let keyType = keyObject.asymmetricKeyType;
+        if (keyType === "ec" || keyType === "rsa")
+          verificationAlgorithm = "sha256";
+      }
+      return crypto_1.default.verify(verificationAlgorithm, data, keyObject, signature);
+    } catch (e) {
+      return !1;
+    }
+  }
+  function bufferEqual(a, b) {
+    try {
+      return crypto_1.default.timingSafeEqual(a, b);
+    } catch {
+      return !1;
+    }
+  }
+});
+
+// node_modules/@sigstore/core/dist/dsse.js
+var require_dsse = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.preAuthEncoding = preAuthEncoding;
+  var PAE_PREFIX = "DSSEv1";
+  function preAuthEncoding(payloadType, payload) {
+    let typeBytes = Buffer.from(payloadType, "utf-8");
+    return Buffer.concat([
+      Buffer.from(`${PAE_PREFIX} ${typeBytes.length} `, "ascii"),
+      typeBytes,
+      Buffer.from(` ${payload.length} `, "ascii"),
+      payload
+    ]);
+  }
+});
+
+// node_modules/@sigstore/core/dist/encoding.js
+var require_encoding2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.base64Encode = base64Encode;
+  exports.base64Decode = base64Decode;
+  var BASE64_ENCODING = "base64", UTF8_ENCODING = "utf-8";
+  function base64Encode(str) {
+    return Buffer.from(str, UTF8_ENCODING).toString(BASE64_ENCODING);
+  }
+  function base64Decode(str) {
+    return Buffer.from(str, BASE64_ENCODING).toString(UTF8_ENCODING);
+  }
+});
+
+// node_modules/@sigstore/core/dist/json.js
+var require_json = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.canonicalize = canonicalize;
+  function canonicalize(object) {
+    let buffer = "";
+    if (object === null || typeof object !== "object" || object.toJSON != null)
+      buffer += JSON.stringify(object);
+    else if (Array.isArray(object)) {
+      buffer += "[";
+      let first = !0;
+      object.forEach((element) => {
+        if (!first)
+          buffer += ",";
+        first = !1, buffer += canonicalize(element);
+      }), buffer += "]";
+    } else {
+      buffer += "{";
+      let first = !0;
+      Object.keys(object).sort().forEach((property) => {
+        if (!first)
+          buffer += ",";
+        first = !1, buffer += JSON.stringify(property), buffer += ":", buffer += canonicalize(object[property]);
+      }), buffer += "}";
+    }
+    return buffer;
+  }
+});
+
+// node_modules/@sigstore/core/dist/pem.js
+var require_pem = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.toDER = toDER;
+  exports.fromDER = fromDER;
+  var PEM_HEADER = /-----BEGIN (.*)-----/, PEM_FOOTER = /-----END (.*)-----/;
+  function toDER(certificate) {
+    let der = "";
+    return certificate.split(`
+`).forEach((line) => {
+      if (line.match(PEM_HEADER) || line.match(PEM_FOOTER))
+        return;
+      der += line;
+    }), Buffer.from(der, "base64");
+  }
+  function fromDER(certificate, type = "CERTIFICATE") {
+    let lines = certificate.toString("base64").match(/.{1,64}/g) || "";
+    return [`-----BEGIN ${type}-----`, ...lines, `-----END ${type}-----`].join(`
+`).concat(`
+`);
+  }
+});
+
+// node_modules/@sigstore/core/dist/oid.js
+var require_oid2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.SHA2_HASH_ALGOS = exports.RSA_SIGNATURE_ALGOS = exports.ECDSA_SIGNATURE_ALGOS = void 0;
+  exports.ECDSA_SIGNATURE_ALGOS = {
+    "1.2.840.10045.4.3.1": "sha224",
+    "1.2.840.10045.4.3.2": "sha256",
+    "1.2.840.10045.4.3.3": "sha384",
+    "1.2.840.10045.4.3.4": "sha512"
+  };
+  exports.RSA_SIGNATURE_ALGOS = {
+    "1.2.840.113549.1.1.14": "sha224",
+    "1.2.840.113549.1.1.11": "sha256",
+    "1.2.840.113549.1.1.12": "sha384",
+    "1.2.840.113549.1.1.13": "sha512"
+  };
+  exports.SHA2_HASH_ALGOS = {
+    "2.16.840.1.101.3.4.2.1": "sha256",
+    "2.16.840.1.101.3.4.2.2": "sha384",
+    "2.16.840.1.101.3.4.2.3": "sha512"
+  };
+});
+
+// node_modules/@sigstore/core/dist/rfc3161/error.js
+var require_error6 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.RFC3161TimestampVerificationError = void 0;
+
+  class RFC3161TimestampVerificationError extends Error {
+  }
+  exports.RFC3161TimestampVerificationError = RFC3161TimestampVerificationError;
+});
+
+// node_modules/@sigstore/core/dist/rfc3161/tstinfo.js
+var require_tstinfo = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: !0, value: v });
+  } : function(o, v) {
+    o.default = v;
+  }), __importStar = exports && exports.__importStar || /* @__PURE__ */ function() {
+    var ownKeys = function(o) {
+      return ownKeys = Object.getOwnPropertyNames || function(o) {
+        var ar = [];
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
+            ar[ar.length] = k;
+        return ar;
+      }, ownKeys(o);
+    };
+    return function(mod) {
+      if (mod && mod.__esModule)
+        return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k = ownKeys(mod), i = 0;i < k.length; i++)
+          if (k[i] !== "default")
+            __createBinding(result, mod, k[i]);
+      }
+      return __setModuleDefault(result, mod), result;
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.TSTInfo = void 0;
+  var crypto = __importStar(require_crypto()), oid_1 = require_oid2(), error_1 = require_error6();
+
+  class TSTInfo {
+    root;
+    constructor(asn1) {
+      this.root = asn1;
+    }
+    get version() {
+      return this.root.subs[0].toInteger();
+    }
+    get genTime() {
+      return this.root.subs[4].toDate();
+    }
+    get messageImprintHashAlgorithm() {
+      let oid = this.messageImprintObj.subs[0].subs[0].toOID();
+      return oid_1.SHA2_HASH_ALGOS[oid];
+    }
+    get messageImprintHashedMessage() {
+      return this.messageImprintObj.subs[1].value;
+    }
+    get raw() {
+      return this.root.toDER();
+    }
+    verify(data) {
+      let digest = crypto.digest(this.messageImprintHashAlgorithm, data);
+      if (!crypto.bufferEqual(digest, this.messageImprintHashedMessage))
+        throw new error_1.RFC3161TimestampVerificationError("message imprint does not match artifact");
+    }
+    get messageImprintObj() {
+      return this.root.subs[2];
+    }
+  }
+  exports.TSTInfo = TSTInfo;
+});
+
+// node_modules/@sigstore/core/dist/rfc3161/timestamp.js
+var require_timestamp3 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: !0, value: v });
+  } : function(o, v) {
+    o.default = v;
+  }), __importStar = exports && exports.__importStar || /* @__PURE__ */ function() {
+    var ownKeys = function(o) {
+      return ownKeys = Object.getOwnPropertyNames || function(o) {
+        var ar = [];
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
+            ar[ar.length] = k;
+        return ar;
+      }, ownKeys(o);
+    };
+    return function(mod) {
+      if (mod && mod.__esModule)
+        return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k = ownKeys(mod), i = 0;i < k.length; i++)
+          if (k[i] !== "default")
+            __createBinding(result, mod, k[i]);
+      }
+      return __setModuleDefault(result, mod), result;
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.RFC3161Timestamp = void 0;
+  var asn1_1 = require_asn1(), crypto = __importStar(require_crypto()), oid_1 = require_oid2(), error_1 = require_error6(), tstinfo_1 = require_tstinfo(), OID_PKCS9_CONTENT_TYPE_SIGNED_DATA = "1.2.840.113549.1.7.2", OID_PKCS9_CONTENT_TYPE_TSTINFO = "1.2.840.113549.1.9.16.1.4", OID_PKCS9_MESSAGE_DIGEST_KEY = "1.2.840.113549.1.9.4";
+
+  class RFC3161Timestamp {
+    root;
+    constructor(asn1) {
+      this.root = asn1;
+    }
+    static parse(der) {
+      let asn1 = asn1_1.ASN1Obj.parseBuffer(der);
+      return new RFC3161Timestamp(asn1);
+    }
+    get status() {
+      return this.pkiStatusInfoObj.subs[0].toInteger();
+    }
+    get contentType() {
+      return this.contentTypeObj.toOID();
+    }
+    get eContentType() {
+      return this.eContentTypeObj.toOID();
+    }
+    get signingTime() {
+      return this.tstInfo.genTime;
+    }
+    get signerIssuer() {
+      return this.signerSidObj.subs[0].value;
+    }
+    get signerSerialNumber() {
+      return this.signerSidObj.subs[1].value;
+    }
+    get signerDigestAlgorithm() {
+      let oid = this.signerDigestAlgorithmObj.subs[0].toOID();
+      return oid_1.SHA2_HASH_ALGOS[oid];
+    }
+    get signatureAlgorithm() {
+      let oid = this.signatureAlgorithmObj.subs[0].toOID();
+      return oid_1.ECDSA_SIGNATURE_ALGOS[oid];
+    }
+    get signatureValue() {
+      return this.signatureValueObj.value;
+    }
+    get tstInfo() {
+      return new tstinfo_1.TSTInfo(this.eContentObj.subs[0].subs[0]);
+    }
+    verify(data, publicKey) {
+      if (!this.timeStampTokenObj)
+        throw new error_1.RFC3161TimestampVerificationError("timeStampToken is missing");
+      if (this.contentType !== OID_PKCS9_CONTENT_TYPE_SIGNED_DATA)
+        throw new error_1.RFC3161TimestampVerificationError(`incorrect content type: ${this.contentType}`);
+      if (this.eContentType !== OID_PKCS9_CONTENT_TYPE_TSTINFO)
+        throw new error_1.RFC3161TimestampVerificationError(`incorrect encapsulated content type: ${this.eContentType}`);
+      this.tstInfo.verify(data), this.verifyMessageDigest(), this.verifySignature(publicKey);
+    }
+    verifyMessageDigest() {
+      let tstInfoDigest = crypto.digest(this.signerDigestAlgorithm, this.tstInfo.raw), expectedDigest = this.messageDigestAttributeObj.subs[1].subs[0].value;
+      if (!crypto.bufferEqual(tstInfoDigest, expectedDigest))
+        throw new error_1.RFC3161TimestampVerificationError("signed data does not match tstInfo");
+    }
+    verifySignature(key) {
+      let signedAttrs = this.signedAttrsObj.toDER();
+      if (signedAttrs[0] = 49, !crypto.verify(signedAttrs, key, this.signatureValue, this.signatureAlgorithm))
+        throw new error_1.RFC3161TimestampVerificationError("signature verification failed");
+    }
+    get pkiStatusInfoObj() {
+      return this.root.subs[0];
+    }
+    get timeStampTokenObj() {
+      return this.root.subs[1];
+    }
+    get contentTypeObj() {
+      return this.timeStampTokenObj.subs[0];
+    }
+    get signedDataObj() {
+      return this.timeStampTokenObj.subs.find((sub) => sub.tag.isContextSpecific(0)).subs[0];
+    }
+    get encapContentInfoObj() {
+      return this.signedDataObj.subs[2];
+    }
+    get signerInfosObj() {
+      let sd = this.signedDataObj;
+      return sd.subs[sd.subs.length - 1];
+    }
+    get signerInfoObj() {
+      return this.signerInfosObj.subs[0];
+    }
+    get eContentTypeObj() {
+      return this.encapContentInfoObj.subs[0];
+    }
+    get eContentObj() {
+      return this.encapContentInfoObj.subs[1];
+    }
+    get signedAttrsObj() {
+      let signedAttrs = this.signerInfoObj.subs.find((sub) => sub.tag.isContextSpecific(0));
+      return signedAttrs;
+    }
+    get messageDigestAttributeObj() {
+      let messageDigest = this.signedAttrsObj.subs.find((sub) => sub.subs[0].tag.isOID() && sub.subs[0].toOID() === OID_PKCS9_MESSAGE_DIGEST_KEY);
+      return messageDigest;
+    }
+    get signerSidObj() {
+      return this.signerInfoObj.subs[1];
+    }
+    get signerDigestAlgorithmObj() {
+      return this.signerInfoObj.subs[2];
+    }
+    get signatureAlgorithmObj() {
+      return this.signerInfoObj.subs[4];
+    }
+    get signatureValueObj() {
+      return this.signerInfoObj.subs[5];
+    }
+  }
+  exports.RFC3161Timestamp = RFC3161Timestamp;
+});
+
+// node_modules/@sigstore/core/dist/rfc3161/index.js
+var require_rfc3161 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.RFC3161Timestamp = void 0;
+  var timestamp_1 = require_timestamp3();
+  Object.defineProperty(exports, "RFC3161Timestamp", { enumerable: !0, get: function() {
+    return timestamp_1.RFC3161Timestamp;
+  } });
+});
+
+// node_modules/@sigstore/core/dist/x509/sct.js
+var require_sct = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: !0, value: v });
+  } : function(o, v) {
+    o.default = v;
+  }), __importStar = exports && exports.__importStar || /* @__PURE__ */ function() {
+    var ownKeys = function(o) {
+      return ownKeys = Object.getOwnPropertyNames || function(o) {
+        var ar = [];
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
+            ar[ar.length] = k;
+        return ar;
+      }, ownKeys(o);
+    };
+    return function(mod) {
+      if (mod && mod.__esModule)
+        return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k = ownKeys(mod), i = 0;i < k.length; i++)
+          if (k[i] !== "default")
+            __createBinding(result, mod, k[i]);
+      }
+      return __setModuleDefault(result, mod), result;
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.SignedCertificateTimestamp = void 0;
+  var crypto = __importStar(require_crypto()), stream_1 = require_stream();
+
+  class SignedCertificateTimestamp {
+    version;
+    logID;
+    timestamp;
+    extensions;
+    hashAlgorithm;
+    signatureAlgorithm;
+    signature;
+    constructor(options) {
+      this.version = options.version, this.logID = options.logID, this.timestamp = options.timestamp, this.extensions = options.extensions, this.hashAlgorithm = options.hashAlgorithm, this.signatureAlgorithm = options.signatureAlgorithm, this.signature = options.signature;
+    }
+    get datetime() {
+      return new Date(Number(this.timestamp.readBigInt64BE()));
+    }
+    get algorithm() {
+      switch (this.hashAlgorithm) {
+        case 0:
+          return "none";
+        case 1:
+          return "md5";
+        case 2:
+          return "sha1";
+        case 3:
+          return "sha224";
+        case 4:
+          return "sha256";
+        case 5:
+          return "sha384";
+        case 6:
+          return "sha512";
+        default:
+          return "unknown";
+      }
+    }
+    verify(preCert, key) {
+      let stream = new stream_1.ByteStream;
+      if (stream.appendChar(this.version), stream.appendChar(0), stream.appendView(this.timestamp), stream.appendUint16(1), stream.appendView(preCert), stream.appendUint16(this.extensions.byteLength), this.extensions.byteLength > 0)
+        stream.appendView(this.extensions);
+      return crypto.verify(stream.buffer, key, this.signature, this.algorithm);
+    }
+    static parse(buf) {
+      let stream = new stream_1.ByteStream(buf), version = stream.getUint8(), logID = stream.getBlock(32), timestamp = stream.getBlock(8), extenstionLength = stream.getUint16(), extensions = stream.getBlock(extenstionLength), hashAlgorithm = stream.getUint8(), signatureAlgorithm = stream.getUint8(), sigLength = stream.getUint16(), signature = stream.getBlock(sigLength);
+      if (stream.position !== buf.length)
+        throw Error("SCT buffer length mismatch");
+      return new SignedCertificateTimestamp({
+        version,
+        logID,
+        timestamp,
+        extensions,
+        hashAlgorithm,
+        signatureAlgorithm,
+        signature
+      });
+    }
+  }
+  exports.SignedCertificateTimestamp = SignedCertificateTimestamp;
+});
+
+// node_modules/@sigstore/core/dist/x509/ext.js
+var require_ext = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.X509SCTExtension = exports.X509SubjectKeyIDExtension = exports.X509AuthorityKeyIDExtension = exports.X509SubjectAlternativeNameExtension = exports.X509KeyUsageExtension = exports.X509BasicConstraintsExtension = exports.X509Extension = void 0;
+  var stream_1 = require_stream(), sct_1 = require_sct();
+
+  class X509Extension {
+    root;
+    constructor(asn1) {
+      this.root = asn1;
+    }
+    get oid() {
+      return this.root.subs[0].toOID();
+    }
+    get critical() {
+      return this.root.subs.length === 3 ? this.root.subs[1].toBoolean() : !1;
+    }
+    get value() {
+      return this.extnValueObj.value;
+    }
+    get valueObj() {
+      return this.extnValueObj;
+    }
+    get extnValueObj() {
+      return this.root.subs[this.root.subs.length - 1];
+    }
+  }
+  exports.X509Extension = X509Extension;
+
+  class X509BasicConstraintsExtension extends X509Extension {
+    get isCA() {
+      return this.sequence.subs[0]?.toBoolean() ?? !1;
+    }
+    get pathLenConstraint() {
+      return this.sequence.subs.length > 1 ? this.sequence.subs[1].toInteger() : void 0;
+    }
+    get sequence() {
+      return this.extnValueObj.subs[0];
+    }
+  }
+  exports.X509BasicConstraintsExtension = X509BasicConstraintsExtension;
+
+  class X509KeyUsageExtension extends X509Extension {
+    get digitalSignature() {
+      return this.bitString[0] === 1;
+    }
+    get keyCertSign() {
+      return this.bitString[5] === 1;
+    }
+    get crlSign() {
+      return this.bitString[6] === 1;
+    }
+    get bitString() {
+      return this.extnValueObj.subs[0].toBitString();
+    }
+  }
+  exports.X509KeyUsageExtension = X509KeyUsageExtension;
+
+  class X509SubjectAlternativeNameExtension extends X509Extension {
+    get rfc822Name() {
+      return this.findGeneralName(1)?.value.toString("ascii");
+    }
+    get uri() {
+      return this.findGeneralName(6)?.value.toString("ascii");
+    }
+    otherName(oid) {
+      let otherName = this.findGeneralName(0);
+      if (otherName === void 0)
+        return;
+      if (otherName.subs[0].toOID() !== oid)
+        return;
+      return otherName.subs[1].subs[0].value.toString("ascii");
+    }
+    findGeneralName(tag) {
+      return this.generalNames.find((gn) => gn.tag.isContextSpecific(tag));
+    }
+    get generalNames() {
+      return this.extnValueObj.subs[0].subs;
+    }
+  }
+  exports.X509SubjectAlternativeNameExtension = X509SubjectAlternativeNameExtension;
+
+  class X509AuthorityKeyIDExtension extends X509Extension {
+    get keyIdentifier() {
+      return this.findSequenceMember(0)?.value;
+    }
+    findSequenceMember(tag) {
+      return this.sequence.subs.find((el) => el.tag.isContextSpecific(tag));
+    }
+    get sequence() {
+      return this.extnValueObj.subs[0];
+    }
+  }
+  exports.X509AuthorityKeyIDExtension = X509AuthorityKeyIDExtension;
+
+  class X509SubjectKeyIDExtension extends X509Extension {
+    get keyIdentifier() {
+      return this.extnValueObj.subs[0].value;
+    }
+  }
+  exports.X509SubjectKeyIDExtension = X509SubjectKeyIDExtension;
+
+  class X509SCTExtension extends X509Extension {
+    constructor(asn1) {
+      super(asn1);
+    }
+    get signedCertificateTimestamps() {
+      let buf = this.extnValueObj.subs[0].value, stream = new stream_1.ByteStream(buf), end = stream.getUint16() + 2, sctList = [];
+      while (stream.position < end) {
+        let sctLength = stream.getUint16(), sct = stream.getBlock(sctLength);
+        sctList.push(sct_1.SignedCertificateTimestamp.parse(sct));
+      }
+      if (stream.position !== end)
+        throw Error("SCT list length does not match actual length");
+      return sctList;
+    }
+  }
+  exports.X509SCTExtension = X509SCTExtension;
+});
+
+// node_modules/@sigstore/core/dist/x509/cert.js
+var require_cert = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: !0, value: v });
+  } : function(o, v) {
+    o.default = v;
+  }), __importStar = exports && exports.__importStar || /* @__PURE__ */ function() {
+    var ownKeys = function(o) {
+      return ownKeys = Object.getOwnPropertyNames || function(o) {
+        var ar = [];
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
+            ar[ar.length] = k;
+        return ar;
+      }, ownKeys(o);
+    };
+    return function(mod) {
+      if (mod && mod.__esModule)
+        return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k = ownKeys(mod), i = 0;i < k.length; i++)
+          if (k[i] !== "default")
+            __createBinding(result, mod, k[i]);
+      }
+      return __setModuleDefault(result, mod), result;
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.X509Certificate = exports.EXTENSION_OID_SCT = void 0;
+  var asn1_1 = require_asn1(), crypto = __importStar(require_crypto()), oid_1 = require_oid2(), pem = __importStar(require_pem()), ext_1 = require_ext(), EXTENSION_OID_SUBJECT_KEY_ID = "2.5.29.14", EXTENSION_OID_KEY_USAGE = "2.5.29.15", EXTENSION_OID_SUBJECT_ALT_NAME = "2.5.29.17", EXTENSION_OID_BASIC_CONSTRAINTS = "2.5.29.19", EXTENSION_OID_AUTHORITY_KEY_ID = "2.5.29.35";
+  exports.EXTENSION_OID_SCT = "1.3.6.1.4.1.11129.2.4.2";
+
+  class X509Certificate {
+    root;
+    constructor(asn1) {
+      this.root = asn1;
+    }
+    static parse(cert) {
+      let der = typeof cert === "string" ? pem.toDER(cert) : cert, asn1 = asn1_1.ASN1Obj.parseBuffer(der);
+      return new X509Certificate(asn1);
+    }
+    get tbsCertificate() {
+      return this.tbsCertificateObj;
+    }
+    get version() {
+      return `v${(this.versionObj.subs[0].toInteger() + BigInt(1)).toString()}`;
+    }
+    get serialNumber() {
+      return this.serialNumberObj.value;
+    }
+    get notBefore() {
+      return this.validityObj.subs[0].toDate();
+    }
+    get notAfter() {
+      return this.validityObj.subs[1].toDate();
+    }
+    get issuer() {
+      return this.issuerObj.value;
+    }
+    get subject() {
+      return this.subjectObj.value;
+    }
+    get publicKey() {
+      return this.subjectPublicKeyInfoObj.toDER();
+    }
+    get signatureAlgorithm() {
+      let oid = this.signatureAlgorithmObj.subs[0].toOID();
+      if (oid_1.RSA_SIGNATURE_ALGOS[oid])
+        return oid_1.RSA_SIGNATURE_ALGOS[oid];
+      return oid_1.ECDSA_SIGNATURE_ALGOS[oid];
+    }
+    get signatureValue() {
+      return this.signatureValueObj.value.subarray(1);
+    }
+    get subjectAltName() {
+      let ext = this.extSubjectAltName;
+      return ext?.uri || ext?.rfc822Name;
+    }
+    get extensions() {
+      return this.extensionsObj?.subs[0]?.subs || [];
+    }
+    get extKeyUsage() {
+      let ext = this.findExtension(EXTENSION_OID_KEY_USAGE);
+      return ext ? new ext_1.X509KeyUsageExtension(ext) : void 0;
+    }
+    get extBasicConstraints() {
+      let ext = this.findExtension(EXTENSION_OID_BASIC_CONSTRAINTS);
+      return ext ? new ext_1.X509BasicConstraintsExtension(ext) : void 0;
+    }
+    get extSubjectAltName() {
+      let ext = this.findExtension(EXTENSION_OID_SUBJECT_ALT_NAME);
+      return ext ? new ext_1.X509SubjectAlternativeNameExtension(ext) : void 0;
+    }
+    get extAuthorityKeyID() {
+      let ext = this.findExtension(EXTENSION_OID_AUTHORITY_KEY_ID);
+      return ext ? new ext_1.X509AuthorityKeyIDExtension(ext) : void 0;
+    }
+    get extSubjectKeyID() {
+      let ext = this.findExtension(EXTENSION_OID_SUBJECT_KEY_ID);
+      return ext ? new ext_1.X509SubjectKeyIDExtension(ext) : void 0;
+    }
+    get extSCT() {
+      let ext = this.findExtension(exports.EXTENSION_OID_SCT);
+      return ext ? new ext_1.X509SCTExtension(ext) : void 0;
+    }
+    get isCA() {
+      let ca = this.extBasicConstraints?.isCA || !1;
+      if (this.extKeyUsage)
+        return ca && this.extKeyUsage.keyCertSign;
+      return ca;
+    }
+    extension(oid) {
+      let ext = this.findExtension(oid);
+      return ext ? new ext_1.X509Extension(ext) : void 0;
+    }
+    verify(issuerCertificate) {
+      let publicKey = issuerCertificate?.publicKey || this.publicKey, key = crypto.createPublicKey(publicKey);
+      return crypto.verify(this.tbsCertificate.toDER(), key, this.signatureValue, this.signatureAlgorithm);
+    }
+    validForDate(date) {
+      return this.notBefore <= date && date <= this.notAfter;
+    }
+    equals(other) {
+      return this.root.toDER().equals(other.root.toDER());
+    }
+    clone() {
+      let der = this.root.toDER(), clone = Buffer.alloc(der.length);
+      return der.copy(clone), X509Certificate.parse(clone);
+    }
+    findExtension(oid) {
+      return this.extensions.find((ext) => ext.subs[0].toOID() === oid);
+    }
+    get tbsCertificateObj() {
+      return this.root.subs[0];
+    }
+    get signatureAlgorithmObj() {
+      return this.root.subs[1];
+    }
+    get signatureValueObj() {
+      return this.root.subs[2];
+    }
+    get versionObj() {
+      return this.tbsCertificateObj.subs[0];
+    }
+    get serialNumberObj() {
+      return this.tbsCertificateObj.subs[1];
+    }
+    get issuerObj() {
+      return this.tbsCertificateObj.subs[3];
+    }
+    get validityObj() {
+      return this.tbsCertificateObj.subs[4];
+    }
+    get subjectObj() {
+      return this.tbsCertificateObj.subs[5];
+    }
+    get subjectPublicKeyInfoObj() {
+      return this.tbsCertificateObj.subs[6];
+    }
+    get extensionsObj() {
+      return this.tbsCertificateObj.subs.find((sub) => sub.tag.isContextSpecific(3));
+    }
+  }
+  exports.X509Certificate = X509Certificate;
+});
+
+// node_modules/@sigstore/core/dist/x509/index.js
+var require_x509 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.X509SCTExtension = exports.X509Certificate = exports.EXTENSION_OID_SCT = void 0;
+  var cert_1 = require_cert();
+  Object.defineProperty(exports, "EXTENSION_OID_SCT", { enumerable: !0, get: function() {
+    return cert_1.EXTENSION_OID_SCT;
+  } });
+  Object.defineProperty(exports, "X509Certificate", { enumerable: !0, get: function() {
+    return cert_1.X509Certificate;
+  } });
+  var ext_1 = require_ext();
+  Object.defineProperty(exports, "X509SCTExtension", { enumerable: !0, get: function() {
+    return ext_1.X509SCTExtension;
+  } });
+});
+
+// node_modules/@sigstore/core/dist/index.js
+var require_dist6 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: !0, value: v });
+  } : function(o, v) {
+    o.default = v;
+  }), __importStar = exports && exports.__importStar || /* @__PURE__ */ function() {
+    var ownKeys = function(o) {
+      return ownKeys = Object.getOwnPropertyNames || function(o) {
+        var ar = [];
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
+            ar[ar.length] = k;
+        return ar;
+      }, ownKeys(o);
+    };
+    return function(mod) {
+      if (mod && mod.__esModule)
+        return mod;
+      var result = {};
+      if (mod != null) {
+        for (var k = ownKeys(mod), i = 0;i < k.length; i++)
+          if (k[i] !== "default")
+            __createBinding(result, mod, k[i]);
+      }
+      return __setModuleDefault(result, mod), result;
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.X509SCTExtension = exports.X509Certificate = exports.EXTENSION_OID_SCT = exports.ByteStream = exports.RFC3161Timestamp = exports.pem = exports.json = exports.encoding = exports.dsse = exports.crypto = exports.ASN1Obj = void 0;
+  var asn1_1 = require_asn1();
+  Object.defineProperty(exports, "ASN1Obj", { enumerable: !0, get: function() {
+    return asn1_1.ASN1Obj;
+  } });
+  exports.crypto = __importStar(require_crypto());
+  exports.dsse = __importStar(require_dsse());
+  exports.encoding = __importStar(require_encoding2());
+  exports.json = __importStar(require_json());
+  exports.pem = __importStar(require_pem());
+  var rfc3161_1 = require_rfc3161();
+  Object.defineProperty(exports, "RFC3161Timestamp", { enumerable: !0, get: function() {
+    return rfc3161_1.RFC3161Timestamp;
+  } });
+  var stream_1 = require_stream();
+  Object.defineProperty(exports, "ByteStream", { enumerable: !0, get: function() {
+    return stream_1.ByteStream;
+  } });
+  var x509_1 = require_x509();
+  Object.defineProperty(exports, "EXTENSION_OID_SCT", { enumerable: !0, get: function() {
+    return x509_1.EXTENSION_OID_SCT;
+  } });
+  Object.defineProperty(exports, "X509Certificate", { enumerable: !0, get: function() {
+    return x509_1.X509Certificate;
+  } });
+  Object.defineProperty(exports, "X509SCTExtension", { enumerable: !0, get: function() {
+    return x509_1.X509SCTExtension;
+  } });
+});
+
+// node_modules/@sigstore/verify/dist/bundle/dsse.js
+var require_dsse2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.DSSESignatureContent = void 0;
+  var core_1 = require_dist6();
+
+  class DSSESignatureContent {
+    env;
+    constructor(env) {
+      this.env = env;
+    }
+    compareDigest(digest) {
+      return core_1.crypto.bufferEqual(digest, core_1.crypto.digest("sha256", this.env.payload));
+    }
+    compareSignedDigest(digest) {
+      return core_1.crypto.bufferEqual(digest, core_1.crypto.digest("sha256", this.preAuthEncoding));
+    }
+    compareSignature(signature) {
+      return core_1.crypto.bufferEqual(signature, this.signature);
+    }
+    verifySignature(key) {
+      return core_1.crypto.verify(this.preAuthEncoding, key, this.signature);
+    }
+    get signature() {
+      return this.env.signatures.length > 0 ? this.env.signatures[0].sig : Buffer.from("");
+    }
+    get preAuthEncoding() {
+      return core_1.dsse.preAuthEncoding(this.env.payloadType, this.env.payload);
+    }
+  }
+  exports.DSSESignatureContent = DSSESignatureContent;
+});
+
+// node_modules/@sigstore/verify/dist/bundle/message.js
+var require_message = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.MessageSignatureContent = void 0;
+  var core_1 = require_dist6(), protobuf_specs_1 = require_dist(), HASH_ALGORITHM_MAP = {
+    [protobuf_specs_1.HashAlgorithm.HASH_ALGORITHM_UNSPECIFIED]: "sha256",
+    [protobuf_specs_1.HashAlgorithm.SHA2_256]: "sha256",
+    [protobuf_specs_1.HashAlgorithm.SHA2_384]: "sha384",
+    [protobuf_specs_1.HashAlgorithm.SHA2_512]: "sha512",
+    [protobuf_specs_1.HashAlgorithm.SHA3_256]: "sha3-256",
+    [protobuf_specs_1.HashAlgorithm.SHA3_384]: "sha3-384"
+  };
+
+  class MessageSignatureContent {
+    signature;
+    messageDigest;
+    artifact;
+    hashAlgorithm;
+    constructor(messageSignature, artifact) {
+      this.signature = messageSignature.signature, this.messageDigest = messageSignature.messageDigest.digest, this.artifact = artifact, this.hashAlgorithm = HASH_ALGORITHM_MAP[messageSignature.messageDigest.algorithm] ?? "sha256";
+    }
+    compareSignature(signature) {
+      return core_1.crypto.bufferEqual(signature, this.signature);
+    }
+    compareDigest(digest) {
+      return core_1.crypto.bufferEqual(digest, this.messageDigest);
+    }
+    compareSignedDigest(digest) {
+      return this.compareDigest(digest);
+    }
+    verifySignature(key) {
+      if (key.asymmetricKeyType === "ed25519") {
+        if (!this.artifact)
+          return !1;
+        return core_1.crypto.verify(this.artifact, key, this.signature);
+      }
+      return core_1.crypto.verify(this.artifact, key, this.signature, this.hashAlgorithm);
+    }
+  }
+  exports.MessageSignatureContent = MessageSignatureContent;
+});
+
+// node_modules/@sigstore/verify/dist/bundle/index.js
+var require_bundle2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.toSignedEntity = toSignedEntity;
+  exports.signatureContent = signatureContent;
+  var core_1 = require_dist6(), dsse_1 = require_dsse2(), message_1 = require_message();
+  function toSignedEntity(bundle, artifact) {
+    let { tlogEntries, timestampVerificationData } = bundle.verificationMaterial, timestamps = [];
+    for (let entry of tlogEntries)
+      if (entry.integratedTime && entry.integratedTime !== "0")
+        timestamps.push({
+          $case: "transparency-log",
+          tlogEntry: entry
+        });
+    for (let ts of timestampVerificationData?.rfc3161Timestamps ?? [])
+      timestamps.push({
+        $case: "timestamp-authority",
+        timestamp: core_1.RFC3161Timestamp.parse(Buffer.from(ts.signedTimestamp))
+      });
+    return {
+      signature: signatureContent(bundle, artifact),
+      key: key(bundle),
+      tlogEntries,
+      timestamps
+    };
+  }
+  function signatureContent(bundle, artifact) {
+    switch (bundle.content.$case) {
+      case "dsseEnvelope":
+        return new dsse_1.DSSESignatureContent(bundle.content.dsseEnvelope);
+      case "messageSignature":
+        return new message_1.MessageSignatureContent(bundle.content.messageSignature, artifact);
+    }
+  }
+  function key(bundle) {
+    switch (bundle.verificationMaterial.content.$case) {
+      case "publicKey":
+        return {
+          $case: "public-key",
+          hint: bundle.verificationMaterial.content.publicKey.hint
+        };
+      case "x509CertificateChain":
+        return {
+          $case: "certificate",
+          certificate: core_1.X509Certificate.parse(Buffer.from(bundle.verificationMaterial.content.x509CertificateChain.certificates[0].rawBytes))
+        };
+      case "certificate":
+        return {
+          $case: "certificate",
+          certificate: core_1.X509Certificate.parse(Buffer.from(bundle.verificationMaterial.content.certificate.rawBytes))
+        };
+    }
+  }
+});
+
+// node_modules/@sigstore/verify/dist/error.js
+var require_error7 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.PolicyError = exports.VerificationError = void 0;
+
+  class BaseError extends Error {
+    code;
+    cause;
+    constructor({ code, message, cause }) {
+      super(message), this.code = code, this.cause = cause, this.name = this.constructor.name;
+    }
+  }
+
+  class VerificationError extends BaseError {
+  }
+  exports.VerificationError = VerificationError;
+
+  class PolicyError extends BaseError {
+  }
+  exports.PolicyError = PolicyError;
+});
+
+// node_modules/@sigstore/verify/dist/trust/filter.js
+var require_filter = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.filterCertAuthorities = filterCertAuthorities;
+  exports.filterTLogAuthorities = filterTLogAuthorities;
+  function filterCertAuthorities(certAuthorities, timestamp) {
+    return certAuthorities.filter((ca) => ca.validFor.start <= timestamp && ca.validFor.end >= timestamp);
+  }
+  function filterTLogAuthorities(tlogAuthorities, criteria) {
+    return tlogAuthorities.filter((tlog) => {
+      if (criteria.logID && !tlog.logID.equals(criteria.logID))
+        return !1;
+      return tlog.validFor.start <= criteria.targetDate && criteria.targetDate <= tlog.validFor.end;
+    });
+  }
+});
+
+// node_modules/@sigstore/verify/dist/trust/index.js
+var require_trust = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.filterTLogAuthorities = exports.filterCertAuthorities = void 0;
+  exports.toTrustMaterial = toTrustMaterial;
+  var core_1 = require_dist6(), protobuf_specs_1 = require_dist(), error_1 = require_error7(), BEGINNING_OF_TIME = /* @__PURE__ */ new Date(0), END_OF_TIME = /* @__PURE__ */ new Date(8640000000000000), filter_1 = require_filter();
+  Object.defineProperty(exports, "filterCertAuthorities", { enumerable: !0, get: function() {
+    return filter_1.filterCertAuthorities;
+  } });
+  Object.defineProperty(exports, "filterTLogAuthorities", { enumerable: !0, get: function() {
+    return filter_1.filterTLogAuthorities;
+  } });
+  function toTrustMaterial(root, keys) {
+    let keyFinder = typeof keys === "function" ? keys : keyLocator(keys);
+    return {
+      certificateAuthorities: root.certificateAuthorities.map(createCertAuthority),
+      timestampAuthorities: root.timestampAuthorities.map(createCertAuthority),
+      tlogs: root.tlogs.map(createTLogAuthority),
+      ctlogs: root.ctlogs.map(createTLogAuthority),
+      publicKey: keyFinder
+    };
+  }
+  function createTLogAuthority(tlogInstance) {
+    let keyDetails = tlogInstance.publicKey.keyDetails, keyType = keyDetails === protobuf_specs_1.PublicKeyDetails.PKCS1_RSA_PKCS1V5 || keyDetails === protobuf_specs_1.PublicKeyDetails.PKIX_RSA_PKCS1V5 || keyDetails === protobuf_specs_1.PublicKeyDetails.PKIX_RSA_PKCS1V15_2048_SHA256 || keyDetails === protobuf_specs_1.PublicKeyDetails.PKIX_RSA_PKCS1V15_3072_SHA256 || keyDetails === protobuf_specs_1.PublicKeyDetails.PKIX_RSA_PKCS1V15_4096_SHA256 ? "pkcs1" : "spki";
+    return {
+      baseURL: tlogInstance.baseUrl,
+      logID: tlogInstance.checkpointKeyId ? tlogInstance.checkpointKeyId.keyId : tlogInstance.logId.keyId,
+      publicKey: core_1.crypto.createPublicKey(tlogInstance.publicKey.rawBytes, keyType),
+      validFor: {
+        start: tlogInstance.publicKey.validFor?.start || BEGINNING_OF_TIME,
+        end: tlogInstance.publicKey.validFor?.end || END_OF_TIME
+      }
+    };
+  }
+  function createCertAuthority(ca) {
+    return {
+      uri: ca.uri,
+      certChain: ca.certChain.certificates.map((cert) => core_1.X509Certificate.parse(Buffer.from(cert.rawBytes))),
+      validFor: {
+        start: ca.validFor?.start || BEGINNING_OF_TIME,
+        end: ca.validFor?.end || END_OF_TIME
+      }
+    };
+  }
+  function keyLocator(keys) {
+    return (hint) => {
+      let key = (keys || {})[hint];
+      if (!key)
+        throw new error_1.VerificationError({
+          code: "PUBLIC_KEY_ERROR",
+          message: `key not found: ${hint}`
+        });
+      return {
+        publicKey: core_1.crypto.createPublicKey(key.rawBytes),
+        validFor: (date) => (key.validFor?.start || BEGINNING_OF_TIME) <= date && (key.validFor?.end || END_OF_TIME) >= date
+      };
+    };
+  }
+});
+
+// node_modules/@sigstore/verify/dist/key/certificate.js
+var require_certificate = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.CertificateChainVerifier = void 0;
+  exports.verifySigningCertificateProfile = verifySigningCertificateProfile;
+  exports.verifyCertificateChain = verifyCertificateChain;
+  var core_1 = require_dist6(), error_1 = require_error7(), trust_1 = require_trust(), EXTENSION_OID_EXTENDED_KEY_USAGE = "2.5.29.37", EKU_OID_CODE_SIGNING = "1.3.6.1.5.5.7.3.3", SUPPORTED_CRITICAL_EXTENSIONS = /* @__PURE__ */ new Set([
+    "2.5.29.14",
+    "2.5.29.15",
+    "2.5.29.17",
+    "2.5.29.19",
+    EXTENSION_OID_EXTENDED_KEY_USAGE,
+    core_1.EXTENSION_OID_SCT
+  ]);
+  function verifySigningCertificateProfile(leaf) {
+    if (!leaf.extKeyUsage?.digitalSignature)
+      throw new error_1.VerificationError({
+        code: "CERTIFICATE_ERROR",
+        message: "signing certificate is missing digitalSignature key usage"
+      });
+    if (!(leaf.extension(EXTENSION_OID_EXTENDED_KEY_USAGE)?.valueObj.subs[0]?.subs || []).map((sub) => sub.toOID()).includes(EKU_OID_CODE_SIGNING))
+      throw new error_1.VerificationError({
+        code: "CERTIFICATE_ERROR",
+        message: "signing certificate is missing codeSigning extended key usage"
+      });
+  }
+  function verifyCertificateChain(timestamp, leaf, certificateAuthorities, purpose) {
+    let cas = (0, trust_1.filterCertAuthorities)(certificateAuthorities, timestamp), error;
+    for (let ca of cas)
+      try {
+        return new CertificateChainVerifier({
+          trustedCerts: ca.certChain,
+          untrustedCert: leaf,
+          timestamp,
+          purpose
+        }).verify();
+      } catch (err) {
+        error = err;
+      }
+    throw new error_1.VerificationError({
+      code: "CERTIFICATE_ERROR",
+      message: "Failed to verify certificate chain",
+      cause: error
+    });
+  }
+
+  class CertificateChainVerifier {
+    untrustedCert;
+    trustedCerts;
+    localCerts;
+    timestamp;
+    purpose;
+    constructor(opts) {
+      this.untrustedCert = opts.untrustedCert, this.trustedCerts = opts.trustedCerts, this.localCerts = dedupeCertificates([
+        ...opts.trustedCerts,
+        opts.untrustedCert
+      ]), this.timestamp = opts.timestamp, this.purpose = opts.purpose;
+    }
+    verify() {
+      let certificatePath = this.sort();
+      if (this.checkPath(certificatePath), !certificatePath.every((cert) => cert.validForDate(this.timestamp)))
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "certificate is not valid or expired at the specified date"
+        });
+      return certificatePath;
+    }
+    sort() {
+      let leafCert = this.untrustedCert, paths = this.buildPaths(leafCert);
+      if (paths = paths.filter((path) => path.some((cert) => this.trustedCerts.includes(cert))), paths.length === 0)
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "no trusted certificate path found"
+        });
+      let path = paths.reduce((prev, curr) => prev.length < curr.length ? prev : curr);
+      return [leafCert, ...path].slice(0, -1);
+    }
+    buildPaths(certificate) {
+      let paths = [], issuers = this.findIssuer(certificate);
+      if (issuers.length === 0)
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "no valid certificate path found"
+        });
+      for (let i = 0;i < issuers.length; i++) {
+        let issuer = issuers[i];
+        if (issuer.equals(certificate)) {
+          paths.push([certificate]);
+          continue;
+        }
+        let subPaths = this.buildPaths(issuer);
+        for (let j = 0;j < subPaths.length; j++)
+          paths.push([issuer, ...subPaths[j]]);
+      }
+      return paths;
+    }
+    findIssuer(certificate) {
+      let issuers = [], keyIdentifier;
+      if (certificate.subject.equals(certificate.issuer)) {
+        if (certificate.verify())
+          return [certificate];
+      }
+      if (certificate.extAuthorityKeyID)
+        keyIdentifier = certificate.extAuthorityKeyID.keyIdentifier;
+      return this.localCerts.forEach((possibleIssuer) => {
+        if (keyIdentifier) {
+          if (possibleIssuer.extSubjectKeyID) {
+            if (possibleIssuer.extSubjectKeyID.keyIdentifier.equals(keyIdentifier))
+              issuers.push(possibleIssuer);
+            return;
+          }
+        }
+        if (possibleIssuer.subject.equals(certificate.issuer))
+          issuers.push(possibleIssuer);
+      }), issuers = issuers.filter((issuer) => {
+        try {
+          return certificate.verify(issuer);
+        } catch (ex) {
+          return !1;
+        }
+      }), issuers;
+    }
+    checkPath(path) {
+      if (path.length < 1)
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "certificate chain must contain at least one certificate"
+        });
+      let requiredEKU = this.purpose === "timestamping" ? "1.3.6.1.5.5.7.3.8" : this.purpose === "code-signing" ? EKU_OID_CODE_SIGNING : void 0;
+      for (let [index, cert] of path.entries()) {
+        let seen = /* @__PURE__ */ new Set;
+        for (let extension of cert.extensions) {
+          if (extension.subs.length !== 2 && extension.subs.length !== 3 || !extension.subs[extension.subs.length - 1].tag.isOctetString())
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: "invalid certificate extension"
+            });
+          let oid = extension.subs[0].toOID();
+          if (seen.has(oid))
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: `duplicate certificate extension: ${oid}`
+            });
+          if (seen.add(oid), extension.subs.length === 3 && extension.subs[1].toBoolean() && !SUPPORTED_CRITICAL_EXTENSIONS.has(oid))
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: `unsupported critical certificate extension: ${oid}`
+            });
+        }
+        let eku = cert.extension(EXTENSION_OID_EXTENDED_KEY_USAGE);
+        if (eku) {
+          if (!requiredEKU && eku.critical)
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: "cannot verify critical extended key usage without a purpose"
+            });
+          let sequence = eku.valueObj.subs[0];
+          if (!sequence || !sequence.tag.isUniversal() || sequence.tag.number !== 16 || sequence.subs.length === 0)
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: "invalid extended key usage"
+            });
+          let usages = sequence.subs.map((usage) => usage.toOID());
+          if (requiredEKU && !usages.includes(requiredEKU) && !usages.includes("2.5.29.37.0"))
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: "certificate extended key usage does not permit this purpose"
+            });
+          if (index === 0 && this.purpose === "timestamping" && (!eku.critical || usages.length !== 1 || usages[0] !== requiredEKU))
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: "invalid timestamping extended key usage"
+            });
+        } else if (index === 0 && this.purpose === "timestamping")
+          throw new error_1.VerificationError({
+            code: "CERTIFICATE_ERROR",
+            message: "missing timestamping extended key usage"
+          });
+      }
+      let leafKeyUsage = path[0].extKeyUsage;
+      if (this.purpose && leafKeyUsage && !leafKeyUsage.digitalSignature && !(this.purpose === "timestamping" && leafKeyUsage.valueObj.subs[0].toBitString()[1] === 1))
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "certificate key usage does not permit digital signatures"
+        });
+      if (path.length > 1 && path[0].extBasicConstraints?.isCA)
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "leaf certificate must not be a CA"
+        });
+      if (!path.slice(1).every((cert) => cert.isCA))
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "intermediate certificate is not a CA"
+        });
+      for (let i = path.length - 2;i >= 0; i--)
+        if (!path[i].issuer.equals(path[i + 1].subject))
+          throw new error_1.VerificationError({
+            code: "CERTIFICATE_ERROR",
+            message: "incorrect certificate name chaining"
+          });
+      for (let i = 0;i < path.length; i++) {
+        let cert = path[i];
+        if (cert.extBasicConstraints?.isCA) {
+          let pathLength = cert.extBasicConstraints.pathLenConstraint;
+          if (pathLength !== void 0 && pathLength < i - 1)
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: "path length constraint exceeded"
+            });
+        }
+      }
+    }
+  }
+  exports.CertificateChainVerifier = CertificateChainVerifier;
+  function dedupeCertificates(certs) {
+    for (let i = 0;i < certs.length; i++)
+      for (let j = i + 1;j < certs.length; j++)
+        if (certs[i].equals(certs[j]))
+          certs.splice(j, 1), j--;
+    return certs;
+  }
+});
+
+// node_modules/@sigstore/verify/dist/key/sct.js
+var require_sct2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifySCTs = verifySCTs;
+  var core_1 = require_dist6(), error_1 = require_error7(), trust_1 = require_trust();
+  function verifySCTs(cert, issuer, ctlogs) {
+    let extSCT, clone = cert.clone();
+    for (let i = 0;i < clone.extensions.length; i++) {
+      let ext = clone.extensions[i];
+      if (ext.subs[0].toOID() === core_1.EXTENSION_OID_SCT) {
+        extSCT = new core_1.X509SCTExtension(ext), clone.extensions.splice(i, 1);
+        break;
+      }
+    }
+    if (!extSCT)
+      return [];
+    if (extSCT.signedCertificateTimestamps.length === 0)
+      return [];
+    let preCert = new core_1.ByteStream, issuerId = core_1.crypto.digest("sha256", issuer.publicKey);
+    preCert.appendView(issuerId);
+    let tbs = clone.tbsCertificate.toDER();
+    return preCert.appendUint24(tbs.length), preCert.appendView(tbs), extSCT.signedCertificateTimestamps.map((sct) => {
+      if (!(0, trust_1.filterTLogAuthorities)(ctlogs, {
+        logID: sct.logID,
+        targetDate: sct.datetime
+      }).some((log) => sct.verify(preCert.buffer, log.publicKey)))
+        throw new error_1.VerificationError({
+          code: "CERTIFICATE_ERROR",
+          message: "SCT verification failed"
+        });
+      return sct.logID;
+    });
+  }
+});
+
+// node_modules/@sigstore/verify/dist/key/index.js
+var require_key3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifyPublicKey = verifyPublicKey;
+  exports.verifyCertificate = verifyCertificate;
+  var core_1 = require_dist6(), error_1 = require_error7(), certificate_1 = require_certificate(), sct_1 = require_sct2(), OID_FULCIO_ISSUER_V1 = "1.3.6.1.4.1.57264.1.1", OID_FULCIO_ISSUER_V2 = "1.3.6.1.4.1.57264.1.8";
+  function verifyPublicKey(hint, timestamps, trustMaterial) {
+    let key = trustMaterial.publicKey(hint);
+    return timestamps.forEach((timestamp) => {
+      if (!key.validFor(timestamp))
+        throw new error_1.VerificationError({
+          code: "PUBLIC_KEY_ERROR",
+          message: `Public key is not valid for timestamp: ${timestamp.toISOString()}`
+        });
+    }), { key: key.publicKey };
+  }
+  function verifyCertificate(leaf, timestamps, trustMaterial) {
+    (0, certificate_1.verifySigningCertificateProfile)(leaf);
+    let path = [];
+    return timestamps.forEach((timestamp) => {
+      path = (0, certificate_1.verifyCertificateChain)(timestamp, leaf, trustMaterial.certificateAuthorities, "code-signing");
+    }), {
+      scts: (0, sct_1.verifySCTs)(path[0], path[1], trustMaterial.ctlogs),
+      signer: getSigner(path[0])
+    };
+  }
+  function getSigner(cert) {
+    let issuer, issuerExtension = cert.extension(OID_FULCIO_ISSUER_V2);
+    if (issuerExtension)
+      issuer = issuerExtension.valueObj.subs?.[0]?.value.toString("ascii");
+    else
+      issuer = cert.extension(OID_FULCIO_ISSUER_V1)?.value.toString("ascii");
+    let oids = cert.extensions.map((ext) => ({
+      oid: { id: ext.subs[0].toOID().split(".").map(Number) },
+      value: ext.subs[ext.subs.length - 1].value
+    })), identity = {
+      extensions: { issuer },
+      subjectAlternativeName: cert.subjectAltName,
+      oids
+    };
+    return {
+      key: core_1.crypto.createPublicKey(cert.publicKey),
+      identity
+    };
+  }
+});
+
+// node_modules/@sigstore/verify/dist/policy.js
+var require_policy = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifySubjectAlternativeName = verifySubjectAlternativeName;
+  exports.verifyExtensions = verifyExtensions;
+  exports.verifyOIDs = verifyOIDs;
+  var error_1 = require_error7();
+  function verifySubjectAlternativeName(policyIdentity, signerIdentity) {
+    if (signerIdentity === void 0 || !signerIdentity.match(policyIdentity))
+      throw new error_1.PolicyError({
+        code: "UNTRUSTED_SIGNER_ERROR",
+        message: `certificate identity error - expected ${policyIdentity}, got ${signerIdentity}`
+      });
+  }
+  function verifyExtensions(policyExtensions, signerExtensions = {}) {
+    let key;
+    for (key in policyExtensions)
+      if (signerExtensions[key] !== policyExtensions[key])
+        throw new error_1.PolicyError({
+          code: "UNTRUSTED_SIGNER_ERROR",
+          message: `invalid certificate extension - expected ${key}=${policyExtensions[key]}, got ${key}=${signerExtensions[key]}`
+        });
+  }
+  function verifyOIDs(policyOIDs, signerOIDs = []) {
+    for (let policyOID of policyOIDs)
+      if (!signerOIDs.find((signerOID) => oidEquals(policyOID.oid?.id, signerOID.oid?.id) && (policyOID.value.equals(signerOID.value) || isFulcioV2OID(policyOID.oid?.id) && encodeUTF8String(policyOID.value).equals(signerOID.value)))) {
+        let oid = policyOID.oid?.id.join(".") ?? "<unknown>";
+        throw new error_1.PolicyError({
+          code: "UNTRUSTED_SIGNER_ERROR",
+          message: `invalid certificate extension - missing OID ${oid}`
+        });
+      }
+  }
+  function isFulcioV2OID(oid) {
+    let prefix = [1, 3, 6, 1, 4, 1, 57264, 1];
+    return oid !== void 0 && oid.length === prefix.length + 1 && prefix.every((part, index) => oid[index] === part) && oid[8] >= 8 && oid[8] <= 22;
+  }
+  function encodeUTF8String(value) {
+    let length = value.length, lengthBytes = [];
+    while (length > 0)
+      lengthBytes.unshift(length & 255), length = Math.floor(length / 256);
+    let encodedLength = value.length < 128 ? Buffer.from([value.length]) : Buffer.from([128 | lengthBytes.length, ...lengthBytes]);
+    return Buffer.concat([Buffer.from([12]), encodedLength, value]);
+  }
+  function oidEquals(a, b) {
+    if (a === void 0 || b === void 0)
+      return !1;
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+});
+
+// node_modules/@sigstore/verify/dist/timestamp/tsa.js
+var require_tsa = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifyRFC3161Timestamp = verifyRFC3161Timestamp;
+  var core_1 = require_dist6(), error_1 = require_error7(), certificate_1 = require_certificate(), trust_1 = require_trust();
+  function verifyRFC3161Timestamp(timestamp, data, timestampAuthorities) {
+    let signingTime = timestamp.signingTime;
+    timestampAuthorities = (0, trust_1.filterCertAuthorities)(timestampAuthorities, signingTime), timestampAuthorities = filterCAsBySerialAndIssuer(timestampAuthorities, {
+      serialNumber: timestamp.signerSerialNumber,
+      issuer: timestamp.signerIssuer
+    });
+    let verified = timestampAuthorities.find((ca) => {
+      try {
+        return verifyTimestampForCA(timestamp, data, ca), !0;
+      } catch (e) {
+        return !1;
+      }
+    });
+    if (!verified)
+      throw new error_1.VerificationError({
+        code: "TIMESTAMP_ERROR",
+        message: "timestamp could not be verified"
+      });
+    return verified;
+  }
+  function verifyTimestampForCA(timestamp, data, ca) {
+    let [leaf, ...cas] = ca.certChain, signingKey = core_1.crypto.createPublicKey(leaf.publicKey), signingTime = timestamp.signingTime;
+    try {
+      new certificate_1.CertificateChainVerifier({
+        untrustedCert: leaf,
+        trustedCerts: cas,
+        timestamp: signingTime,
+        purpose: "timestamping"
+      }).verify();
+    } catch (e) {
+      throw new error_1.VerificationError({
+        code: "TIMESTAMP_ERROR",
+        message: "invalid certificate chain"
+      });
+    }
+    timestamp.verify(data, signingKey);
+  }
+  function filterCAsBySerialAndIssuer(timestampAuthorities, criteria) {
+    return timestampAuthorities.filter((ca) => ca.certChain.length > 0 && core_1.crypto.bufferEqual(ca.certChain[0].serialNumber, criteria.serialNumber) && core_1.crypto.bufferEqual(ca.certChain[0].issuer, criteria.issuer));
+  }
+});
+
+// node_modules/@sigstore/verify/dist/timestamp/index.js
+var require_timestamp4 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.getTSATimestamp = getTSATimestamp;
+  exports.getTLogTimestamp = getTLogTimestamp;
+  var tsa_1 = require_tsa();
+  function getTSATimestamp(timestamp, data, timestampAuthorities) {
+    return {
+      type: "timestamp-authority",
+      uri: (0, tsa_1.verifyRFC3161Timestamp)(timestamp, data, timestampAuthorities).uri || "",
+      timestamp: timestamp.signingTime
+    };
+  }
+  function getTLogTimestamp(entry) {
+    if (!entry.inclusionPromise)
+      return;
+    return {
+      type: "transparency-log",
+      logID: entry.logId.keyId,
+      timestamp: new Date(Number(entry.integratedTime) * 1000)
+    };
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/verifier.js
+var require_verifier = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Signature = exports.Verifier = exports.PublicKey = void 0;
+  var sigstore_common_1 = require_sigstore_common();
+  exports.PublicKey = {
+    fromJSON(object) {
+      return { rawBytes: isSet(object.rawBytes) ? Buffer.from(bytesFromBase64(object.rawBytes)) : Buffer.alloc(0) };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.rawBytes.length !== 0)
+        obj.rawBytes = base64FromBytes(message.rawBytes);
+      return obj;
+    }
+  };
+  exports.Verifier = {
+    fromJSON(object) {
+      return {
+        verifier: isSet(object.publicKey) ? { $case: "publicKey", publicKey: exports.PublicKey.fromJSON(object.publicKey) } : isSet(object.x509Certificate) ? { $case: "x509Certificate", x509Certificate: sigstore_common_1.X509Certificate.fromJSON(object.x509Certificate) } : void 0,
+        keyDetails: isSet(object.keyDetails) ? (0, sigstore_common_1.publicKeyDetailsFromJSON)(object.keyDetails) : 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.verifier?.$case === "publicKey")
+        obj.publicKey = exports.PublicKey.toJSON(message.verifier.publicKey);
+      else if (message.verifier?.$case === "x509Certificate")
+        obj.x509Certificate = sigstore_common_1.X509Certificate.toJSON(message.verifier.x509Certificate);
+      if (message.keyDetails !== 0)
+        obj.keyDetails = (0, sigstore_common_1.publicKeyDetailsToJSON)(message.keyDetails);
+      return obj;
+    }
+  };
+  exports.Signature = {
+    fromJSON(object) {
+      return {
+        content: isSet(object.content) ? Buffer.from(bytesFromBase64(object.content)) : Buffer.alloc(0),
+        verifier: isSet(object.verifier) ? exports.Verifier.fromJSON(object.verifier) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.content.length !== 0)
+        obj.content = base64FromBytes(message.content);
+      if (message.verifier !== void 0)
+        obj.verifier = exports.Verifier.toJSON(message.verifier);
+      return obj;
+    }
+  };
+  function bytesFromBase64(b64) {
+    return Uint8Array.from(globalThis.Buffer.from(b64, "base64"));
+  }
+  function base64FromBytes(arr) {
+    return globalThis.Buffer.from(arr).toString("base64");
+  }
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/dsse.js
+var require_dsse3 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.DSSELogEntryV002 = exports.DSSERequestV002 = void 0;
+  var envelope_1 = require_envelope(), sigstore_common_1 = require_sigstore_common(), verifier_1 = require_verifier();
+  exports.DSSERequestV002 = {
+    fromJSON(object) {
+      return {
+        envelope: isSet(object.envelope) ? envelope_1.Envelope.fromJSON(object.envelope) : void 0,
+        verifiers: globalThis.Array.isArray(object?.verifiers) ? object.verifiers.map((e) => verifier_1.Verifier.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.envelope !== void 0)
+        obj.envelope = envelope_1.Envelope.toJSON(message.envelope);
+      if (message.verifiers?.length)
+        obj.verifiers = message.verifiers.map((e) => verifier_1.Verifier.toJSON(e));
+      return obj;
+    }
+  };
+  exports.DSSELogEntryV002 = {
+    fromJSON(object) {
+      return {
+        payloadHash: isSet(object.payloadHash) ? sigstore_common_1.HashOutput.fromJSON(object.payloadHash) : void 0,
+        signatures: globalThis.Array.isArray(object?.signatures) ? object.signatures.map((e) => verifier_1.Signature.fromJSON(e)) : []
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.payloadHash !== void 0)
+        obj.payloadHash = sigstore_common_1.HashOutput.toJSON(message.payloadHash);
+      if (message.signatures?.length)
+        obj.signatures = message.signatures.map((e) => verifier_1.Signature.toJSON(e));
+      return obj;
+    }
+  };
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/hashedrekord.js
+var require_hashedrekord = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.HashedRekordLogEntryV002 = exports.HashedRekordRequestV002 = void 0;
+  var sigstore_common_1 = require_sigstore_common(), verifier_1 = require_verifier();
+  exports.HashedRekordRequestV002 = {
+    fromJSON(object) {
+      return {
+        digest: isSet(object.digest) ? Buffer.from(bytesFromBase64(object.digest)) : Buffer.alloc(0),
+        signature: isSet(object.signature) ? verifier_1.Signature.fromJSON(object.signature) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.digest.length !== 0)
+        obj.digest = base64FromBytes(message.digest);
+      if (message.signature !== void 0)
+        obj.signature = verifier_1.Signature.toJSON(message.signature);
+      return obj;
+    }
+  };
+  exports.HashedRekordLogEntryV002 = {
+    fromJSON(object) {
+      return {
+        data: isSet(object.data) ? sigstore_common_1.HashOutput.fromJSON(object.data) : void 0,
+        signature: isSet(object.signature) ? verifier_1.Signature.fromJSON(object.signature) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.data !== void 0)
+        obj.data = sigstore_common_1.HashOutput.toJSON(message.data);
+      if (message.signature !== void 0)
+        obj.signature = verifier_1.Signature.toJSON(message.signature);
+      return obj;
+    }
+  };
+  function bytesFromBase64(b64) {
+    return Uint8Array.from(globalThis.Buffer.from(b64, "base64"));
+  }
+  function base64FromBytes(arr) {
+    return globalThis.Buffer.from(arr).toString("base64");
+  }
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/entry.js
+var require_entry = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.CreateEntryRequest = exports.Spec = exports.Entry = void 0;
+  var dsse_1 = require_dsse3(), hashedrekord_1 = require_hashedrekord();
+  exports.Entry = {
+    fromJSON(object) {
+      return {
+        kind: isSet(object.kind) ? globalThis.String(object.kind) : "",
+        apiVersion: isSet(object.apiVersion) ? globalThis.String(object.apiVersion) : "",
+        spec: isSet(object.spec) ? exports.Spec.fromJSON(object.spec) : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.kind !== "")
+        obj.kind = message.kind;
+      if (message.apiVersion !== "")
+        obj.apiVersion = message.apiVersion;
+      if (message.spec !== void 0)
+        obj.spec = exports.Spec.toJSON(message.spec);
+      return obj;
+    }
+  };
+  exports.Spec = {
+    fromJSON(object) {
+      return {
+        spec: isSet(object.hashedRekordV002) ? { $case: "hashedRekordV002", hashedRekordV002: hashedrekord_1.HashedRekordLogEntryV002.fromJSON(object.hashedRekordV002) } : isSet(object.dsseV002) ? { $case: "dsseV002", dsseV002: dsse_1.DSSELogEntryV002.fromJSON(object.dsseV002) } : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.spec?.$case === "hashedRekordV002")
+        obj.hashedRekordV002 = hashedrekord_1.HashedRekordLogEntryV002.toJSON(message.spec.hashedRekordV002);
+      else if (message.spec?.$case === "dsseV002")
+        obj.dsseV002 = dsse_1.DSSELogEntryV002.toJSON(message.spec.dsseV002);
+      return obj;
+    }
+  };
+  exports.CreateEntryRequest = {
+    fromJSON(object) {
+      return {
+        spec: isSet(object.hashedRekordRequestV002) ? {
+          $case: "hashedRekordRequestV002",
+          hashedRekordRequestV002: hashedrekord_1.HashedRekordRequestV002.fromJSON(object.hashedRekordRequestV002)
+        } : isSet(object.dsseRequestV002) ? { $case: "dsseRequestV002", dsseRequestV002: dsse_1.DSSERequestV002.fromJSON(object.dsseRequestV002) } : void 0
+      };
+    },
+    toJSON(message) {
+      let obj = {};
+      if (message.spec?.$case === "hashedRekordRequestV002")
+        obj.hashedRekordRequestV002 = hashedrekord_1.HashedRekordRequestV002.toJSON(message.spec.hashedRekordRequestV002);
+      else if (message.spec?.$case === "dsseRequestV002")
+        obj.dsseRequestV002 = dsse_1.DSSERequestV002.toJSON(message.spec.dsseRequestV002);
+      return obj;
+    }
+  };
+  function isSet(value) {
+    return value !== null && value !== void 0;
+  }
+});
+
+// node_modules/@sigstore/protobuf-specs/dist/rekor/v2/index.js
+var require_v2 = __commonJS(function(exports) {
+  var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable))
+      desc = { enumerable: !0, get: function() {
+        return m[k];
+      } };
+    Object.defineProperty(o, k2, desc);
+  } : function(o, m, k, k2) {
+    if (k2 === void 0)
+      k2 = k;
+    o[k2] = m[k];
+  }), __exportStar = exports && exports.__exportStar || function(m, exports2) {
+    for (var p in m)
+      if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p))
+        __createBinding(exports2, m, p);
+  };
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  __exportStar(require_dsse3(), exports);
+  __exportStar(require_entry(), exports);
+  __exportStar(require_hashedrekord(), exports);
+  __exportStar(require_verifier(), exports);
+});
+
+// node_modules/@sigstore/verify/dist/tlog/key.js
+var require_key4 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifyTLogKey = verifyTLogKey;
+  exports.rekorV1KeyToDER = rekorV1KeyToDER;
+  exports.rekorV2VerifierToDER = rekorV2VerifierToDER;
+  var core_1 = require_dist6(), error_1 = require_error7(), PEM_BLOCK = /[\r\n]*-----BEGIN ([A-Z0-9 ]+)-----\r?\n((?:[A-Za-z0-9+/=]+\r?\n)+)-----END \1-----/y, CERTIFICATE = "CERTIFICATE";
+  function verifyTLogKey(entryKey, signingKey) {
+    if (!entryKey || !compareKey(entryKey, signingKey))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "key mismatch"
+      });
+  }
+  function compareKey(entryKey, signingKey) {
+    switch (signingKey.$case) {
+      case "certificate":
+        return core_1.crypto.bufferEqual(entryKey, signingKey.certificate.root.toDER());
+      case "public-key":
+        try {
+          return core_1.crypto.createPublicKey(entryKey).equals(signingKey.key);
+        } catch {
+          return !1;
+        }
+    }
+  }
+  function rekorV1KeyToDER(value) {
+    if (!value)
+      return;
+    let text = Buffer.from(value, "base64").toString("utf8").trimEnd(), blocks = [];
+    PEM_BLOCK.lastIndex = 0;
+    while (PEM_BLOCK.lastIndex < text.length) {
+      let match = PEM_BLOCK.exec(text);
+      if (!match)
+        return;
+      blocks.push({
+        type: match[1],
+        der: Buffer.from(match[2].replace(/\s/g, ""), "base64")
+      });
+    }
+    if (blocks.length === 0 || blocks.length > 1 && blocks.some((b) => b.type !== CERTIFICATE))
+      return;
+    return blocks[0].der;
+  }
+  function rekorV2VerifierToDER(verifier) {
+    switch (verifier?.verifier?.$case) {
+      case "publicKey":
+        return verifier.verifier.publicKey.rawBytes;
+      case "x509Certificate":
+        return verifier.verifier.x509Certificate.rawBytes;
+      default:
+        return;
+    }
+  }
+});
+
+// node_modules/@sigstore/verify/dist/tlog/dsse.js
+var require_dsse4 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.DSSE_API_VERSION_V1 = void 0;
+  exports.verifyDSSETLogBody = verifyDSSETLogBody;
+  exports.verifyDSSETLogBodyV2 = verifyDSSETLogBodyV2;
+  var error_1 = require_error7(), key_1 = require_key4();
+  exports.DSSE_API_VERSION_V1 = "0.0.1";
+  function verifyDSSETLogBody(tlogEntry, content, signingKey) {
+    switch (tlogEntry.apiVersion) {
+      case exports.DSSE_API_VERSION_V1:
+        return verifyDSSE001TLogBody(tlogEntry, content, signingKey);
+      default:
+        throw new error_1.VerificationError({
+          code: "TLOG_BODY_ERROR",
+          message: `unsupported dsse version: ${tlogEntry.apiVersion}`
+        });
+    }
+  }
+  function verifyDSSETLogBodyV2(tlogEntry, content, signingKey) {
+    let spec = tlogEntry.spec?.spec;
+    if (!spec)
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "missing dsse spec"
+      });
+    switch (spec.$case) {
+      case "dsseV002":
+        return verifyDSSE002TLogBody(spec.dsseV002, content, signingKey);
+      default:
+        throw new error_1.VerificationError({
+          code: "TLOG_BODY_ERROR",
+          message: `unsupported version: ${spec.$case}`
+        });
+    }
+  }
+  function verifyDSSE001TLogBody(tlogEntry, content, signingKey) {
+    if (tlogEntry.spec.signatures?.length !== 1)
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "signature count mismatch"
+      });
+    let tlogSig = tlogEntry.spec.signatures[0].signature;
+    if (!content.compareSignature(Buffer.from(tlogSig, "base64")))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "tlog entry signature mismatch"
+      });
+    let tlogHash = tlogEntry.spec.payloadHash?.value || "";
+    if (!content.compareDigest(Buffer.from(tlogHash, "hex")))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "DSSE payload hash mismatch"
+      });
+    (0, key_1.verifyTLogKey)((0, key_1.rekorV1KeyToDER)(tlogEntry.spec.signatures[0].verifier), signingKey);
+  }
+  function verifyDSSE002TLogBody(spec, content, signingKey) {
+    if (spec.signatures?.length !== 1)
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "signature count mismatch"
+      });
+    let tlogSig = spec.signatures[0].content;
+    if (!content.compareSignature(tlogSig))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "tlog entry signature mismatch"
+      });
+    let tlogHash = spec.payloadHash?.digest || Buffer.from("");
+    if (!content.compareDigest(tlogHash))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "DSSE payload hash mismatch"
+      });
+    (0, key_1.verifyTLogKey)((0, key_1.rekorV2VerifierToDER)(spec.signatures[0].verifier), signingKey);
+  }
+});
+
+// node_modules/@sigstore/verify/dist/tlog/hashedrekord.js
+var require_hashedrekord2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.HASHEDREKORD_API_VERSION_V1 = void 0;
+  exports.verifyHashedRekordTLogBody = verifyHashedRekordTLogBody;
+  exports.verifyHashedRekordTLogBodyV2 = verifyHashedRekordTLogBodyV2;
+  var error_1 = require_error7(), key_1 = require_key4();
+  exports.HASHEDREKORD_API_VERSION_V1 = "0.0.1";
+  function verifyHashedRekordTLogBody(tlogEntry, content, signingKey) {
+    switch (tlogEntry.apiVersion) {
+      case exports.HASHEDREKORD_API_VERSION_V1:
+        return verifyHashedrekord001TLogBody(tlogEntry, content, signingKey);
+      default:
+        throw new error_1.VerificationError({
+          code: "TLOG_BODY_ERROR",
+          message: `unsupported hashedrekord version: ${tlogEntry.apiVersion}`
+        });
+    }
+  }
+  function verifyHashedRekordTLogBodyV2(tlogEntry, content, signingKey) {
+    let spec = tlogEntry.spec?.spec;
+    if (!spec)
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "missing dsse spec"
+      });
+    switch (spec.$case) {
+      case "hashedRekordV002":
+        return verifyHashedrekord002TLogBody(spec.hashedRekordV002, content, signingKey);
+      default:
+        throw new error_1.VerificationError({
+          code: "TLOG_BODY_ERROR",
+          message: `unsupported version: ${spec.$case}`
+        });
+    }
+  }
+  function verifyHashedrekord001TLogBody(tlogEntry, content, signingKey) {
+    let tlogSig = tlogEntry.spec.signature.content || "";
+    if (!content.compareSignature(Buffer.from(tlogSig, "base64")))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "signature mismatch"
+      });
+    let tlogDigest = tlogEntry.spec.data.hash?.value || "";
+    if (!content.compareSignedDigest(Buffer.from(tlogDigest, "hex")))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "digest mismatch"
+      });
+    (0, key_1.verifyTLogKey)((0, key_1.rekorV1KeyToDER)(tlogEntry.spec.signature.publicKey?.content), signingKey);
+  }
+  function verifyHashedrekord002TLogBody(spec, content, signingKey) {
+    let tlogSig = spec.signature?.content || Buffer.from("");
+    if (!content.compareSignature(tlogSig))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "signature mismatch"
+      });
+    let tlogHash = spec.data?.digest || Buffer.from("");
+    if (!content.compareSignedDigest(tlogHash))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "digest mismatch"
+      });
+    (0, key_1.verifyTLogKey)((0, key_1.rekorV2VerifierToDER)(spec.signature?.verifier), signingKey);
+  }
+});
+
+// node_modules/@sigstore/verify/dist/tlog/intoto.js
+var require_intoto = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifyIntotoTLogBody = verifyIntotoTLogBody;
+  var error_1 = require_error7(), key_1 = require_key4();
+  function verifyIntotoTLogBody(tlogEntry, content, signingKey) {
+    switch (tlogEntry.apiVersion) {
+      case "0.0.2":
+        return verifyIntoto002TLogBody(tlogEntry, content, signingKey);
+      default:
+        throw new error_1.VerificationError({
+          code: "TLOG_BODY_ERROR",
+          message: `unsupported intoto version: ${tlogEntry.apiVersion}`
+        });
+    }
+  }
+  function verifyIntoto002TLogBody(tlogEntry, content, signingKey) {
+    if (tlogEntry.spec.content.envelope.signatures?.length !== 1)
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "signature count mismatch"
+      });
+    let tlogSig = base64Decode(tlogEntry.spec.content.envelope.signatures[0].sig);
+    if (!content.compareSignature(Buffer.from(tlogSig, "base64")))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "tlog entry signature mismatch"
+      });
+    let tlogHash = tlogEntry.spec.content.payloadHash?.value || "";
+    if (!content.compareDigest(Buffer.from(tlogHash, "hex")))
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "DSSE payload hash mismatch"
+      });
+    (0, key_1.verifyTLogKey)((0, key_1.rekorV1KeyToDER)(tlogEntry.spec.content.envelope.signatures[0].publicKey), signingKey);
+  }
+  function base64Decode(str) {
+    return Buffer.from(str, "base64").toString("utf-8");
+  }
+});
+
+// node_modules/@sigstore/verify/dist/tlog/checkpoint.js
+var require_checkpoint = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.LogCheckpoint = void 0;
+  exports.verifyCheckpoint = verifyCheckpoint;
+  var core_1 = require_dist6(), error_1 = require_error7(), CHECKPOINT_SEPARATOR = `
+
+`, SIGNATURE_REGEX = /\u2014 (\S+) (\S+)\n/g, MAX_CHECKPOINT_SIGNATURES = 100;
+  function verifyCheckpoint(entry, tlogs) {
+    let inclusionProof = entry.inclusionProof, signedNote = SignedNote.fromString(inclusionProof.checkpoint.envelope), checkpoint = LogCheckpoint.fromString(signedNote.note);
+    if (!verifySignedNote(signedNote, tlogs))
+      throw new error_1.VerificationError({
+        code: "TLOG_INCLUSION_PROOF_ERROR",
+        message: "invalid checkpoint signature"
+      });
+    return checkpoint;
+  }
+  function verifySignedNote(signedNote, tlogs) {
+    let data = Buffer.from(signedNote.note, "utf-8"), checked = /* @__PURE__ */ new Set;
+    for (let signature of signedNote.signatures) {
+      let tlog = tlogs.find((tlog) => core_1.crypto.bufferEqual(tlog.logID.subarray(0, 4), signature.keyHint) && tlog.baseURL.includes(signature.name));
+      if (!tlog || checked.has(tlog))
+        continue;
+      if (!core_1.crypto.verify(data, tlog.publicKey, signature.signature))
+        return !1;
+      checked.add(tlog);
+    }
+    return checked.size > 0;
+  }
+
+  class SignedNote {
+    note;
+    signatures;
+    constructor(note, signatures) {
+      this.note = note, this.signatures = signatures;
+    }
+    static fromString(envelope) {
+      if (!envelope.includes(CHECKPOINT_SEPARATOR))
+        throw new error_1.VerificationError({
+          code: "TLOG_INCLUSION_PROOF_ERROR",
+          message: "missing checkpoint separator"
+        });
+      let split = envelope.indexOf(CHECKPOINT_SEPARATOR), header = envelope.slice(0, split + 1), data = envelope.slice(split + CHECKPOINT_SEPARATOR.length), signatures = [];
+      for (let [, name, signature] of data.matchAll(SIGNATURE_REGEX)) {
+        if (signatures.length >= MAX_CHECKPOINT_SIGNATURES)
+          throw new error_1.VerificationError({
+            code: "TLOG_INCLUSION_PROOF_ERROR",
+            message: "too many checkpoint signatures"
+          });
+        let sigBytes = Buffer.from(signature, "base64");
+        if (sigBytes.length < 5)
+          throw new error_1.VerificationError({
+            code: "TLOG_INCLUSION_PROOF_ERROR",
+            message: "malformed checkpoint signature"
+          });
+        signatures.push({
+          name,
+          keyHint: sigBytes.subarray(0, 4),
+          signature: sigBytes.subarray(4)
+        });
+      }
+      if (signatures.length === 0)
+        throw new error_1.VerificationError({
+          code: "TLOG_INCLUSION_PROOF_ERROR",
+          message: "no signatures found in checkpoint"
+        });
+      return new SignedNote(header, signatures);
+    }
+  }
+
+  class LogCheckpoint {
+    origin;
+    logSize;
+    logHash;
+    rest;
+    constructor(origin, logSize, logHash, rest) {
+      this.origin = origin, this.logSize = logSize, this.logHash = logHash, this.rest = rest;
+    }
+    static fromString(note) {
+      let lines = note.trimEnd().split(`
+`);
+      if (lines.length < 3)
+        throw new error_1.VerificationError({
+          code: "TLOG_INCLUSION_PROOF_ERROR",
+          message: "too few lines in checkpoint header"
+        });
+      let origin = lines[0], logSize;
+      try {
+        logSize = BigInt(lines[1]);
+      } catch {
+        throw new error_1.VerificationError({
+          code: "TLOG_INCLUSION_PROOF_ERROR",
+          message: "invalid checkpoint log size"
+        });
+      }
+      let rootHash = Buffer.from(lines[2], "base64"), rest = lines.slice(3);
+      return new LogCheckpoint(origin, logSize, rootHash, rest);
+    }
+  }
+  exports.LogCheckpoint = LogCheckpoint;
+});
+
+// node_modules/@sigstore/verify/dist/tlog/merkle.js
+var require_merkle = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifyMerkleInclusion = verifyMerkleInclusion;
+  var core_1 = require_dist6(), error_1 = require_error7(), RFC6962_LEAF_HASH_PREFIX = Buffer.from([0]), RFC6962_NODE_HASH_PREFIX = Buffer.from([1]);
+  function verifyMerkleInclusion(entry, checkpoint) {
+    let inclusionProof = entry.inclusionProof, logIndex;
+    try {
+      logIndex = BigInt(inclusionProof.logIndex);
+    } catch {
+      throw new error_1.VerificationError({
+        code: "TLOG_INCLUSION_PROOF_ERROR",
+        message: "invalid inclusion proof log index"
+      });
+    }
+    let treeSize = BigInt(checkpoint.logSize);
+    if (logIndex < 0n || logIndex >= treeSize)
+      throw new error_1.VerificationError({
+        code: "TLOG_INCLUSION_PROOF_ERROR",
+        message: `invalid index: ${logIndex}`
+      });
+    let { inner, border } = decompInclProof(logIndex, treeSize);
+    if (inclusionProof.hashes.length !== inner + border)
+      throw new error_1.VerificationError({
+        code: "TLOG_INCLUSION_PROOF_ERROR",
+        message: "invalid hash count"
+      });
+    let innerHashes = inclusionProof.hashes.slice(0, inner), borderHashes = inclusionProof.hashes.slice(inner), leafHash = hashLeaf(entry.canonicalizedBody), calculatedHash = chainBorderRight(chainInner(leafHash, innerHashes, logIndex), borderHashes);
+    if (!core_1.crypto.bufferEqual(calculatedHash, checkpoint.logHash))
+      throw new error_1.VerificationError({
+        code: "TLOG_INCLUSION_PROOF_ERROR",
+        message: "calculated root hash does not match inclusion proof"
+      });
+  }
+  function decompInclProof(index, size) {
+    let inner = innerProofSize(index, size), border = onesCount(index >> BigInt(inner));
+    return { inner, border };
+  }
+  function chainInner(seed, hashes, index) {
+    return hashes.reduce((acc, h, i) => {
+      if (index >> BigInt(i) & BigInt(1))
+        return hashChildren(h, acc);
+      else
+        return hashChildren(acc, h);
+    }, seed);
+  }
+  function chainBorderRight(seed, hashes) {
+    return hashes.reduce((acc, h) => hashChildren(h, acc), seed);
+  }
+  function innerProofSize(index, size) {
+    return bitLength(index ^ size - BigInt(1));
+  }
+  function onesCount(num) {
+    return num.toString(2).split("1").length - 1;
+  }
+  function bitLength(n) {
+    if (n === 0n)
+      return 0;
+    return n.toString(2).length;
+  }
+  function hashChildren(left, right) {
+    return core_1.crypto.digest("sha256", RFC6962_NODE_HASH_PREFIX, left, right);
+  }
+  function hashLeaf(leaf) {
+    return core_1.crypto.digest("sha256", RFC6962_LEAF_HASH_PREFIX, leaf);
+  }
+});
+
+// node_modules/@sigstore/verify/dist/tlog/set.js
+var require_set = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifyTLogSET = verifyTLogSET;
+  var core_1 = require_dist6(), error_1 = require_error7(), trust_1 = require_trust();
+  function verifyTLogSET(entry, tlogs) {
+    if (!(0, trust_1.filterTLogAuthorities)(tlogs, {
+      logID: entry.logId.keyId,
+      targetDate: new Date(Number(entry.integratedTime) * 1000)
+    }).some((tlog) => {
+      let payload = toVerificationPayload(entry), data = Buffer.from(core_1.json.canonicalize(payload), "utf8"), signature = entry.inclusionPromise.signedEntryTimestamp;
+      return core_1.crypto.verify(data, tlog.publicKey, signature);
+    }))
+      throw new error_1.VerificationError({
+        code: "TLOG_INCLUSION_PROMISE_ERROR",
+        message: "inclusion promise could not be verified"
+      });
+  }
+  function toVerificationPayload(entry) {
+    let { integratedTime, logIndex, logId, canonicalizedBody } = entry;
+    return {
+      body: canonicalizedBody.toString("base64"),
+      integratedTime: Number(integratedTime),
+      logIndex: Number(logIndex),
+      logID: logId.keyId.toString("hex")
+    };
+  }
+});
+
+// node_modules/@sigstore/verify/dist/tlog/index.js
+var require_tlog = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.verifyTLogBody = verifyTLogBody;
+  exports.verifyTLogInclusion = verifyTLogInclusion;
+  var v2_1 = require_v2(), error_1 = require_error7(), dsse_1 = require_dsse4(), hashedrekord_1 = require_hashedrekord2(), intoto_1 = require_intoto(), checkpoint_1 = require_checkpoint(), merkle_1 = require_merkle(), set_1 = require_set();
+  function verifyTLogBody(entry, sigContent, signingKey) {
+    let { kind, version } = entry.kindVersion, body;
+    try {
+      body = JSON.parse(entry.canonicalizedBody.toString("utf8"));
+    } catch {
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: "invalid canonicalized body"
+      });
+    }
+    if (kind !== body.kind || version !== body.apiVersion)
+      throw new error_1.VerificationError({
+        code: "TLOG_BODY_ERROR",
+        message: `kind/version mismatch - expected: ${kind}/${version}, received: ${body.kind}/${body.apiVersion}`
+      });
+    switch (kind) {
+      case "dsse":
+        if (version == dsse_1.DSSE_API_VERSION_V1)
+          return (0,dsse_1.verifyDSSETLogBody)(body, sigContent, signingKey);
+        else {
+          let entryRekorV2 = v2_1.Entry.fromJSON(body);
+          return (0,dsse_1.verifyDSSETLogBodyV2)(entryRekorV2, sigContent, signingKey);
+        }
+      case "intoto":
+        return (0,intoto_1.verifyIntotoTLogBody)(body, sigContent, signingKey);
+      case "hashedrekord":
+        if (version == hashedrekord_1.HASHEDREKORD_API_VERSION_V1)
+          return (0,hashedrekord_1.verifyHashedRekordTLogBody)(body, sigContent, signingKey);
+        else {
+          let entryRekorV2 = v2_1.Entry.fromJSON(body);
+          return (0,hashedrekord_1.verifyHashedRekordTLogBodyV2)(entryRekorV2, sigContent, signingKey);
+        }
+      default:
+        throw new error_1.VerificationError({
+          code: "TLOG_BODY_ERROR",
+          message: `unsupported kind: ${kind}`
+        });
+    }
+  }
+  function verifyTLogInclusion(entry, tlogAuthorities) {
+    let inclusionVerified = !1;
+    if (isTLogEntryWithInclusionPromise(entry))
+      (0, set_1.verifyTLogSET)(entry, tlogAuthorities), inclusionVerified = !0;
+    if (isTLogEntryWithInclusionProof(entry)) {
+      let matchingAuthorities = tlogAuthorities.filter((tlog) => tlog.logID.equals(entry.logId.keyId)), checkpoint = (0, checkpoint_1.verifyCheckpoint)(entry, matchingAuthorities);
+      (0, merkle_1.verifyMerkleInclusion)(entry, checkpoint), inclusionVerified = !0;
+    }
+    if (!inclusionVerified)
+      throw new error_1.VerificationError({
+        code: "TLOG_MISSING_INCLUSION_ERROR",
+        message: "inclusion could not be verified"
+      });
+    return;
+  }
+  function isTLogEntryWithInclusionPromise(entry) {
+    return entry.inclusionPromise !== void 0;
+  }
+  function isTLogEntryWithInclusionProof(entry) {
+    return entry.inclusionProof !== void 0;
+  }
+});
+
+// node_modules/@sigstore/verify/dist/verifier.js
+var require_verifier2 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Verifier = void 0;
+  var util_1 = __require("util"), error_1 = require_error7(), key_1 = require_key3(), policy_1 = require_policy(), timestamp_1 = require_timestamp4(), tlog_1 = require_tlog(), MAX_TLOG_ENTRIES = 32, MAX_TSA_TIMESTAMPS = 32;
+
+  class Verifier {
+    trustMaterial;
+    options;
+    constructor(trustMaterial, options = {}) {
+      this.trustMaterial = trustMaterial, this.options = {
+        ctlogThreshold: options.ctlogThreshold ?? 1,
+        tlogThreshold: options.tlogThreshold ?? 1,
+        timestampThreshold: options.timestampThreshold ?? options.tsaThreshold ?? 1,
+        tsaThreshold: 0
+      };
+    }
+    verify(entity, policy) {
+      this.verifyLimits(entity);
+      let timestamps = this.verifyTimestamps(entity), signer = this.verifySigningKey(entity, timestamps);
+      if (this.verifyTLogs(entity, signer), this.verifySignature(entity, signer), policy)
+        this.verifyPolicy(policy, signer.identity || {});
+      return signer;
+    }
+    verifyLimits({ tlogEntries, timestamps }) {
+      let tlogTimestamps = timestamps.filter((t) => t.$case === "transparency-log");
+      if (tlogEntries.length > MAX_TLOG_ENTRIES || tlogTimestamps.length > MAX_TLOG_ENTRIES)
+        throw new error_1.VerificationError({
+          code: "TLOG_ERROR",
+          message: `too many tlog entries (max ${MAX_TLOG_ENTRIES})`
+        });
+      let tsaTimestamps = timestamps.flatMap((t) => t.$case === "timestamp-authority" ? [t.timestamp] : []);
+      if (tsaTimestamps.length > MAX_TSA_TIMESTAMPS)
+        throw new error_1.VerificationError({
+          code: "TIMESTAMP_ERROR",
+          message: `too many signed timestamps (max ${MAX_TSA_TIMESTAMPS})`
+        });
+      if (containsDupes(tsaTimestamps.map((t) => t.root.toDER())))
+        throw new error_1.VerificationError({
+          code: "TIMESTAMP_ERROR",
+          message: "duplicate timestamp"
+        });
+    }
+    verifyTimestamps(entity) {
+      let timestamps = [];
+      for (let timestamp of entity.timestamps)
+        switch (timestamp.$case) {
+          case "timestamp-authority":
+            timestamps.push((0, timestamp_1.getTSATimestamp)(timestamp.timestamp, entity.signature.signature, this.trustMaterial.timestampAuthorities));
+            break;
+          case "transparency-log": {
+            let result = (0, timestamp_1.getTLogTimestamp)(timestamp.tlogEntry);
+            if (result)
+              timestamps.push(result);
+            break;
+          }
+        }
+      if (containsDupes(timestamps))
+        throw new error_1.VerificationError({
+          code: "TIMESTAMP_ERROR",
+          message: "duplicate timestamp"
+        });
+      let distinctTimestamps = timestamps.filter((timestamp, index) => !timestamps.slice(0, index).some((other) => {
+        if (timestamp.type === "timestamp-authority" && other.type === "timestamp-authority")
+          return timestamp.uri === other.uri;
+        if (timestamp.type === "transparency-log" && other.type === "transparency-log")
+          return timestamp.logID.equals(other.logID);
+        return !1;
+      }));
+      if (distinctTimestamps.length < this.options.timestampThreshold)
+        throw new error_1.VerificationError({
+          code: "TIMESTAMP_ERROR",
+          message: `expected ${this.options.timestampThreshold} timestamps, got ${distinctTimestamps.length}`
+        });
+      return timestamps.map((t) => t.timestamp);
+    }
+    verifySigningKey({ key }, timestamps) {
+      switch (key.$case) {
+        case "public-key":
+          return (0,key_1.verifyPublicKey)(key.hint, timestamps, this.trustMaterial);
+        case "certificate": {
+          let result = (0, key_1.verifyCertificate)(key.certificate, timestamps, this.trustMaterial);
+          if (containsDupes(result.scts))
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: "duplicate SCT"
+            });
+          if (result.scts.length < this.options.ctlogThreshold)
+            throw new error_1.VerificationError({
+              code: "CERTIFICATE_ERROR",
+              message: `expected ${this.options.ctlogThreshold} SCTs, got ${result.scts.length}`
+            });
+          return result.signer;
+        }
+      }
+    }
+    verifyTLogs({ signature: content, key, tlogEntries }, signer) {
+      let entryIDs = tlogEntries.map((entry) => ({
+        logID: entry.logId.keyId,
+        body: entry.canonicalizedBody
+      })), signingKey = key.$case === "certificate" ? { $case: "certificate", certificate: key.certificate } : { $case: "public-key", key: signer.key };
+      if (containsDupes(entryIDs))
+        throw new error_1.VerificationError({
+          code: "TLOG_ERROR",
+          message: "duplicate tlog entry"
+        });
+      if (tlogEntries.forEach((entry) => {
+        (0, tlog_1.verifyTLogInclusion)(entry, this.trustMaterial.tlogs), (0, tlog_1.verifyTLogBody)(entry, content, signingKey);
+      }), entryIDs.length < this.options.tlogThreshold)
+        throw new error_1.VerificationError({
+          code: "TLOG_ERROR",
+          message: `expected ${this.options.tlogThreshold} tlog entries, got ${entryIDs.length}`
+        });
+    }
+    verifySignature(entity, signer) {
+      if (!entity.signature.verifySignature(signer.key))
+        throw new error_1.VerificationError({
+          code: "SIGNATURE_ERROR",
+          message: "signature verification failed"
+        });
+    }
+    verifyPolicy(policy, identity) {
+      if (policy.subjectAlternativeName)
+        (0, policy_1.verifySubjectAlternativeName)(policy.subjectAlternativeName, identity.subjectAlternativeName);
+      if (policy.extensions)
+        (0, policy_1.verifyExtensions)(policy.extensions, identity.extensions);
+      if (policy.oids)
+        (0, policy_1.verifyOIDs)(policy.oids, identity.oids);
+    }
+  }
+  exports.Verifier = Verifier;
+  function containsDupes(arr) {
+    for (let i = 0;i < arr.length; i++)
+      for (let j = i + 1;j < arr.length; j++)
+        if ((0, util_1.isDeepStrictEqual)(arr[i], arr[j]))
+          return !0;
+    return !1;
+  }
+});
+
+// node_modules/@sigstore/verify/dist/index.js
+var require_dist7 = __commonJS(function(exports) {
+  Object.defineProperty(exports, "__esModule", { value: !0 });
+  exports.Verifier = exports.toTrustMaterial = exports.VerificationError = exports.PolicyError = exports.toSignedEntity = void 0;
+  var bundle_1 = require_bundle2();
+  Object.defineProperty(exports, "toSignedEntity", { enumerable: !0, get: function() {
+    return bundle_1.toSignedEntity;
+  } });
+  var error_1 = require_error7();
+  Object.defineProperty(exports, "PolicyError", { enumerable: !0, get: function() {
+    return error_1.PolicyError;
+  } });
+  Object.defineProperty(exports, "VerificationError", { enumerable: !0, get: function() {
+    return error_1.VerificationError;
+  } });
+  var trust_1 = require_trust();
+  Object.defineProperty(exports, "toTrustMaterial", { enumerable: !0, get: function() {
+    return trust_1.toTrustMaterial;
+  } });
+  var verifier_1 = require_verifier2();
+  Object.defineProperty(exports, "Verifier", { enumerable: !0, get: function() {
+    return verifier_1.Verifier;
+  } });
+});
+
 // node_modules/@actions/core/lib/command.js
 import * as os from "os";
 
@@ -17066,6 +25999,9 @@ function debug(message) {
 function error(message, properties = {}) {
   issueCommand("error", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
+function warning(message, properties = {}) {
+  issueCommand("warning", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+}
 function info(message) {
   process.stdout.write(message + os4.EOL);
 }
@@ -17891,15 +26827,15 @@ function isPlainObject2(value) {
 }
 var noop = () => "";
 async function fetchWrapper(requestOptions) {
-  let fetch = requestOptions.request?.fetch || globalThis.fetch;
-  if (!fetch)
+  let fetch2 = requestOptions.request?.fetch || globalThis.fetch;
+  if (!fetch2)
     throw Error("fetch is not set. Please pass a fetch implementation as new Octokit({ request: { fetch }}). Learn more at https://github.com/octokit/octokit.js/#fetch-missing");
   let log = requestOptions.request?.log || console, parseSuccessResponseBody = requestOptions.request?.parseSuccessResponseBody !== !1, body = isPlainObject2(requestOptions.body) || Array.isArray(requestOptions.body) ? JSONStringify(requestOptions.body) : requestOptions.body, requestHeaders = Object.fromEntries(Object.entries(requestOptions.headers).map(([name, value]) => [
     name,
     String(value)
   ])), fetchResponse;
   try {
-    fetchResponse = await fetch(requestOptions.url, {
+    fetchResponse = await fetch2(requestOptions.url, {
       method: requestOptions.method,
       body,
       redirect: requestOptions.request?.redirect,
@@ -20693,7 +29629,9 @@ var context = new Context, baseUrl = getApiBaseUrl(), defaults = {
 var context2 = new Context;
 
 // src/config.ts
-import path5 from "path";
+import path6 from "path";
+import os5 from "os";
+import { randomUUID as randomUUID2 } from "crypto";
 import { promises as fs3, constants as constants3 } from "fs";
 
 // node_modules/@actions/tool-cache/lib/tool-cache.js
@@ -20866,17 +29804,92 @@ function _getGlobal(key, defaultValue) {
 
 // src/util.ts
 var issueUrl = ({ title }) => `https://github.com/DonIsaac/zlint/issues/new?assignees=&labels=C-bug&projects=&template=bug_report.md&title=${title}`;
+async function githubApi(endpoint, token) {
+  let url = `https://api.github.com/repos/DonIsaac/zlint/${endpoint}`, res = await fetch(url, {
+    headers: {
+      accept: "application/vnd.github+json",
+      ...token && { authorization: `Bearer ${token}` }
+    }
+  });
+  if (res.status === 404)
+    return null;
+  if (!res.ok)
+    throw Error(`GET ${url} failed: ${res.status}`);
+  return await res.json();
+}
+
+// src/verify.ts
+var import_bundle = __toESM(require_dist2(), 1), import_tuf = __toESM(require_dist5(), 1), import_verify = __toESM(require_dist7(), 1);
+import { createHash } from "crypto";
+import { createReadStream } from "fs";
+import path5 from "path";
+class VerificationError extends Error {
+  constructor(message) {
+    super(message), this.name = "VerificationError";
+  }
+}
+async function sha256File(file) {
+  let hash = createHash("sha256");
+  for await (let chunk of createReadStream(file))
+    hash.update(chunk);
+  return hash.digest("hex");
+}
+function verifyDigest(actual, published) {
+  if (published !== `sha256:${actual}`)
+    throw new VerificationError(`Downloaded binary has sha256:${actual}, but the release says ${published}.`);
+}
+function signerPolicy(tag) {
+  let san = `https://github.com/DonIsaac/zlint/.github/workflows/release.yaml@refs/tags/${tag}`;
+  return {
+    subjectAlternativeName: new RegExp(`^${san.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
+    extensions: { issuer: "https://token.actions.githubusercontent.com" },
+    oids: [
+      {
+        oid: { id: [1, 3, 6, 1, 4, 1, 57264, 1, 15] },
+        value: Buffer.from("881112315")
+      }
+    ]
+  };
+}
+async function verifyAttestation(digest, tag, token, tmp) {
+  let bundles = (await githubApi(`attestations/sha256:${digest}`, token))?.attestations.map((a) => a.bundle) ?? [];
+  if (bundles.length === 0)
+    throw new VerificationError(`No GitHub attestation found for sha256:${digest}.`);
+  let root = await import_tuf.getTrustedRoot({
+    cachePath: path5.join(tmp, "zlint-action", "sigstore-tuf")
+  }), verifier = new import_verify.Verifier(import_verify.toTrustMaterial(root)), policy = signerPolicy(tag), errors = [];
+  for (let json of bundles)
+    try {
+      let bundle = import_bundle.bundleFromJSON(json), signer = verifier.verify(import_verify.toSignedEntity(bundle), policy);
+      if (bundle.content.$case !== "dsseEnvelope")
+        throw Error("bundle has no DSSE envelope");
+      if (!JSON.parse(bundle.content.dsseEnvelope.payload.toString()).subject?.some((s) => s.digest?.sha256 === digest))
+        throw Error(`attestation is not for sha256:${digest}`);
+      return signer.identity?.subjectAlternativeName ?? "unknown";
+    } catch (e) {
+      errors.push(e instanceof Error ? e.message : String(e));
+    }
+  throw new VerificationError(`No valid attestation from DonIsaac/zlint's ${tag} release workflow for sha256:${digest}:
+${errors.join(`
+`)}`);
+}
 
 // src/config.ts
 async function getConfig() {
   startGroup("Configuring ZLint");
   try {
-    let { binary, version: versionArg, diffOnly } = getInput2();
+    let {
+      binary,
+      version: versionArg,
+      diffOnly,
+      token,
+      verify
+    } = getInput2();
     if (binary)
-      return info(`Using existing binary at '${binary}'`), binary = path5.resolve(binary), await verifyExistingBinary(binary), info("Binary found"), { binary, diffOnly };
+      return info(`Using existing binary at '${binary}'`), binary = path6.resolve(binary), await verifyExistingBinary(binary), info("Binary found"), { binary, diffOnly };
     let version = verifyVersion(versionArg);
     return {
-      binary: await downloadBinary(version),
+      binary: await downloadBinary(version, token, verify),
       diffOnly
     };
   } finally {
@@ -20886,13 +29899,35 @@ async function getConfig() {
 var getInput2 = () => ({
   binary: getInput("binary"),
   version: getInput("version") || "latest",
-  diffOnly: isYes(getInput("diff-only"))
+  diffOnly: isYes(getInput("diff-only")),
+  token: getInput("github-token"),
+  verify: getInput("verify").toLowerCase() !== "false"
 }), yes = /* @__PURE__ */ new Set(["yes", "y", "true", "1"]), isYes = (opt) => Boolean(opt) && yes.has(opt.toLowerCase());
-async function downloadBinary(version) {
-  let { os, arch } = getOsAndArch(), url = `https://github.com/DonIsaac/zlint/releases/${version === "latest" ? "latest/download" : `download/${version}`}/zlint-${os}-${arch}?source=github-actions`;
+async function downloadBinary(version, token, verify) {
+  let assetName = getAssetName(), release = await githubApi(version === "latest" ? "releases/latest" : `releases/tags/${version}`, token);
+  if (!release)
+    throw new ConfigError(`ZLint ${version} does not exist.`);
+  let tag = release.tag_name, asset = release.assets.find((a) => a.name === assetName);
+  if (!asset)
+    throw new ConfigError(`ZLint ${tag} has no '${assetName}' binary.`);
+  let url = `https://github.com/DonIsaac/zlint/releases/download/${tag}/${assetName}?source=github-actions`;
   info(`Downloading ZLint binary from ${url}`);
-  let bin = await downloadTool(url);
+  let tmp = process.env.RUNNER_TEMP || os5.tmpdir(), bin = await downloadTool(url, path6.join(tmp, randomUUID2(), assetName));
+  if (verify) {
+    let digest = await sha256File(bin);
+    if (asset.digest)
+      verifyDigest(digest, asset.digest);
+    else
+      warning(`${tag} has no published digest for ${assetName}.`);
+    let signer = await verifyAttestation(digest, tag, token, tmp);
+    info(`Verified sha256:${digest}, attested by ${signer}`);
+  } else
+    warning("Skipping ZLint binary verification.");
   return await fs3.chmod(bin, 493), bin;
+}
+function getAssetName(platform = process.platform, cpuArch = process.arch) {
+  let { os, arch } = getOsAndArch(platform, cpuArch);
+  return `zlint-${os}-${arch}${os === "windows" ? ".exe" : ""}`;
 }
 function getOsAndArch(platform = process.platform, cpuArch = process.arch) {
   let os;
@@ -21029,4 +30064,4 @@ main().catch((err) => {
   setFailed(err), process.exit(1);
 });
 
-//# debugId=EFC5A0973DAD82C364756E2164756E21
+//# debugId=5D3D1E9D2DEC382464756E2164756E21

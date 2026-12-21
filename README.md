@@ -22,4 +22,9 @@ jobs:
           # linted. Has no effect on pushes.
           # Non-zig files are ignored regardless of this setting.
           diff-only: true
+          # Downloaded binaries are checked against their release digest and
+          # GitHub artifact attestation. Set to false to skip this.
+          verify: true
+          # Token used to look up releases and attestations.
+          github-token: ${{ github.token }}
 ```
