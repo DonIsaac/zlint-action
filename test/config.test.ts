@@ -1,4 +1,12 @@
-import { api, core, fetchMock, inputs, resetMocks, tc } from './mocks'
+import {
+    api,
+    core,
+    fetchMock,
+    getTrustedRoot,
+    inputs,
+    resetMocks,
+    tc,
+} from './mocks'
 
 import fs from 'node:fs/promises'
 import os from 'node:os'
@@ -226,6 +234,17 @@ describe('getConfig', () => {
         expect(tc.downloadTool).not.toHaveBeenCalled()
         expect(core.startGroup).toHaveBeenCalledTimes(1)
         expect(core.endGroup).toHaveBeenCalledTimes(1)
+    })
+
+    test('never verifies or calls the network for an existing binary', async () => {
+        inputs.binary = executable
+        inputs['github-token'] = ''
+        inputs.verify = 'true'
+
+        expect((await getConfig()).binary).toBe(executable)
+        expect(fetchMock).not.toHaveBeenCalled()
+        expect(getTrustedRoot).not.toHaveBeenCalled()
+        expect(tc.downloadTool).not.toHaveBeenCalled()
     })
 
     test('rejects an existing binary that is not executable', async () => {

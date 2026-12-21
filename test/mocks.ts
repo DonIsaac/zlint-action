@@ -65,7 +65,8 @@ mock.module('@sigstore/bundle', () => ({
         },
     }),
 }))
-mock.module('@sigstore/tuf', () => ({ getTrustedRoot: async () => ({}) }))
+export const getTrustedRoot = mock(async () => ({}))
+mock.module('@sigstore/tuf', () => ({ getTrustedRoot }))
 mock.module('@sigstore/verify', () => ({
     toTrustMaterial: () => ({}),
     toSignedEntity: (bundle: unknown) => bundle,
@@ -141,6 +142,7 @@ export function resetMocks() {
     })
     for (const key of Object.keys(api)) delete api[key]
     fetchMock.mockClear()
+    getTrustedRoot.mockClear()
     stubFetch()
     spawn.mockClear()
     spawned.length = 0
