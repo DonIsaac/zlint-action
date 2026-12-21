@@ -174,7 +174,7 @@ export function verifyVersion(version: string): Version {
     // add leading `v` if missing
     const firstChar = version.charCodeAt(0)
     const startsWithNumber = firstChar >= 48 && firstChar <= 57
-    if (!startsWithNumber) version = `v${version}`
+    if (startsWithNumber) version = `v${version}`
     if (!isSemVer(version)) {
         throw new ConfigError(
             `Invalid version: ${version}. Please use 'v.major.minor.patch' or 'latest'.`

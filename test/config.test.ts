@@ -49,17 +49,13 @@ describe('verifyVersion', () => {
         expect(verifyVersion('latest')).toBe('latest')
     })
 
-    // FIXME: these fail because of an inverted `startsWithNumber` check in
-    // `verifyVersion`, which rejects every pinned version. Fixed by
-    // https://github.com/DonIsaac/zlint-action/pull/2. Change `test.failing`
-    // back to `test` once that lands.
-    test.failing("accepts 'v1.2.3'", () => {
+    test("accepts 'v1.2.3'", () => {
         expect(verifyVersion('v1.2.3')).toBe('v1.2.3')
     })
-    test.failing("adds a leading 'v' to '1.2.3'", () => {
+    test("adds a leading 'v' to '1.2.3'", () => {
         expect(verifyVersion('1.2.3')).toBe('v1.2.3')
     })
-    test.failing('accepts multi-digit components', () => {
+    test('accepts multi-digit components', () => {
         expect(verifyVersion('v0.10.12')).toBe('v0.10.12')
     })
 
@@ -253,15 +249,15 @@ describe('getConfig', () => {
         expect(mode & 0o777).toBe(0o755)
     })
 
-    // FIXME: fails because pinned versions are rejected by `verifyVersion`.
-    // Fixed by https://github.com/DonIsaac/zlint-action/pull/2. Change
-    // `test.failing` back to `test` once that lands.
-    test.failing('downloads a pinned release', async () => {
-        release('v0.9.1')
-        inputs.version = '0.9.1'
+    test.each([
+        ['0.10.0', 'v0.10.0'],
+        ['v0.10.0', 'v0.10.0'],
+    ])('downloads pinned release %p from tag %p', async (version, tag) => {
+        release(tag)
+        inputs.version = version
         await getConfig()
         expect(tc.downloadTool.mock.calls[0]![0]).toBe(
-            `${releases}/download/v0.9.1/${assetName}?source=github-actions`
+            `${releases}/download/${tag}/${assetName}?source=github-actions`
         )
     })
 
