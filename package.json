@@ -6,19 +6,18 @@
   "type": "module",
   "scripts": {
     "lint": "oxlint src",
+    "typecheck": "bun check",
     "build": "bun build src/index.ts --target=node --outdir dist --sourcemap=external --minify-syntax"
   },
   "devDependencies": {
-    "@types/bun": "^1.1.14",
-    "oxlint": "^0.15.3"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
+    "@types/bun": "^1.5.0",
+    "oxlint": "^1.98.0"
   },
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/exec": "^1.1.1",
-    "@actions/github": "^6.0.0",
-    "@actions/tool-cache": "^2.0.1"
-  }
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
+    "@actions/github": "^9.1.1",
+    "@actions/tool-cache": "^4.0.0"
+  },
+  "packageManager": "bun@1.5.1"
 }
