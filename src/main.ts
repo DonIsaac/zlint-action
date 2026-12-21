@@ -13,7 +13,10 @@ export default async function main(): Promise<void> {
 
     if (diffOnly && gh.context.eventName.startsWith('pull_request')) {
         const code = await fetchBaseRef()
-        if (code !== 0) throw new Error('Failed to fetch base branch: fetch exited with code ' + code)
+        if (code !== 0)
+            throw new Error(
+                'Failed to fetch base branch: fetch exited with code ' + code
+            )
         child = zlintGitDiff(binary)
     } else {
         child = zlint(binary)
@@ -37,7 +40,9 @@ export default async function main(): Promise<void> {
         child.on('exit', (code, signal) => {
             if (code !== 0) {
                 if (done) {
-                    core.error(`ZLint exited with code ${code} and signal ${signal}`)
+                    core.error(
+                        `ZLint exited with code ${code} and signal ${signal}`
+                    )
                     return
                 }
                 fail(`ZLint exited with code ${code} and signal ${signal}`)

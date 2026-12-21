@@ -4,7 +4,6 @@ author: Don Isaac
 branding:
   icon: zap
   color: yellow
-  
 
 inputs:
   version:
