@@ -1,6 +1,6 @@
 {
   "name": "zlint-action",
-  "version": "0.0.0",
+  "version": "0.0.2",
   "description": "GitHub Action for linting with ZLint",
   "module": "src/index.ts",
   "type": "module",
