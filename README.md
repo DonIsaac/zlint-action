@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ZLint
-        uses: DonIsaac/zlint-action@v1
+        uses: DonIsaac/zlint-action@v0
         with:
           # When true (the default value), only files changed in a PR get
           # linted. Has no effect on pushes.
