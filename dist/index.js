@@ -29629,7 +29629,7 @@ var context = new Context, baseUrl = getApiBaseUrl(), defaults = {
 var context2 = new Context;
 
 // src/config.ts
-import path5 from "path";
+import path6 from "path";
 import os5 from "os";
 import { randomUUID as randomUUID2 } from "crypto";
 import { promises as fs3, constants as constants3 } from "fs";
@@ -29712,7 +29712,7 @@ class RetryHelper {
 }
 
 // node_modules/@actions/tool-cache/lib/tool-cache.js
-var __dirname = "/Users/donisaac/Documents/projects/experiments/zig-workspace/zlint-action/.claude/worktrees/agent-a08120ce82004ebc5/node_modules/@actions/tool-cache/lib", __awaiter9 = (0, function(thisArg, _arguments, P, generator) {
+var __awaiter9 = (0, function(thisArg, _arguments, P, generator) {
   function adopt(value) {
     return value instanceof P ? value : new P(function(resolve) {
       resolve(value);
@@ -29802,54 +29802,27 @@ function _getGlobal(key, defaultValue) {
   return value !== void 0 ? value : defaultValue;
 }
 
-// src/github-api.ts
-var ZLINT_REPO = "DonIsaac/zlint", API_URL = "https://api.github.com";
-
-class GitHubApiError extends Error {
-  constructor(message) {
-    super(message), this.name = "GitHubApiError";
-  }
-}
-
-class GitHubApi {
-  #client;
-  #headers;
-  constructor(token) {
-    if (this.#client = new HttpClient("zlint-action"), this.#headers = {
-      accept: "application/vnd.github+json",
-      "x-github-api-version": "2022-11-28"
-    }, token)
-      this.#headers.authorization = `Bearer ${token}`;
-  }
-  async getRelease(tag) {
-    let endpoint = tag === "latest" ? `/repos/${ZLINT_REPO}/releases/latest` : `/repos/${ZLINT_REPO}/releases/tags/${encodeURIComponent(tag)}`, release = await this.#get(endpoint);
-    if (!release)
-      throw new GitHubApiError(`Could not find ZLint release '${tag}'. Check that the version exists at https://github.com/${ZLINT_REPO}/releases.`);
-    return release;
-  }
-  async getAttestations(digest) {
-    return (await this.#get(`/repos/${ZLINT_REPO}/attestations/${encodeURIComponent(digest)}`))?.attestations.map((a) => a.bundle) ?? [];
-  }
-  async #get(endpoint) {
-    let url = `${API_URL}${endpoint}`;
-    try {
-      return (await this.#client.getJson(url, this.#headers)).result;
-    } catch (e) {
-      let err = new GitHubApiError(`GitHub API request to ${url} failed: ${e instanceof Error ? e.message : String(e)}`);
-      throw err.cause = e, err;
-    }
-  }
-}
-
 // src/util.ts
 var issueUrl = ({ title }) => `https://github.com/DonIsaac/zlint/issues/new?assignees=&labels=C-bug&projects=&template=bug_report.md&title=${title}`;
+async function githubApi(endpoint, token) {
+  let url = `https://api.github.com/repos/DonIsaac/zlint/${endpoint}`, res = await fetch(url, {
+    headers: {
+      accept: "application/vnd.github+json",
+      ...token && { authorization: `Bearer ${token}` }
+    }
+  });
+  if (res.status === 404)
+    return null;
+  if (!res.ok)
+    throw Error(`GET ${url} failed: ${res.status}`);
+  return await res.json();
+}
 
 // src/verify.ts
 var import_bundle = __toESM(require_dist2(), 1), import_tuf = __toESM(require_dist5(), 1), import_verify = __toESM(require_dist7(), 1);
-import { createHash } from "node:crypto";
-import { createReadStream } from "node:fs";
-var GITHUB_ACTIONS_ISSUER = "https://token.actions.githubusercontent.com", RELEASE_WORKFLOW = ".github/workflows/release.yaml", ZLINT_REPO_ID = "881112315", OID_SOURCE_REPOSITORY_IDENTIFIER = [1, 3, 6, 1, 4, 1, 57264, 1, 15], IN_TOTO_PAYLOAD_TYPE = "application/vnd.in-toto+json", IN_TOTO_STATEMENT_V1 = "https://in-toto.io/Statement/v1", SLSA_PROVENANCE_V1 = "https://slsa.dev/provenance/v1";
-
+import { createHash } from "crypto";
+import { createReadStream } from "fs";
+import path5 from "path";
 class VerificationError extends Error {
   constructor(message) {
     super(message), this.name = "VerificationError";
@@ -29861,69 +29834,62 @@ async function sha256File(file) {
     hash.update(chunk);
   return hash.digest("hex");
 }
-function verifyPublishedDigest(actual, published, assetName) {
-  let [algo, expected] = published.split(":", 2);
-  if (algo !== "sha256" || !expected)
-    throw new VerificationError(`Release asset '${assetName}' has an unsupported digest '${published}'.`);
-  if (expected.toLowerCase() !== actual.toLowerCase())
-    throw new VerificationError(`sha256 mismatch for '${assetName}': GitHub reports sha256:${expected}, but the downloaded file is sha256:${actual}. The download may be corrupted or tampered with.`);
+function verifyDigest(actual, published) {
+  if (published !== `sha256:${actual}`)
+    throw new VerificationError(`Downloaded binary has sha256:${actual}, but the release says ${published}.`);
 }
 function signerPolicy(tag) {
-  let san = `https://github.com/${ZLINT_REPO}/${RELEASE_WORKFLOW}@refs/tags/${tag}`;
+  let san = `https://github.com/DonIsaac/zlint/.github/workflows/release.yaml@refs/tags/${tag}`;
   return {
-    subjectAlternativeName: new RegExp(`^${escapeRegExp(san)}$`),
-    extensions: { issuer: GITHUB_ACTIONS_ISSUER },
+    subjectAlternativeName: new RegExp(`^${san.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
+    extensions: { issuer: "https://token.actions.githubusercontent.com" },
     oids: [
       {
-        oid: { id: OID_SOURCE_REPOSITORY_IDENTIFIER },
-        value: Buffer.from(ZLINT_REPO_ID)
+        oid: { id: [1, 3, 6, 1, 4, 1, 57264, 1, 15] },
+        value: Buffer.from("881112315")
       }
     ]
   };
 }
-async function verifyAttestation(opts) {
-  let { digest, tag, bundles } = opts;
+async function verifyAttestation(digest, tag, token, tmp) {
+  let bundles = (await githubApi(`attestations/sha256:${digest}`, token))?.attestations.map((a) => a.bundle) ?? [];
   if (bundles.length === 0)
-    throw new VerificationError(`No GitHub artifact attestations found for sha256:${digest} in ${ZLINT_REPO}. Refusing to run an unverified binary.`);
-  let trustMaterial = opts.trustMaterial ?? import_verify.toTrustMaterial(await import_tuf.getTrustedRoot(opts.tuf ?? {})), verifier = new import_verify.Verifier(trustMaterial), policy = signerPolicy(tag), failures = [];
-  for (let [i, raw] of bundles.entries())
+    throw new VerificationError(`No GitHub attestation found for sha256:${digest}.`);
+  let root = await import_tuf.getTrustedRoot({
+    cachePath: path5.join(tmp, "zlint-action", "sigstore-tuf")
+  }), verifier = new import_verify.Verifier(import_verify.toTrustMaterial(root)), policy = signerPolicy(tag), errors = [];
+  for (let json of bundles)
     try {
-      return verifyOne(verifier, policy, raw, digest);
+      let bundle = import_bundle.bundleFromJSON(json), signer = verifier.verify(import_verify.toSignedEntity(bundle), policy);
+      if (bundle.content.$case !== "dsseEnvelope")
+        throw Error("bundle has no DSSE envelope");
+      if (!JSON.parse(bundle.content.dsseEnvelope.payload.toString()).subject?.some((s) => s.digest?.sha256 === digest))
+        throw Error(`attestation is not for sha256:${digest}`);
+      return signer.identity?.subjectAlternativeName ?? "unknown";
     } catch (e) {
-      failures.push(`  attestation ${i + 1}: ${e instanceof Error ? e.message : String(e)}`);
+      errors.push(e instanceof Error ? e.message : String(e));
     }
-  throw new VerificationError(`None of the ${bundles.length} attestation(s) for sha256:${digest} could be verified as coming from ${ZLINT_REPO}'s release workflow for ${tag}:
-${failures.join(`
+  throw new VerificationError(`No valid attestation from DonIsaac/zlint's ${tag} release workflow for sha256:${digest}:
+${errors.join(`
 `)}`);
 }
-function verifyOne(verifier, policy, raw, digest) {
-  let bundle = import_bundle.bundleFromJSON(raw);
-  if (bundle.content.$case !== "dsseEnvelope")
-    throw new VerificationError("bundle does not contain a DSSE envelope");
-  let signer = verifier.verify(import_verify.toSignedEntity(bundle), policy), envelope = bundle.content.dsseEnvelope;
-  if (envelope.payloadType !== IN_TOTO_PAYLOAD_TYPE)
-    throw new VerificationError(`unexpected payload type '${envelope.payloadType}'`);
-  let statement = JSON.parse(envelope.payload.toString("utf8"));
-  if (statement._type !== IN_TOTO_STATEMENT_V1)
-    throw new VerificationError(`unexpected statement type '${statement._type}'`);
-  if (statement.predicateType !== SLSA_PROVENANCE_V1)
-    throw new VerificationError(`unexpected predicate type '${statement.predicateType}'`);
-  if (!statement.subject?.some((s) => s.digest?.sha256?.toLowerCase() === digest.toLowerCase()))
-    throw new VerificationError(`attestation subject does not include sha256:${digest}`);
-  return signer.identity?.subjectAlternativeName ?? "<unknown signer>";
-}
-var escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // src/config.ts
 async function getConfig() {
   startGroup("Configuring ZLint");
   try {
-    let { binary, version: versionArg, diffOnly, token, verify } = getInput2();
+    let {
+      binary,
+      version: versionArg,
+      diffOnly,
+      token,
+      verify
+    } = getInput2();
     if (binary)
-      return info(`Using existing binary at '${binary}'`), binary = path5.resolve(binary), await verifyExistingBinary(binary), info("Binary found"), { binary, diffOnly };
+      return info(`Using existing binary at '${binary}'`), binary = path6.resolve(binary), await verifyExistingBinary(binary), info("Binary found"), { binary, diffOnly };
     let version = verifyVersion(versionArg);
     return {
-      binary: await downloadBinary(version, { token, verify }),
+      binary: await downloadBinary(version, token, verify),
       diffOnly
     };
   } finally {
@@ -29935,44 +29901,36 @@ var getInput2 = () => ({
   version: getInput("version") || "latest",
   diffOnly: isYes(getInput("diff-only")),
   token: getInput("github-token"),
-  verify: !isNo(getInput("verify"))
-}), yes = /* @__PURE__ */ new Set(["yes", "y", "true", "1"]), isYes = (opt) => Boolean(opt) && yes.has(opt.toLowerCase()), no = /* @__PURE__ */ new Set(["no", "n", "false", "0"]), isNo = (opt) => Boolean(opt) && no.has(opt.toLowerCase());
-async function downloadBinary(version, { token, verify }) {
-  let api = new GitHubApi(token), assetName = getAssetName(), release = await api.getRelease(version), tag = release.tag_name;
-  if (version === "latest")
-    info(`Latest ZLint release is ${tag}`);
-  let asset = release.assets.find((a) => a.name === assetName);
+  verify: getInput("verify").toLowerCase() !== "false"
+}), yes = /* @__PURE__ */ new Set(["yes", "y", "true", "1"]), isYes = (opt) => Boolean(opt) && yes.has(opt.toLowerCase());
+async function downloadBinary(version, token, verify) {
+  let assetName = getAssetName(), release = await githubApi(version === "latest" ? "releases/latest" : `releases/tags/${version}`, token);
+  if (!release)
+    throw new ConfigError(`ZLint ${version} does not exist.`);
+  let tag = release.tag_name, asset = release.assets.find((a) => a.name === assetName);
   if (!asset)
-    throw new ConfigError(`ZLint ${tag} does not have a '${assetName}' binary. Available binaries: ${release.assets.map((a) => a.name).join(", ")}`);
+    throw new ConfigError(`ZLint ${tag} has no '${assetName}' binary.`);
   let url = `https://github.com/DonIsaac/zlint/releases/download/${tag}/${assetName}?source=github-actions`;
   info(`Downloading ZLint binary from ${url}`);
-  let tempDir = process.env.RUNNER_TEMP || os5.tmpdir(), dest = path5.join(tempDir, randomUUID2(), assetName), bin = await downloadTool(url, dest);
-  if (verify)
-    await verifyBinary(api, bin, tag, asset.name, asset.digest);
-  else
-    warning("Skipping ZLint binary verification because `verify` is false.");
+  let tmp = process.env.RUNNER_TEMP || os5.tmpdir(), bin = await downloadTool(url, path6.join(tmp, randomUUID2(), assetName));
+  if (verify) {
+    let digest = await sha256File(bin);
+    if (asset.digest)
+      verifyDigest(digest, asset.digest);
+    else
+      warning(`${tag} has no published digest for ${assetName}.`);
+    let signer = await verifyAttestation(digest, tag, token, tmp);
+    info(`Verified sha256:${digest}, attested by ${signer}`);
+  } else
+    warning("Skipping ZLint binary verification.");
   return await fs3.chmod(bin, 493), bin;
 }
-async function verifyBinary(api, bin, tag, assetName, publishedDigest) {
-  let digest = await sha256File(bin);
-  if (info(`Downloaded ${assetName} has sha256:${digest}`), publishedDigest)
-    verifyPublishedDigest(digest, publishedDigest, assetName), info("sha256 matches the digest published on the GitHub release");
-  else
-    warning(`GitHub did not publish a digest for ${assetName} in ${tag}; relying on the artifact attestation alone.`);
-  let bundles = await api.getAttestations(`sha256:${digest}`), tempDir = process.env.RUNNER_TEMP || os5.tmpdir(), signer = await verifyAttestation({
-    digest,
-    tag,
-    bundles,
-    tuf: { cachePath: path5.join(tempDir, "zlint-action", "sigstore-tuf") }
-  });
-  info(`Verified build provenance attestation signed by ${signer}`);
-}
-function getAssetName() {
-  let { os, arch } = getOsAndArch();
+function getAssetName(platform = process.platform, cpuArch = process.arch) {
+  let { os, arch } = getOsAndArch(platform, cpuArch);
   return `zlint-${os}-${arch}${os === "windows" ? ".exe" : ""}`;
 }
-function getOsAndArch() {
-  let { platform, arch: cpuArch } = process, os;
+function getOsAndArch(platform = process.platform, cpuArch = process.arch) {
+  let os;
   switch (platform) {
     case "win32":
       os = "windows";
@@ -30106,4 +30064,4 @@ main().catch((err) => {
   setFailed(err), process.exit(1);
 });
 
-//# debugId=C1F7B39374A8362B64756E2164756E21
+//# debugId=95498048D28F89B364756E2164756E21

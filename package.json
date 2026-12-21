@@ -5,23 +5,25 @@
   "module": "src/index.ts",
   "type": "module",
   "scripts": {
-    "lint": "oxlint src",
+    "lint": "oxlint --deny-warnings src test",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "typecheck": "bun check",
-    "build": "bun build src/index.ts --target=node --outdir dist --sourcemap=external --minify-syntax"
+    "build": "bun build src/index.ts --target=node --outdir dist --sourcemap=external --minify-syntax --define __dirname=import.meta.dirname"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
     "@actions/github": "^9.1.1",
-    "@actions/http-client": "^4.0.1",
     "@actions/tool-cache": "^4.0.0",
     "@sigstore/bundle": "^5.0.1",
     "@sigstore/tuf": "^5.0.2",
     "@sigstore/verify": "^4.1.5"
   },
-  "packageManager": "bun@1.5.1"
+  "packageManager": "bun@1.5.0"
 }

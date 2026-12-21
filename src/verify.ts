@@ -1,33 +1,16 @@
-import { createHash } from 'node:crypto'
-import { createReadStream } from 'node:fs'
+import { createHash } from 'crypto'
+import { createReadStream } from 'fs'
+import path from 'path'
 import { bundleFromJSON, type SerializedBundle } from '@sigstore/bundle'
-import { getTrustedRoot, type TUFOptions } from '@sigstore/tuf'
+import { getTrustedRoot } from '@sigstore/tuf'
 import {
     Verifier,
     toSignedEntity,
     toTrustMaterial,
-    type TrustMaterial,
     type VerificationPolicy,
 } from '@sigstore/verify'
 
-import { ZLINT_REPO } from './github-api'
-
-/** OIDC issuer for GitHub Actions workflow identities. */
-const GITHUB_ACTIONS_ISSUER = 'https://token.actions.githubusercontent.com'
-/** Workflow in DonIsaac/zlint that builds and attests release binaries. */
-const RELEASE_WORKFLOW = '.github/workflows/release.yaml'
-/**
- * Numeric repository ID of DonIsaac/zlint. Pinning this (in addition to the
- * repo name in the certificate SAN) means a deleted-and-recreated repository
- * with the same name could not produce valid attestations.
- */
-const ZLINT_REPO_ID = '881112315'
-/** Fulcio certificate extension: Source Repository Identifier. */
-const OID_SOURCE_REPOSITORY_IDENTIFIER = [1, 3, 6, 1, 4, 1, 57264, 1, 15]
-
-const IN_TOTO_PAYLOAD_TYPE = 'application/vnd.in-toto+json'
-const IN_TOTO_STATEMENT_V1 = 'https://in-toto.io/Statement/v1'
-const SLSA_PROVENANCE_V1 = 'https://slsa.dev/provenance/v1'
+import { githubApi } from './util'
 
 export class VerificationError extends Error {
     constructor(message: string) {
@@ -36,151 +19,88 @@ export class VerificationError extends Error {
     }
 }
 
-/** Compute the hex-encoded sha256 digest of a file. */
 export async function sha256File(file: string): Promise<string> {
     const hash = createHash('sha256')
     for await (const chunk of createReadStream(file)) hash.update(chunk)
     return hash.digest('hex')
 }
 
-/**
- * Check a binary's sha256 against the digest GitHub recorded for the release
- * asset when it was uploaded.
- *
- * @param actual hex-encoded sha256 of the downloaded file
- * @param published the asset's `digest` field from the releases API (`sha256:<hex>`)
- */
-export function verifyPublishedDigest(
-    actual: string,
-    published: string,
-    assetName: string
-): void {
-    const [algo, expected] = published.split(':', 2)
-    if (algo !== 'sha256' || !expected) {
+/** @param published a release asset's `digest`, e.g. `sha256:abc...` */
+export function verifyDigest(actual: string, published: string): void {
+    if (published !== `sha256:${actual}`) {
         throw new VerificationError(
-            `Release asset '${assetName}' has an unsupported digest '${published}'.`
-        )
-    }
-    if (expected.toLowerCase() !== actual.toLowerCase()) {
-        throw new VerificationError(
-            `sha256 mismatch for '${assetName}': GitHub reports sha256:${expected}, but the downloaded file is sha256:${actual}. The download may be corrupted or tampered with.`
+            `Downloaded binary has sha256:${actual}, but the release says ${published}.`
         )
     }
 }
 
-/** The certificate identity that must have signed a ZLint release attestation. */
+/** @internal exported for testing */
 export function signerPolicy(tag: string): VerificationPolicy {
-    const san = `https://github.com/${ZLINT_REPO}/${RELEASE_WORKFLOW}@refs/tags/${tag}`
+    const san = `https://github.com/DonIsaac/zlint/.github/workflows/release.yaml@refs/tags/${tag}`
     return {
-        subjectAlternativeName: new RegExp(`^${escapeRegExp(san)}$`),
-        extensions: { issuer: GITHUB_ACTIONS_ISSUER },
+        subjectAlternativeName: new RegExp(
+            `^${san.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`
+        ),
+        extensions: { issuer: 'https://token.actions.githubusercontent.com' },
+        // Source Repository Identifier: DonIsaac/zlint's repo ID, so a
+        // recreated repo with the same name can't sign releases.
         oids: [
             {
-                oid: { id: OID_SOURCE_REPOSITORY_IDENTIFIER },
-                value: Buffer.from(ZLINT_REPO_ID),
+                oid: { id: [1, 3, 6, 1, 4, 1, 57264, 1, 15] },
+                value: Buffer.from('881112315'),
             },
         ],
     }
 }
 
-export interface AttestationOptions {
-    /** hex-encoded sha256 of the binary */
-    digest: string
-    /** Release tag the binary came from, e.g. `v0.10.0` */
-    tag: string
-    /** Sigstore bundles from the GitHub attestations API */
-    bundles: unknown[]
-    /** Pre-fetched trust material. Fetched from Sigstore's TUF repository if omitted. */
-    trustMaterial?: TrustMaterial
-    tuf?: TUFOptions
-}
-
 /**
- * Verify that at least one attestation bundle is a valid Sigstore-signed SLSA
- * provenance statement for `digest`, signed by DonIsaac/zlint's release
- * workflow for `tag`.
+ * Check that DonIsaac/zlint's release workflow for `tag` signed a GitHub
+ * artifact attestation for `digest`.
  *
- * @returns the verified certificate SAN
+ * @returns the signer's identity
  */
 export async function verifyAttestation(
-    opts: AttestationOptions
+    digest: string,
+    tag: string,
+    token: string,
+    tmp: string
 ): Promise<string> {
-    const { digest, tag, bundles } = opts
+    const res = await githubApi<{ attestations: { bundle: unknown }[] }>(
+        `attestations/sha256:${digest}`,
+        token
+    )
+    const bundles = res?.attestations.map(a => a.bundle) ?? []
     if (bundles.length === 0) {
         throw new VerificationError(
-            `No GitHub artifact attestations found for sha256:${digest} in ${ZLINT_REPO}. Refusing to run an unverified binary.`
+            `No GitHub attestation found for sha256:${digest}.`
         )
     }
 
-    const trustMaterial =
-        opts.trustMaterial ??
-        toTrustMaterial(await getTrustedRoot(opts.tuf ?? {}))
-    const verifier = new Verifier(trustMaterial)
+    const root = await getTrustedRoot({
+        cachePath: path.join(tmp, 'zlint-action', 'sigstore-tuf'),
+    })
+    const verifier = new Verifier(toTrustMaterial(root))
     const policy = signerPolicy(tag)
-
-    const failures: string[] = []
-    for (const [i, raw] of bundles.entries()) {
+    const errors: string[] = []
+    for (const json of bundles) {
         try {
-            return verifyOne(verifier, policy, raw, digest)
+            const bundle = bundleFromJSON(json as SerializedBundle)
+            const signer = verifier.verify(toSignedEntity(bundle), policy)
+            if (bundle.content.$case !== 'dsseEnvelope') {
+                throw new Error('bundle has no DSSE envelope')
+            }
+            const statement = JSON.parse(
+                bundle.content.dsseEnvelope.payload.toString()
+            ) as { subject?: { digest?: { sha256?: string } }[] }
+            if (!statement.subject?.some(s => s.digest?.sha256 === digest)) {
+                throw new Error(`attestation is not for sha256:${digest}`)
+            }
+            return signer.identity?.subjectAlternativeName ?? 'unknown'
         } catch (e) {
-            failures.push(
-                `  attestation ${i + 1}: ${e instanceof Error ? e.message : String(e)}`
-            )
+            errors.push(e instanceof Error ? e.message : String(e))
         }
     }
     throw new VerificationError(
-        `None of the ${bundles.length} attestation(s) for sha256:${digest} could be verified as coming from ${ZLINT_REPO}'s release workflow for ${tag}:\n${failures.join('\n')}`
+        `No valid attestation from DonIsaac/zlint's ${tag} release workflow for sha256:${digest}:\n${errors.join('\n')}`
     )
 }
-
-function verifyOne(
-    verifier: Verifier,
-    policy: VerificationPolicy,
-    raw: unknown,
-    digest: string
-): string {
-    const bundle = bundleFromJSON(raw as SerializedBundle)
-    if (bundle.content.$case !== 'dsseEnvelope') {
-        throw new VerificationError('bundle does not contain a DSSE envelope')
-    }
-
-    // Checks the signature, certificate chain to Fulcio, transparency log
-    // inclusion, timestamps, and the signer identity policy.
-    const signer = verifier.verify(toSignedEntity(bundle), policy)
-
-    // The signature covers the in-toto statement; make sure that statement is
-    // actually about this binary.
-    const envelope = bundle.content.dsseEnvelope
-    if (envelope.payloadType !== IN_TOTO_PAYLOAD_TYPE) {
-        throw new VerificationError(
-            `unexpected payload type '${envelope.payloadType}'`
-        )
-    }
-    const statement = JSON.parse(envelope.payload.toString('utf8')) as {
-        _type?: string
-        predicateType?: string
-        subject?: Array<{ name?: string; digest?: Record<string, string> }>
-    }
-    if (statement._type !== IN_TOTO_STATEMENT_V1) {
-        throw new VerificationError(
-            `unexpected statement type '${statement._type}'`
-        )
-    }
-    if (statement.predicateType !== SLSA_PROVENANCE_V1) {
-        throw new VerificationError(
-            `unexpected predicate type '${statement.predicateType}'`
-        )
-    }
-    const matches = statement.subject?.some(
-        s => s.digest?.sha256?.toLowerCase() === digest.toLowerCase()
-    )
-    if (!matches) {
-        throw new VerificationError(
-            `attestation subject does not include sha256:${digest}`
-        )
-    }
-
-    return signer.identity?.subjectAlternativeName ?? '<unknown signer>'
-}
-
-const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

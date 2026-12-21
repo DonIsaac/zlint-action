@@ -4,7 +4,6 @@ author: Don Isaac
 branding:
   icon: zap
   color: yellow
-  
 
 inputs:
   version:
@@ -20,18 +19,11 @@ inputs:
     required: false
     default: 'true'
   github-token:
-    description: >-
-      GitHub token used to look up ZLint releases and attestations via the
-      GitHub API. Only needs read access to public repositories.
+    description: Token used to look up ZLint releases and attestations.
     required: false
     default: ${{ github.token }}
   verify:
-    description: >-
-      Verify the downloaded ZLint binary before running it: its sha256 must
-      match the digest published on the GitHub release, and it must have a
-      GitHub artifact attestation signed by DonIsaac/zlint's release workflow.
-      Set to `false` to skip verification (not recommended). Has no effect
-      when `binary` is set.
+    description: Check the downloaded binary's digest and GitHub attestation before running it.
     required: false
     default: 'true'
 

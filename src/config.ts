@@ -5,13 +5,8 @@ import { promises as fs, constants } from 'fs'
 import * as core from '@actions/core'
 import * as tc from '@actions/tool-cache'
 
-import { GitHubApi } from './github-api'
-import { issueUrl } from './util'
-import {
-    sha256File,
-    verifyAttestation,
-    verifyPublishedDigest,
-} from './verify'
+import { githubApi, issueUrl } from './util'
+import { sha256File, verifyAttestation, verifyDigest } from './verify'
 
 type SemVer = `v${number}.${number}.${number}`
 export type Version = 'latest' | SemVer
@@ -27,8 +22,13 @@ export interface Config {
 export async function getConfig(): Promise<Config> {
     core.startGroup('Configuring ZLint')
     try {
-        let { binary, version: versionArg, diffOnly, token, verify } =
-            getInput()
+        let {
+            binary,
+            version: versionArg,
+            diffOnly,
+            token,
+            verify,
+        } = getInput()
         if (binary) {
             core.info(`Using existing binary at '${binary}'`)
             binary = path.resolve(binary)
@@ -39,7 +39,7 @@ export async function getConfig(): Promise<Config> {
 
         const version = verifyVersion(versionArg)
         return {
-            binary: await downloadBinary(version, { token, verify }),
+            binary: await downloadBinary(version, token, verify),
             diffOnly,
         }
     } finally {
@@ -51,101 +51,73 @@ const getInput = () => ({
     version: core.getInput('version') || 'latest',
     diffOnly: isYes(core.getInput('diff-only')),
     token: core.getInput('github-token'),
-    // fail closed: only an explicit "no" disables verification
-    verify: !isNo(core.getInput('verify')),
+    verify: core.getInput('verify').toLowerCase() !== 'false',
 })
 
 const yes = new Set(['yes', 'y', 'true', '1'])
-const isYes = (opt: string) => Boolean(opt) && yes.has(opt.toLowerCase())
-const no = new Set(['no', 'n', 'false', '0'])
-const isNo = (opt: string) => Boolean(opt) && no.has(opt.toLowerCase())
+/** @internal exported for testing */
+export const isYes = (opt: string) => Boolean(opt) && yes.has(opt.toLowerCase())
 
-interface DownloadOptions {
-    /** GitHub token used for API requests. May be empty. */
-    token: string
-    /** Verify the binary's digest and attestation before using it. */
-    verify: boolean
+interface Release {
+    tag_name: string
+    assets: { name: string; digest: string | null }[]
 }
 
-export async function downloadBinary(
+async function downloadBinary(
     version: Version,
-    { token, verify }: DownloadOptions
+    token: string,
+    verify: boolean
 ): Promise<string> {
-    const api = new GitHubApi(token)
     const assetName = getAssetName()
-
-    // Resolve `latest` to a concrete tag so the binary, its published digest,
-    // and its attestation all refer to the same release.
-    const release = await api.getRelease(version)
+    // Resolve `latest` so the download, digest and attestation all match.
+    const release = await githubApi<Release>(
+        version === 'latest' ? 'releases/latest' : `releases/tags/${version}`,
+        token
+    )
+    if (!release) throw new ConfigError(`ZLint ${version} does not exist.`)
     const tag = release.tag_name
-    if (version === 'latest') core.info(`Latest ZLint release is ${tag}`)
     const asset = release.assets.find(a => a.name === assetName)
     if (!asset) {
-        throw new ConfigError(
-            `ZLint ${tag} does not have a '${assetName}' binary. Available binaries: ${release.assets.map(a => a.name).join(', ')}`
-        )
+        throw new ConfigError(`ZLint ${tag} has no '${assetName}' binary.`)
     }
 
     const url = `https://github.com/DonIsaac/zlint/releases/download/${tag}/${assetName}?source=github-actions`
     core.info(`Downloading ZLint binary from ${url}`)
-    // Keep the asset's file name (including `.exe` on Windows) so the binary
-    // can be spawned directly.
-    const tempDir = process.env.RUNNER_TEMP || os.tmpdir()
-    const dest = path.join(tempDir, randomUUID(), assetName)
-    const bin = await tc.downloadTool(url, dest)
+    const tmp = process.env.RUNNER_TEMP || os.tmpdir()
+    // Keep the asset name: Windows won't run a file without `.exe`.
+    const bin = await tc.downloadTool(
+        url,
+        path.join(tmp, randomUUID(), assetName)
+    )
 
     if (verify) {
-        await verifyBinary(api, bin, tag, asset.name, asset.digest)
+        const digest = await sha256File(bin)
+        if (asset.digest) verifyDigest(digest, asset.digest)
+        else core.warning(`${tag} has no published digest for ${assetName}.`)
+        const signer = await verifyAttestation(digest, tag, token, tmp)
+        core.info(`Verified sha256:${digest}, attested by ${signer}`)
     } else {
-        core.warning(
-            'Skipping ZLint binary verification because `verify` is false.'
-        )
+        core.warning('Skipping ZLint binary verification.')
     }
 
     await fs.chmod(bin, 0o755)
     return bin
 }
 
-async function verifyBinary(
-    api: GitHubApi,
-    bin: string,
-    tag: string,
-    assetName: string,
-    publishedDigest: string | null
-): Promise<void> {
-    const digest = await sha256File(bin)
-    core.info(`Downloaded ${assetName} has sha256:${digest}`)
-
-    if (publishedDigest) {
-        verifyPublishedDigest(digest, publishedDigest, assetName)
-        core.info('sha256 matches the digest published on the GitHub release')
-    } else {
-        core.warning(
-            `GitHub did not publish a digest for ${assetName} in ${tag}; relying on the artifact attestation alone.`
-        )
-    }
-
-    const bundles = await api.getAttestations(`sha256:${digest}`)
-    const tempDir = process.env.RUNNER_TEMP || os.tmpdir()
-    const signer = await verifyAttestation({
-        digest,
-        tag,
-        bundles,
-        tuf: { cachePath: path.join(tempDir, 'zlint-action', 'sigstore-tuf') },
-    })
-    core.info(`Verified build provenance attestation signed by ${signer}`)
+/** @internal exported for testing */
+export function getAssetName(
+    platform: NodeJS.Platform = process.platform,
+    cpuArch: NodeJS.Architecture = process.arch
+): string {
+    const { os, arch } = getOsAndArch(platform, cpuArch)
+    return `zlint-${os}-${arch}${os === 'windows' ? '.exe' : ''}`
 }
 
-/** Name of the release asset for the current platform, e.g. `zlint-linux-x86_64`. */
-export function getAssetName(): string {
-    const { os, arch } = getOsAndArch()
-    const ext = os === 'windows' ? '.exe' : ''
-    return `zlint-${os}-${arch}${ext}`
-}
-
-function getOsAndArch() {
-    const { platform, arch: cpuArch } = process
-
+/** @internal exported for testing */
+export function getOsAndArch(
+    platform: NodeJS.Platform = process.platform,
+    cpuArch: NodeJS.Architecture = process.arch
+) {
     let os: string
     switch (platform) {
         case 'win32':
@@ -194,7 +166,8 @@ function getOsAndArch() {
 const SEMVER_REGEX = /^v(\d+)\.(\d+)\.(\d+)$/
 const isSemVer = (version: string): version is SemVer =>
     SEMVER_REGEX.test(version)
-function verifyVersion(version: string): Version {
+/** @internal exported for testing */
+export function verifyVersion(version: string): Version {
     core.info(`Verifying version: ${version}`)
     if (version === 'latest') return version
 
@@ -214,8 +187,9 @@ function verifyVersion(version: string): Version {
 /**
  * Ensure a binary at `binaryPath` exists and is executable by the current user.
  * @param binaryPath Path to the binary to verify. May be relative to the cwd.
+ * @internal exported for testing
  */
-async function verifyExistingBinary(binaryPath: string) {
+export async function verifyExistingBinary(binaryPath: string) {
     try {
         const perms = await fs.stat(binaryPath)
         if (!(perms.mode & constants.S_IXUSR)) {
