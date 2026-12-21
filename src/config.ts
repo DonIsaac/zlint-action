@@ -1,7 +1,6 @@
 import path from 'path'
 import { promises as fs, constants } from 'fs'
 import * as core from '@actions/core'
-import * as gh from '@actions/github'
 import * as tc from '@actions/tool-cache'
 
 import { issueUrl } from './util'
@@ -45,13 +44,13 @@ const getInput = () => ({
 })
 
 const yes = new Set(['yes', 'y', 'true', '1'])
-const isYes = (opt: string) => Boolean(opt) && yes.has(opt.toLowerCase())
+/** @internal exported for testing */
+export const isYes = (opt: string) => Boolean(opt) && yes.has(opt.toLowerCase())
 
 async function downloadBinary(version: Version): Promise<string> {
     const { os, arch } = getOsAndArch()
-    const downloadPart = version === 'latest'
-        ? 'latest/download'
-        : `download/${version}`
+    const downloadPart =
+        version === 'latest' ? 'latest/download' : `download/${version}`
     const url = `https://github.com/DonIsaac/zlint/releases/${downloadPart}/zlint-${os}-${arch}?source=github-actions`
     core.info(`Downloading ZLint binary from ${url}`)
     const bin = await tc.downloadTool(url)
@@ -62,9 +61,11 @@ async function downloadBinary(version: Version): Promise<string> {
     return bin
 }
 
-function getOsAndArch() {
-    const { platform, arch: cpuArch } = process
-
+/** @internal exported for testing */
+export function getOsAndArch(
+    platform: NodeJS.Platform = process.platform,
+    cpuArch: NodeJS.Architecture = process.arch
+) {
     let os: string
     switch (platform) {
         case 'win32':
@@ -113,7 +114,8 @@ function getOsAndArch() {
 const SEMVER_REGEX = /^v(\d+)\.(\d+)\.(\d+)$/
 const isSemVer = (version: string): version is SemVer =>
     SEMVER_REGEX.test(version)
-function verifyVersion(version: string): Version {
+/** @internal exported for testing */
+export function verifyVersion(version: string): Version {
     core.info(`Verifying version: ${version}`)
     if (version === 'latest') return version
 
@@ -133,8 +135,9 @@ function verifyVersion(version: string): Version {
 /**
  * Ensure a binary at `binaryPath` exists and is executable by the current user.
  * @param binaryPath Path to the binary to verify. May be relative to the cwd.
+ * @internal exported for testing
  */
-async function verifyExistingBinary(binaryPath: string) {
+export async function verifyExistingBinary(binaryPath: string) {
     try {
         const perms = await fs.stat(binaryPath)
         if (!(perms.mode & constants.S_IXUSR)) {

@@ -20774,7 +20774,7 @@ class RetryHelper {
 }
 
 // node_modules/@actions/tool-cache/lib/tool-cache.js
-var __dirname = "/Users/donisaac/Documents/projects/experiments/zig-workspace/zlint-action/.claude/worktrees/agent-a6928b1f3832e6356/node_modules/@actions/tool-cache/lib", __awaiter9 = (0, function(thisArg, _arguments, P, generator) {
+var __awaiter9 = (0, function(thisArg, _arguments, P, generator) {
   function adopt(value) {
     return value instanceof P ? value : new P(function(resolve) {
       resolve(value);
@@ -20894,8 +20894,8 @@ async function downloadBinary(version) {
   let bin = await downloadTool(url);
   return await fs3.chmod(bin, 493), bin;
 }
-function getOsAndArch() {
-  let { platform, arch: cpuArch } = process, os;
+function getOsAndArch(platform = process.platform, cpuArch = process.arch) {
+  let os;
   switch (platform) {
     case "win32":
       os = "windows";
@@ -21029,4 +21029,4 @@ main().catch((err) => {
   setFailed(err), process.exit(1);
 });
 
-//# debugId=95406FECE9E18E3E64756E2164756E21
+//# debugId=EFC5A0973DAD82C364756E2164756E21
