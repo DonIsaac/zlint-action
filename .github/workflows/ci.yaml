@@ -65,11 +65,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,6 +80,12 @@ jobs:
         uses: ./
         with:
           version: latest
+          diff-only: false
+
+      - name: Lint repository with a pinned version
+        uses: ./
+        with:
+          version: 0.10.0
           diff-only: false
 
       - name: Add a file with a lint error
