@@ -1,6 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process'
-import core from '@actions/core'
-import gh from '@actions/github'
+import * as core from '@actions/core'
+import * as gh from '@actions/github'
 import { exec } from '@actions/exec'
 
 import { getConfig } from './config'
