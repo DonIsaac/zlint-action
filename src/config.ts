@@ -48,9 +48,8 @@ const isYes = (opt: string) => Boolean(opt) && yes.has(opt.toLowerCase())
 
 async function downloadBinary(version: Version): Promise<string> {
     const { os, arch } = getOsAndArch()
-    const downloadPart = version === 'latest'
-        ? 'latest/download'
-        : `download/${version}`
+    const downloadPart =
+        version === 'latest' ? 'latest/download' : `download/${version}`
     const url = `https://github.com/DonIsaac/zlint/releases/${downloadPart}/zlint-${os}-${arch}?source=github-actions`
     core.info(`Downloading ZLint binary from ${url}`)
     const bin = await tc.downloadTool(url)
