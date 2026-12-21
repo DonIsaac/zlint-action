@@ -20935,7 +20935,7 @@ function verifyVersion(version) {
   if (info(`Verifying version: ${version}`), version === "latest")
     return version;
   let firstChar = version.charCodeAt(0);
-  if (!(firstChar >= 48 && firstChar <= 57))
+  if (firstChar >= 48 && firstChar <= 57)
     version = `v${version}`;
   if (!isSemVer(version))
     throw new ConfigError(`Invalid version: ${version}. Please use 'v.major.minor.patch' or 'latest'.`);
@@ -21029,4 +21029,4 @@ main().catch((err) => {
   setFailed(err), process.exit(1);
 });
 
-//# debugId=89E1EE33958CE9CC64756E2164756E21
+//# debugId=EFC5A0973DAD82C364756E2164756E21
