@@ -21,7 +21,6 @@ inputs:
   github-token:
     description: Token used to look up ZLint releases and attestations.
     required: false
-    # On other forges and GHES, github.token isn't valid for api.github.com.
     default: ${{ github.server_url == 'https://github.com' && github.token || '' }}
   verify:
     description: Check the downloaded binary's digest and GitHub attestation before running it.
